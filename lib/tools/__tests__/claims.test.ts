@@ -35,6 +35,7 @@ const ROOT = join(import.meta.dirname, "..", "..", "..");
 
 // supabase/functions/_shared/mcp-auth.ts MCP_TOOL_ACCESS: the tools production's mcp/index.ts
 // registers. Add a tool here, and to TOOLS, when the app that serves it ships.
+// get_account_status comes with the app's MCP connector 1.1.0 ('account' class).
 const APP_TOOL_ACCESS: Record<string, "editor" | "free" | "paid" | "account"> = {
   get_brand_context: "editor",
   check_copy: "editor",
@@ -59,6 +60,7 @@ const APP_TOOL_ACCESS: Record<string, "editor" | "free" | "paid" | "account"> = 
   get_backlinks_summary: "paid",
   list_accounts: "account",
   switch_account: "account",
+  get_account_status: "account",
 };
 
 test("the public tool list matches the app's tools, each listed once", () => {
@@ -103,6 +105,7 @@ test("the tool summary says what changes settings and that nothing publishes", (
   assert.match(PUBLISH_LINE, /saves drafts/);
   assert.match(PUBLISH_LINE, /publishes it from Draftly/);
   assert.match(SETTINGS_LINE, /no undo button/);
+  assert.equal(TOOLS.find((t) => t.name === "get_account_status")?.does, "Your plan, credits and connections at a glance.");
   // Auto mode reads brand settings, not the keyword list.
   assert.match(SETTINGS_LINE, /Your keyword list steers topic ideas\./);
   assert.doesNotMatch(SETTINGS_LINE, /keyword list steer every post/);

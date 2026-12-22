@@ -5,7 +5,10 @@
 // The tool list mirrors the app (draftly.blog repo, origin/main b86299d):
 // supabase/functions/mcp/index.ts registers 23 tools, and _shared/mcp-auth.ts
 // MCP_TOOL_ACCESS sets who may call each one. List a new tool here only once the
-// app that serves it is in production. Free-plan rules come from
+// app that serves it is in production. get_account_status is the 24th: it ships
+// with the app's MCP connector 1.1.0 (2026-12-22 connector work, 'account' class).
+// It sits in its own commit on this branch so it can be reverted if that deploy
+// slips. Free-plan rules come from
 // _shared/free-generation-kinds.ts: one free generation per account, shared by the
 // app, edit_copy and the connector, and only a first post (app or save_draft) can
 // use it. If the app's list changes, change TOOLS and lib/tools/__tests__/claims.test.ts.
@@ -35,6 +38,7 @@ export type McpAccess = "editor" | "free" | "paid" | "account";
 export type McpTool = { name: string; does: string; plan: McpPlan; kind: McpToolKind; access: McpAccess; data?: boolean };
 
 export const TOOLS: McpTool[] = [
+  { name: "get_account_status", does: "Your plan, credits and connections at a glance.", plan: "Free", kind: "read", access: "account" },
   { name: "get_brand_context", does: "Your brand voice, tone sliders, audience, vocabulary, writing samples, term rules and which writing rules are on, for each website.", plan: "Free", kind: "read", access: "editor" },
   { name: "start_brand_setup", does: "First-time setup: shows which brand settings are empty and the checklist your AI follows to bring over what it already knows about your brand.", plan: "Free", kind: "read", access: "editor" },
   { name: "import_brand_memory", does: "Adds your AI's notes on your brand (memory, instructions, style guides) to Draftly's brand memory. It returns a before and after first, and saves when your AI sends it again to apply, so ask to see the preview. Never overwrites, and you can undo it from the Brand memory panel.", plan: "Free", kind: "settings", access: "editor" },
