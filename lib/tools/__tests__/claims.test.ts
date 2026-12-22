@@ -132,6 +132,8 @@ test("the Autopilot rules name every condition on live publishing", () => {
   assert.match(AUTOPILOT_RULES, /saved as a draft/);
   assert.match(AUTOPILOT_RULES, /start at 1 a week/);
   assert.match(AUTOPILOT_RULES, /never goes above 7 a week or 2 a day/);
+  // publish-velocity.ts counts every new post on the site, by any author, against the weekly limit.
+  assert.match(AUTOPILOT_RULES, /counts every new post on the site, including ones you publish yourself/);
   assert.match(AUTOPILOT_RULES, /fails a check is held as a draft/);
   assert.match(AUTOPILOT_CREDITS_NOTE, /not how many posts Autopilot publishes/);
 });
@@ -142,6 +144,9 @@ test("the auto mode rules say it is opt-in and what it never changes", () => {
   assert.match(AUTO_MODE_RULES, /never rewrites an SEO title or description you already have/);
   assert.match(AUTO_MODE_RULES, /already rank .* only get a missing SEO title or description/);
   assert.match(AUTO_MODE_RULES, /revision you can revert/);
+  // editor-guards.ts fullChangeProblem: Full drops edits that change a number or add a name, dash, negation or absolute.
+  assert.match(AUTO_MODE_RULES, /Full also applies most other sentence edits Optimize suggests\. It skips any edit that changes a number/);
+  assert.doesNotMatch(AUTO_MODE_RULES, /Full also applies the other sentence edits/);
 });
 
 // ---- Claims that must not come back ----

@@ -13,12 +13,15 @@
 // - Live posts per website: START_PER_WEEK 1, ABSOLUTE_MAX_PER_WEEK 7,
 //   ABSOLUTE_MAX_PER_DAY 2 (publish-velocity.ts VELOCITY, about lines 56-61). The
 //   cap rises with earned impressions, or follows the site's own posting pace when
-//   it already posts most weeks.
+//   it already posts most weeks. The limit counts every new post on the site, by any
+//   author (publish-velocity.ts "It counts EVERY new post"; plannedCapacity), so a post
+//   the owner publishes by hand uses up that week's room.
 // - A failed rule check, a quality-judge flag or a judge that couldn't run turns a
 //   live post into a draft (publish-gate.ts "downgrade").
 // - Weekly digest: send-automation-digest (pg_cron, Mondays).
 // - Auto mode: _shared/wp-auto-mode.ts header and SAFE_RULES; editor-guards.ts
-//   fullChangeProblem; gsc-tiers.ts "protect".
+//   fullChangeProblem (Full skips an edit that deletes a sentence, changes a number, or
+//   adds a dash, a name, a negation or an absolute claim); gsc-tiers.ts "protect".
 // If the app changes any of these, change this file and the tests in
 // lib/tools/__tests__/claims.test.ts.
 
@@ -42,7 +45,7 @@ export const AUTOPILOT_LIVE_RULE =
   "It publishes live only to WordPress or Shopify, and only while Search Console is connected and syncing for that site. Without it, each post is saved as a draft for you to publish.";
 
 /** How many posts may go live. */
-export const AUTOPILOT_PACE_RULE = `Live posts start at ${L.startPerWeek} a week per website on most sites. The limit rises with your site's posting history and search results, and never goes above ${L.maxPerWeek} a week or ${L.maxPerDay} a day.`;
+export const AUTOPILOT_PACE_RULE = `Live posts start at ${L.startPerWeek} a week per website on most sites. The limit rises with your site's posting history and search results, and never goes above ${L.maxPerWeek} a week or ${L.maxPerDay} a day. The limit counts every new post on the site, including ones you publish yourself.`;
 
 /** What happens to a post that fails a check. */
 export const AUTOPILOT_CHECK_RULE = "A post that fails a check is held as a draft for you to review instead of going live.";
@@ -59,7 +62,7 @@ export const AUTO_MODE_OPT_IN =
 
 /** What auto mode changes once it is on. */
 export const AUTO_MODE_DOES =
-  "Once it's on, Draftly edits a few published posts at a time at the level you pick. Safe fixes overused AI words, stock phrases, your term rules, em dashes, emoji, exclamation points and heading case, and fills a missing SEO title or description. Full also applies the other sentence edits Optimize suggests.";
+  "Once it's on, Draftly edits a few published posts at a time at the level you pick. Safe fixes overused AI words, stock phrases, your term rules, em dashes, emoji, exclamation points and heading case, and fills a missing SEO title or description. Full also applies most other sentence edits Optimize suggests. It skips any edit that changes a number or adds a name, a dash, a \"not\" or a word like \"always\".";
 
 /** What auto mode never changes. */
 export const AUTO_MODE_DOES_NOT =
