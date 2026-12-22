@@ -52,7 +52,7 @@ const STEPS = [
   },
   {
     title: "Publish to your CMS",
-    body: "Send it to WordPress, Shopify, Ghost, Webflow, HubSpot or Squarespace in one click. On Autopilot, it can publish to WordPress and Shopify on a schedule.",
+    body: "Send it to WordPress, Shopify, Ghost, Webflow, HubSpot or Squarespace in one click. On Autopilot, it can publish to WordPress and Shopify on a schedule you turn on, once Search Console is connected.",
   },
 ];
 

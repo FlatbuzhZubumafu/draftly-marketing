@@ -218,8 +218,8 @@ export default async function ForTeamsPage() {
           <Section id="publishing" title="Publishing to the CMS your team already uses">
             <p>
               Posts go to WordPress, Shopify, Ghost, Webflow, HubSpot or Squarespace in one click. On {growth.name} and
-              above, Draftly emails you when posts are ready. Autopilot adds posting schedules: Draftly picks topics,
-              writes and publishes to WordPress and Shopify on the cadence you set.
+              above, Draftly emails you when posts are ready. Autopilot adds posting schedules you turn on: Draftly picks
+              topics and writes, and publishes to WordPress and Shopify once Search Console is connected.
             </p>
             <ProductFigure shot={INTEGRATIONS_SHOT} className="mt-2" />
           </Section>

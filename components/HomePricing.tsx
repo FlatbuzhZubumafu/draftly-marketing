@@ -17,8 +17,8 @@ export async function HomePricing() {
             </AccentText>
           </h2>
           <p className="text-lg" style={{ color: "var(--color-text-secondary)" }}>
-            Start with one free post. Upgrade when you want more posts, your choice of AI model or a blog that runs on
-            a schedule.
+            Start with one free post. Upgrade when you want more posts, your choice of AI model or posting schedules
+            you turn on.
           </p>
         </div>
         <div className="reveal" style={{ transitionDelay: "0.1s" }}>

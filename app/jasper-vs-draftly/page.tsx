@@ -74,7 +74,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Does Jasper publish to WordPress?",
-    a: "WordPress isn't on Jasper's integrations page. Draftly publishes to WordPress in one click, and its Autopilot plan publishes on a schedule.",
+    a: "WordPress isn't on Jasper's integrations page. Draftly publishes to WordPress in one click, and its Autopilot plan can publish on a schedule you turn on, once Search Console is connected.",
   },
   {
     q: "Does Draftly work outside the United States?",
@@ -532,7 +532,8 @@ export default async function JasperVsDraftlyPage() {
             <p>
               WordPress isn&apos;t on Jasper&apos;s integrations page.
               <SourceLinks items={[SRC.integrations]} /> Draftly publishes in one click to WordPress, Shopify, Webflow, Ghost, HubSpot and
-              Squarespace. On Autopilot (${AUTOPILOT.price} a month) it writes and publishes to WordPress and Shopify on a schedule you set.
+              Squarespace. On Autopilot (${AUTOPILOT.price} a month) it writes on a schedule you turn on and publishes to WordPress and Shopify
+              once Search Console is connected.
             </p>
           </KeywordSection>
 
