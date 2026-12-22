@@ -252,10 +252,18 @@ test("every share image entry points at a file that exists and isn't retired", (
   }
 });
 
+test("the demo video's captions make no ranking promise", () => {
+  // "actually ranks and" was cut from the narrated demo (audio, captions and on-screen text) on 2026-12-22.
+  const vtt = readFileSync(join(ROOT, "public", "videos", "draftly-demo.en.vtt"), "utf8");
+  assert.doesNotMatch(vtt, /\branks?\b/i);
+  assert.match(vtt, /to create content that reads well\./);
+});
+
 test("nothing renders VideoSection while its narration still says the old claims", () => {
   // components/VideoSection.tsx plays draftly-demo-narrated.*, whose audio and captions still say the
-  // content "actually ranks". Its TRANSCRIPT was edited and no longer matches the audio. Re-record the
-  // narration and captions before importing it again, then delete this test.
+  // post has "SEO and GEO optimizations already in place". Its TRANSCRIPT was edited and no longer matches
+  // the audio on that line. Re-record it and update the captions before importing VideoSection again,
+  // then delete this test.
   const files = ["app", "components", "lib"].flatMap((d) => sourceFiles(join(ROOT, d)));
   const importers = files.filter((f) => !f.endsWith("VideoSection.tsx") && /from\s+["'][^"']*VideoSection["']/.test(readFileSync(f, "utf8")));
   assert.deepEqual(importers.map((f) => relative(ROOT, f)), []);
