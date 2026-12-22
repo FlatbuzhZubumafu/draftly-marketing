@@ -86,7 +86,7 @@ export const DIFFERENCE: Record<FeatureId, Difference> = {
       "The reason for each one, like stock transitions or filler words",
       "Human voice, Readability and SEO scores beside it",
     ],
-    close: "Edit then rewrites only the flagged sentences. Numbers, quotes and links stay exactly as written.",
+    close: "On paid plans, Edit then rewrites only the flagged sentences. Numbers, quotes and links stay exactly as written.",
   },
   editor: {
     problem: "Checking copy you already have usually means copying it out of your CMS, into a tool, and back again.",
@@ -95,7 +95,7 @@ export const DIFFERENCE: Record<FeatureId, Difference> = {
     points: [
       "Takes pasted text, a page URL or a post from your CMS",
       "Scores the copy against your writing rules and brand voice",
-      "Rewrites only the flagged sentences",
+      "Rewrites only the flagged sentences, on paid plans",
       "Shows the price before it runs",
     ],
     close: "You accept or reject each change.",

@@ -159,6 +159,11 @@ const RETIRED: { phrase: RegExp; why: string }[] = [
   { phrase: /edit_copy on your free monthly credits/, why: "edit_copy needs a paid plan" },
   { phrase: /free post includes 2 rewrites|2 free on your first post/, why: "rewrites use the one free generation" },
   { phrase: /optimize up to 5 posts/i, why: "Optimize on Free uses the one free generation, which it can't be" },
+  // An Edit (editor_edit) counts against Free's one generation and can never be the first one
+  // (free-generation-kinds.ts FIRST_KINDS = post, mcp_post), so Edit needs a paid plan.
+  { phrase: /Every plan\. The score comes with Check and the fix with Edit|Every plan, priced per run in credits/, why: "Edit needs a paid plan" },
+  { phrase: /this same check, then Edit rewrites|Then Edit rewrites only the flagged sentences/, why: "Edit needs a paid plan" },
+  { phrase: /cta: "Free first post\. No credit card\.", button: "Fix the flagged sentences"/, why: "fixing needs a paid plan" },
   { phrase: /fixes posts across your site on its own/, why: "auto mode is opt-in" },
   { phrase: /ready to publish\." \}|saved to Draftly, ready to publish/, why: "a person publishes from Draftly" },
 ];

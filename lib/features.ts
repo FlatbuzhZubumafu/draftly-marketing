@@ -292,27 +292,27 @@ export const FEATURES: Feature[] = [
     name: "AI detection score",
     icon: "ScanSearch",
     category: "check",
-    summary: "A Reads as AI score and the exact passages that sound machine-written, with a one-click fix.",
+    summary: "A Reads as AI score and the exact passages that sound machine-written, with a one-click fix on paid plans.",
     title: "AI Detection Score That Fixes Flagged Sentences | Draftly",
     description:
       "Draftly gives your copy an AI detection score, highlights the passages that read machine-written and rewrites only those sentences. Works on any copy you paste.",
     h1: { lead: "An AI detection score with", accent: "the sentences to fix" },
     intro: [
       "Draftly gives every piece of copy a Reads as AI score from 0 to 100, lower is better. It flags the passages that pull the score up and says why: stock transitions, three-item lists, sentences all the same length, filler words.",
-      "Then Edit rewrites only the flagged sentences. Numbers, quotes and links stay exactly as written.",
+      "On paid plans, Edit then rewrites only the flagged sentences. Numbers, quotes and links stay exactly as written.",
     ],
     steps: [
       { title: "Bring in copy", text: "A Draftly post, or anything you paste in, load from a URL or pull from your CMS." },
       { title: "See the score", text: "Reads as AI, Human voice, Readability and SEO, side by side." },
-      { title: "Fix only what's flagged", text: "Edit rewrites the flagged sentences and leaves the rest alone. You keep or reject each change." },
+      { title: "Fix only what's flagged", text: "On a paid plan, Edit rewrites the flagged sentences and leaves the rest alone. You keep or reject each change." },
     ],
     shot: editorShot,
-    plans: "Every plan. The score comes with Check and the fix with Edit, each about 2 credits per 1,000 words on the default model.",
+    plans: "Check gives the score on every plan, for about 2 credits per 1,000 words on the default model. Edit fixes the flagged sentences on paid plans, for about the same.",
     limits: ["No detector is perfect. Treat the score as a list of passages to reread before you publish."],
     faqs: [
-      { q: "How much does the AI detector cost?", a: "Checking costs about 2 credits per 1,000 words on the default model, with a minimum of 2, and so does fixing the flagged sentences with Edit. The price shows before anything runs." },
+      { q: "How much does the AI detector cost?", a: "Checking costs about 2 credits per 1,000 words on the default model, with a minimum of 2, on every plan. Fixing the flagged sentences with Edit costs about the same and needs a paid plan. The price shows before anything runs." },
       { q: "Does it change my facts?", a: "No. Edit drops any rewrite that changes a number, quote or link." },
-      { q: "Can it rewrite the parts that sound like AI?", a: "Yes. Edit rewrites only the sentences the detector flags and leaves the rest alone. You keep or reject each change." },
+      { q: "Can it rewrite the parts that sound like AI?", a: "Yes, on a paid plan. Edit rewrites only the sentences the detector flags and leaves the rest alone. You keep or reject each change." },
     ],
     related: ["editor", "writing-rules", "brand-voice"],
     ogAlt: "Draftly's AI content detector: a Reads as AI score with the passages that sound machine-written",
@@ -331,7 +331,7 @@ export const FEATURES: Feature[] = [
     h1: { lead: "An AI copy editor for", accent: "copy you already have" },
     intro: [
       "The Editor works on copy Draftly didn't write. Paste text, enter a page URL or pull a post from your CMS, and Draftly checks it against your writing rules and brand voice.",
-      "Check scores it and lists the sentences to look at. Edit rewrites only those sentences. You see the price before anything runs, about 2 credits per 1,000 words on the default model.",
+      "Check scores it and lists the sentences to look at. Edit rewrites only those sentences. You see the price before anything runs, about 2 credits per 1,000 words on the default model. Check is on every plan. Edit needs a paid plan.",
     ],
     steps: [
       { title: "Bring it in", text: "Paste text, enter a URL or choose a post from your connected CMS. Bringing it in is free." },
@@ -340,7 +340,7 @@ export const FEATURES: Feature[] = [
       { title: "Keep what you like", text: "Accept or reject each change, then copy it or save it as a Draftly post." },
     ],
     shot: editorShot,
-    plans: "Every plan, priced per run in credits.",
+    plans: "Check is on every plan, Free included. Edit needs a paid plan. Both are priced per run in credits.",
     limits: ["Pages brought in from a URL can pick up extra parts of the page, like related-post cards, and tables come through as plain lines. Paste the text when you want only the article checked."],
     compare: {
       draftly: "Reads the page from its URL and checks it.",
@@ -349,7 +349,7 @@ export const FEATURES: Feature[] = [
     },
     faqs: [
       { q: "Can Draftly check a page that's already published?", a: "Yes. Enter its URL in the Editor, or pull the post from your connected CMS." },
-      { q: "How much does the Editor cost?", a: "About 2 credits per 1,000 words on the default model, with a minimum of 2. The price shows before you run it." },
+      { q: "How much does the Editor cost?", a: "About 2 credits per 1,000 words on the default model, with a minimum of 2. The price shows before you run it. Check works on every plan. Edit needs a paid plan." },
     ],
     related: ["ai-detector", "writing-rules", "wordpress-plugin"],
     tool: { href: "/tools/blog-seo-checker", label: "free blog SEO checker" },
