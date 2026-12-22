@@ -12,13 +12,18 @@ const VIDEO: DemoVideoSources = {
 };
 
 // The narrated voiceover, also used as the video's transcript.
+// 2026-12-22: two lines here no longer match the recorded narration. The audio in
+// draftly-demo-narrated.mp4/.webm and the captions in draftly-demo.en.vtt still say the
+// content "actually ranks" and has "SEO and GEO optimizations already in place", claims
+// Draftly can't back. Re-record those two lines (and update the captions) before this
+// section goes back on a page. Nothing imports VideoSection today.
 const TRANSCRIPT = [
-  "This is Draftly, the AI copywriter that absolutely hates AI copy! It was designed and built by SEO developers in Utah's Silicon Slopes to create content that actually ranks and reads well. Here's how it works.",
+  "This is Draftly, the AI copywriter that absolutely hates AI copy! It was designed and built by SEO developers in Utah's Silicon Slopes to write blog posts that sound like you and follow SEO basics. Here's how it works.",
   "It all starts with your website. Think of it as your home address. It's where everything begins. Draftly reviews your site to see how you talk to your customers, and learns how you like to write.",
   "Then, using our blend of copywriting expertise and data, it tunes your brand voice to match how you write, and what you write about. All of that feeds into your Brand Voice: a custom set of controls for the tone of your writing, which you can adjust any time.",
   "Once Draftly knows how you like to write, it gets to work. Reading the news, checking keywords, and researching the latest trends in your industry, to find what you should be writing about, and how it affects your brand. It's all ready for you to approve on day one.",
   "Once you approve a topic, Draftly starts writing, using our own blend of AI copywriting tools to make your content sound human, stand out, and stay fresh. Then, to keep it unique to you, it runs a series of draft passes, reviewing every line for common AI phrases and tells. It removes them, while keeping your brand intact and your message on track.",
-  "When you like what it wrote, it's ready to launch, with your SEO and GEO optimizations already in place.",
+  "When you like what it wrote, it's ready to launch, with its meta title, description and URL slug already written.",
   "Then publish it in one click to WordPress, Shopify, Webflow, Ghost, Squarespace, or HubSpot. And if you'd rather plug Draftly into your own workflow, the Draftly MCP connector works with popular AI tools like Claude, ChatGPT, and Cursor, so you can start improving your content today.",
   "Get started with your first post free, at draftly.blog!",
 ].join(" ");
@@ -28,7 +33,7 @@ const videoJsonLd = {
   "@type": "VideoObject",
   name: "How Draftly works, from your website to a published post",
   description:
-    "A narrated walkthrough of Draftly: it learns your brand voice from your website, finds topics that fit, writes and checks each post for common AI phrases, adds SEO and GEO optimizations, and publishes to your CMS.",
+    "A narrated walkthrough of Draftly: it learns your brand voice from your website, finds topics that fit, writes and checks each post for common AI phrases, writes its meta title and description, and publishes to your CMS when you click Publish.",
   thumbnailUrl: `${SITE_URL}${VIDEO.poster}`,
   uploadDate: "2026-10-08",
   duration: "PT1M57S",

@@ -33,8 +33,8 @@ export function BeforeAfter() {
           </h2>
           <p className="max-w-xl mx-auto text-lg" style={{ color: "var(--color-text-secondary)" }}>
             Draftly is a self-learning, self-healing, strict copywriter and editor that absolutely hates AI copy. One click
-            gets you a post in your brand&apos;s voice, with no made-up stats and the AI tells already edited out, so you&apos;re not
-            rewriting it before it goes live.
+            gets you a post in your brand&apos;s voice, with its figures checked against the sources it was given and the AI
+            tells already edited out, so you&apos;re not rewriting it before it goes live.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
