@@ -1,46 +1,157 @@
-// The Draftly MCP connector: its URL and the tools it exposes. Used by /mcp and
-// /llms.txt so both list the same tools.
+// The Draftly MCP connector: its URL, its tools and its setup steps. Used by /mcp,
+// the pricing page and /llms.txt so all of them list the same things. No imports,
+// so the unit tests can load it directly.
+//
+// The tool list mirrors the app (draftly.blog repo, origin/main b86299d):
+// supabase/functions/mcp/index.ts registers 23 tools, and _shared/mcp-auth.ts
+// MCP_TOOL_ACCESS sets who may call each one. get_account_status is the 24th,
+// added by the app's 2026-12-22 connector work. Free-plan rules come from
+// _shared/free-generation-kinds.ts: one free generation per account, shared by the
+// app, edit_copy and the connector, and only a first post (app or save_draft) can
+// use it. If the app's list changes, change TOOLS and lib/tools/__tests__/claims.test.ts.
 export const MCP_URL = "https://app.draftly.blog/mcp";
 
 /** The cheapest plan that includes a tool. "Free" tools work on every plan. */
 export type McpPlan = "Free" | "Solopreneur" | "Growth" | "Autopilot";
 
-/** `writes`: the tool checks, edits or saves (and may spend credits); every other tool only reads. No tool publishes. */
-export const TOOLS: { name: string; does: string; plan: McpPlan; data?: boolean; writes?: boolean }[] = [
-  { name: "get_brand_context", does: "Your brand voice, tone sliders, audience, vocabulary, writing samples, term rules and which writing rules are on, for each website.", plan: "Free" },
-  { name: "start_brand_setup", does: "First-time setup: shows which brand settings are empty and the checklist your AI follows to bring over what it already knows about your brand.", plan: "Free" },
-  { name: "import_brand_memory", does: "Brings your AI's notes on your brand (memory, instructions, style guides) into Draftly. Shows you a before and after first, saves only after you agree, never overwrites and can be undone.", plan: "Free", writes: true },
-  { name: "update_brand_rules", does: "Adds or removes term rules (write \"water heater\", never \"hot water unit\"), switches writing rules on or off and sets your voice sliders. Shows a preview first and saves only after you agree. Free.", plan: "Free", writes: true },
-  { name: "preview_brand_voice", does: "Writes the same short opening twice, with your brand voice and with none, so you can see what your voice settings change. Try slider values before saving them. Free, 20 a day.", plan: "Free" },
-  { name: "list_posts", does: "Your recent Draftly posts with status, word count, SEO score and human-voice score.", plan: "Free" },
-  { name: "get_post", does: "One post in full: body, meta title, meta description, slug and keywords.", plan: "Free" },
-  { name: "find_topics", does: "Your topic pipeline, suggested topics and newsroom articles ranked by brand relevance.", plan: "Free" },
-  { name: "research_keyword", does: "Search volume, difficulty, intent, cost per click, 12-month trend and related keywords.", plan: "Solopreneur", data: true },
-  { name: "get_serp", does: "Google's live first page for a query, People Also Ask questions, related searches and SERP features.", plan: "Growth", data: true },
-  { name: "get_domain_overview", does: "Organic keyword counts by ranking position and estimated traffic for any domain.", plan: "Growth", data: true },
-  { name: "get_competitors", does: "The domains competing with a site for the same keywords.", plan: "Growth", data: true },
-  { name: "get_keyword_gap", does: "Keywords a competitor ranks for that your site does not.", plan: "Autopilot", data: true },
-  { name: "get_backlinks_summary", does: "Backlinks, referring domains, domain rank and spam score for any domain.", plan: "Autopilot", data: true },
-  { name: "get_writing_brief", does: "Everything your AI needs to write for your brand: voice, rules, facts, sources and links. Free.", plan: "Free", writes: true },
-  { name: "check_draft", does: "Draftly checks your AI's draft and lists the sentences to fix: rule checks free, reader-quality check 3 credits.", plan: "Free", writes: true },
-  { name: "save_draft", does: "Saves the post to Draftly as a draft; marked ready only if it passed its last check. Free. Never publishes. The Free plan includes one new post, which you can keep revising.", plan: "Free", writes: true },
-  { name: "check_copy", does: "Checks copy you already have against your Draftly writing rules plus a readability review. Returns SEO, human-voice and readability scores and the sentences to fix. 2 credits per 1,000 words (minimum 2).", plan: "Free", writes: true },
-  { name: "edit_copy", does: "Fixes only the sentences that break a rule or read badly. Keeps numbers, quotes and links as written and never adds facts. Nothing is published. 2 credits per 1,000 words on the default model, more on premium models.", plan: "Free", writes: true },
-  { name: "detect_ai_writing", does: "Scores how machine-written copy reads (0 to 100) and lists the sentences to rewrite, with the reasons. Free, no credits.", plan: "Free" },
+/**
+ * What a tool does to your account:
+ * - read: only reads (the SEO data tools also use a data call).
+ * - draft: briefs, checks, edits or saves a draft, and may spend credits.
+ * - settings: changes a Draftly setting (brand memory, brand rules, your keyword list, which account the tools use).
+ * No tool publishes or changes your website.
+ */
+export type McpToolKind = "read" | "draft" | "settings";
+
+export type McpTool = { name: string; does: string; plan: McpPlan; kind: McpToolKind; data?: boolean };
+
+export const TOOLS: McpTool[] = [
+  { name: "get_account_status", does: "Your plan, credits and connections at a glance.", plan: "Free", kind: "read" },
+  { name: "get_brand_context", does: "Your brand voice, tone sliders, audience, vocabulary, writing samples, term rules and which writing rules are on, for each website.", plan: "Free", kind: "read" },
+  { name: "start_brand_setup", does: "First-time setup: shows which brand settings are empty and the checklist your AI follows to bring over what it already knows about your brand.", plan: "Free", kind: "read" },
+  { name: "import_brand_memory", does: "Adds your AI's notes on your brand (memory, instructions, style guides) to Draftly's brand memory. It returns a before and after first, and saves when your AI sends it again to apply, so ask to see the preview. Never overwrites, and you can undo it from the Brand memory panel.", plan: "Free", kind: "settings" },
+  { name: "update_brand_rules", does: "Adds or removes term rules (write \"water heater\", never \"hot water unit\"), switches writing rules on or off and sets your voice sliders. It returns a preview first and saves when your AI sends it again to apply. There is no undo button, so read the preview. Free.", plan: "Free", kind: "settings" },
+  { name: "add_keywords", does: "Adds keywords to your website's keyword list in Draftly, which topic ideas draw from first. Returns a preview first. Saving looks up search volume and difficulty, which uses data calls.", plan: "Solopreneur", kind: "settings", data: true },
+  { name: "preview_brand_voice", does: "Writes the same short opening twice, with your brand voice and with none, so you can see what your voice settings change. Try slider values before saving them. Saves nothing. Free, 20 a day.", plan: "Free", kind: "read" },
+  { name: "list_posts", does: "Your recent Draftly posts with status, word count, SEO score and human-voice score.", plan: "Free", kind: "read" },
+  { name: "get_post", does: "One post in full: body, meta title, meta description, slug and keywords.", plan: "Free", kind: "read" },
+  { name: "find_topics", does: "Your topic pipeline, suggested topics, your keyword list and newsroom articles ranked by brand relevance.", plan: "Free", kind: "read" },
+  { name: "research_keyword", does: "Search volume, difficulty, intent, cost per click, 12-month trend and related keywords.", plan: "Solopreneur", kind: "read", data: true },
+  { name: "get_serp", does: "Google's live first page for a query, People Also Ask questions, related searches and SERP features.", plan: "Growth", kind: "read", data: true },
+  { name: "get_domain_overview", does: "Organic keyword counts by ranking position and estimated traffic for any domain.", plan: "Growth", kind: "read", data: true },
+  { name: "get_competitors", does: "The domains competing with a site for the same keywords.", plan: "Growth", kind: "read", data: true },
+  { name: "get_keyword_gap", does: "Keywords a competitor ranks for that your site does not.", plan: "Autopilot", kind: "read", data: true },
+  { name: "get_backlinks_summary", does: "Backlinks, referring domains, domain rank and spam score for any domain.", plan: "Autopilot", kind: "read", data: true },
+  { name: "get_writing_brief", does: "Everything your AI needs to write for your brand: voice, rules, facts, sources and links. Free.", plan: "Free", kind: "draft" },
+  { name: "check_draft", does: "Draftly checks your AI's draft and lists the sentences to fix: rule checks free, reader-quality check 3 credits.", plan: "Free", kind: "draft" },
+  { name: "save_draft", does: "Saves the post to your Draftly account as a draft; marked ready only if it passed its last check. Never publishes. On Free, a new post here is your one free post, unless you already wrote it in the app.", plan: "Free", kind: "draft" },
+  { name: "check_copy", does: "Checks copy you already have against your Draftly writing rules plus a readability review. Returns SEO, human-voice and readability scores and the sentences to fix. 2 credits per 1,000 words (minimum 2).", plan: "Free", kind: "draft" },
+  { name: "edit_copy", does: "Fixes only the sentences that break a rule or read badly. Keeps numbers, quotes and links as written and never adds facts. Nothing is published. 2 credits per 1,000 words on the default model, more on premium models.", plan: "Solopreneur", kind: "draft" },
+  { name: "detect_ai_writing", does: "Scores how machine-written copy reads (0 to 100) and lists the sentences to rewrite, with the reasons. Free, no credits.", plan: "Free", kind: "read" },
+  { name: "list_accounts", does: "The Draftly accounts you belong to and which one the tools use now.", plan: "Free", kind: "read" },
+  { name: "switch_account", does: "Changes which Draftly account the tools use, for this and later chats.", plan: "Free", kind: "settings" },
 ];
 
-export const READ_ONLY_TOOL_COUNT = TOOLS.filter((t) => !t.writes).length;
+export const toolsOfKind = (kind: McpToolKind) => TOOLS.filter((t) => t.kind === kind);
+export const READ_ONLY_TOOL_COUNT = toolsOfKind("read").length;
+
+/** The tools a WordPress plugin plan can call (mcp-auth.ts: marketplace plans get the "editor" class only). */
+export const PLUGIN_PLAN_TOOLS = ["get_brand_context", "start_brand_setup", "import_brand_memory", "update_brand_rules", "check_copy", "edit_copy", "detect_ai_writing"];
+
+/** What the tools can and can't do, in plain sentences, for /mcp and /llms.txt. */
+export const TOOLS_SUMMARY =
+  `${TOOLS.length} tools. ${READ_ONLY_TOOL_COUNT} only read. ${toolsOfKind("draft").length} brief, check, edit or save drafts. ` +
+  `${toolsOfKind("settings").length} change your Draftly settings: brand memory, brand rules, your keyword list and which account the tools use. ` +
+  "None of them publishes or changes your website.";
+
+/** Who publishes. */
+export const PUBLISH_LINE =
+  "The connector saves drafts to your Draftly account. A person reviews each one and publishes it from Draftly.";
+
+/** Brand-rule and brand-memory changes steer later posts, so say so. */
+export const SETTINGS_LINE =
+  "Brand rules, brand memory and your keyword list steer every post Draftly writes afterwards, including Autopilot posts and WordPress auto mode fixes. Changes are previewed first. A brand memory import can be undone; a brand rule change has no undo button.";
 
 /** "Bring your own AI", in one plain line for /mcp and /llms.txt. */
 export const BYO_AI_LINE =
-  "Bring your own AI: your own Claude or ChatGPT can write the post on your existing subscription. Draftly briefs it, checks the draft and saves it to your account, and the checks cost a few credits.";
+  "Bring your own AI: your own Claude or ChatGPT can write the post on your existing subscription. Draftly briefs it, checks the draft and saves it to your account as a draft, and the checks cost a few credits.";
 
-/** What the Free plan gets from the connector, in one plain line for /mcp and /llms.txt. */
-export const FREE_PLAN_LINE =
-  "On the Free plan you can connect, write one post with your own AI and run checks on your free monthly credits. The live SEO data tools are on paid plans.";
+/** The Free plan's one free generation (free-generation-kinds.ts), as the connector sees it. */
+export const FREE_POST_LINE =
+  "Free includes one free post in total, shared by the Draftly app and the connector. Write it in the app or with your own AI, not both.";
+
+/** What the Free plan gets from the connector, in one plain line for /mcp, /pricing and /llms.txt. */
+export const FREE_PLAN_LINE = `${FREE_POST_LINE} On Free your AI can still read your brand voice, posts and topics and run checks on your free monthly credits. edit_copy and the live SEO data tools need a paid plan.`;
 
 /** Plain-language plan coverage for a tool. */
 export function toolPlans(plan: McpPlan): string {
   if (plan === "Free") return "Every plan, including Free";
   return plan === "Solopreneur" ? "Every paid plan" : plan === "Growth" ? "Growth, Autopilot" : "Autopilot";
+}
+
+/** The AI apps the site has setup steps for. Only list an app here with steps in CLIENT_SETUP. */
+export const MCP_CLIENTS = ["Claude", "ChatGPT", "Cursor", "Claude Code"] as const;
+
+/**
+ * Setup steps, one list per app, as plain text with **bold** for menu names. /mcp renders them and
+ * /llms.txt prints them, so the two can't disagree. ChatGPT's steps were updated to its current menus
+ * on 2026-10-15; the app's launch email (announcement.ts) still has the older "Apps & Connectors" steps.
+ */
+export const CLIENT_SETUP: { name: string; client: (typeof MCP_CLIENTS)[number]; steps: string[]; code?: string; codeAfterStep?: number }[] = [
+  {
+    name: "Claude (Web and Desktop App)",
+    client: "Claude",
+    steps: [
+      "Open **Customize**, then **Connectors**, then click **+ Add**.",
+      "Name it Draftly and paste the connector URL. Click **Add**.",
+      "Click **Connect**, sign in to Draftly and approve the connection.",
+      "Start a new chat and ask Claude to use Draftly.",
+    ],
+  },
+  {
+    name: "ChatGPT",
+    client: "ChatGPT",
+    steps: [
+      "Open **Plugins**, click **+** and choose **Add custom MCP server**.",
+      "Paste the connector URL and choose OAuth sign-in.",
+      "Sign in to Draftly and approve the connection.",
+    ],
+  },
+  {
+    name: "Cursor",
+    client: "Cursor",
+    steps: [
+      "Open **Settings**, then the MCP section, and add a new server. Or add this to `~/.cursor/mcp.json`:",
+      "Cursor opens Draftly's sign-in page. Approve the connection.",
+    ],
+    code: `{
+  "mcpServers": {
+    "draftly": { "url": "${MCP_URL}" }
+  }
+}`,
+    codeAfterStep: 0,
+  },
+  {
+    name: "Claude Code",
+    client: "Claude Code",
+    steps: [
+      "Run this in your terminal:",
+      "In Claude Code, type `/mcp`, pick draftly and choose **Authenticate**. Your browser opens Draftly's sign-in page.",
+    ],
+    code: `claude mcp add --transport http draftly ${MCP_URL}`,
+    codeAfterStep: 0,
+  },
+];
+
+/** CLIENT_SETUP as plain text (no markdown markers) for /llms.txt. */
+export function clientSetupText(): string {
+  const plain = (s: string) => s.replace(/\*\*/g, "");
+  return CLIENT_SETUP.map((c) => {
+    const lines = c.steps.flatMap((s, i) => {
+      const out = [`${i + 1}. ${plain(s)}`];
+      if (c.code && c.codeAfterStep === i) out.push("", "```", c.code, "```", "");
+      return out;
+    });
+    return [`### ${c.name}`, "", ...lines].join("\n");
+  }).join("\n\n");
 }
