@@ -144,9 +144,9 @@ export default async function AiCopywriterPage() {
             </p>
             <ProductFigure shot={GUIDE_SHOTS.brandVoice} className="mt-2" />
             <p>
-              <B>No invented numbers.</B>{" "}
-              Draftly&apos;s rules forbid made-up statistics, quotes and testimonials. If a
-              figure isn&apos;t in your site or your brief, it stays out of the post.
+              <B>Numbers need a source.</B>{" "}
+              Draftly&apos;s rules forbid made-up statistics, quotes and testimonials, and a checker flags
+              figures that aren&apos;t in the material the writer was given, such as your site or your brief.
             </p>
             <p>
               The full list of rules, with before and after examples, is in our guide to{" "}

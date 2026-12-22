@@ -152,6 +152,7 @@ const RETIRED: { phrase: RegExp; why: string }[] = [
   { phrase: /published on your schedule/, why: "Autopilot runs only on schedules you turn on and publishes live only with Search Console" },
   { phrase: /actually ranks/i, why: "no ranking evidence" },
   { phrase: /voice, with no made-up stats/, why: "the fact checker can't confirm every figure" },
+  { phrase: /No invented numbers|it stays out of the post/, why: "the checker flags unsourced figures; it can't promise none get through" },
   { phrase: /OpenClaw|Hermes Agent/, why: "no setup docs for these apps" },
   { phrase: /Grok, Cursor/, why: "Grok in a works-with list; no setup docs" },
   { phrase: /which publishes to six CMSs|connect to Draftly, which publishes/, why: "the connector never publishes" },
