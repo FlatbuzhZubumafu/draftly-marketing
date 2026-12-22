@@ -349,7 +349,7 @@ export const SEOBOT_ALTERNATIVES: DecisionPage = {
     {
       tool: "draftly",
       bestFor: "posts you approve, in your brand voice",
-      summary: `Solopreneur is $${SOLO.price} a month for ${SOLO.posts.toLowerCase()}. You pick the topic from your industry's news, read the draft, and publish in one click to ${draftlyPublishing}. Autopilot, $${AUTOPILOT.price} a month, adds posting schedules for WordPress and Shopify.`,
+      summary: `Solopreneur is $${SOLO.price} a month for ${SOLO.posts.toLowerCase()}. You pick the topic from your industry's news, read the draft, and publish in one click to ${draftlyPublishing}. Autopilot, $${AUTOPILOT.price} a month, adds posting schedules you turn on, publishing to WordPress and Shopify once Search Console is connected.`,
       pickIf: "SEObot's posts didn't sound like your business and you want a say before anything goes live.",
       skipIf: "You want zero involvement, or you need posts in languages other than English. Draftly serves US businesses.",
     },

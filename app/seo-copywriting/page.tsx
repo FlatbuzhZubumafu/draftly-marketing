@@ -168,9 +168,10 @@ export default async function SeoCopywritingPage() {
               No invented statistics
             </h3>
             <p>
-              Every number needs a source from the material Draftly was given, such as your website or the brief. If the
-              figure is missing, it stays out of the post. Sources are named inline, so you won&apos;t see &ldquo;experts
-              say&rdquo; or &ldquo;studies show&rdquo;. Quotes use a person&apos;s exact words or don&apos;t appear at all.
+              Every number needs a source from the material Draftly was given, such as your website or the brief. A
+              checker compares the figures in each post with that material and flags any it can&apos;t find. Sources are
+              named inline, so you won&apos;t see &ldquo;experts say&rdquo; or &ldquo;studies show&rdquo;. The rules say
+              quotes use a person&apos;s exact words or don&apos;t appear at all.
             </p>
             <h3 className="text-lg font-semibold" style={{ color: "var(--color-text-primary)" }}>
               No contrast phrasing or hedges

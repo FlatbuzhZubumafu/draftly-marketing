@@ -69,8 +69,10 @@ export const WP_PLANS: WpPlan[] = [
     name: "Free",
     monthly: 0,
     yearly: 0,
-    pitch: "Try every part of the plugin on your own posts.",
-    values: ["5 posts", "3", null, "500-word sample", null],
+    // Optimize is an AI edit, which the Free plan's one free generation can't cover
+    // (app: _shared/free-generation-kinds.ts, editor_edit), so Free checks posts only.
+    pitch: "Check up to 5 of your posts. Optimize needs a paid plan.",
+    values: ["Check 5 posts", "3", null, "500-word sample", null],
   },
   {
     id: "optimize",

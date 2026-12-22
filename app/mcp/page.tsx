@@ -5,7 +5,7 @@ import { getHomepageData } from "@/lib/graphql";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CopyUrl } from "@/components/CopyUrl";
-import { BYO_AI_LINE, FREE_PLAN_LINE, MCP_URL, READ_ONLY_TOOL_COUNT, TOOLS, toolPlans } from "@/lib/mcp";
+import { BYO_AI_LINE, CLIENT_SETUP, FREE_PLAN_LINE, MCP_URL, PLUGIN_PLAN_LINE, PUBLISH_LINE, SETTINGS_CHANGE_LINE, SETTINGS_LINE, TOOLS, TOOLS_SUMMARY, toolPlans } from "@/lib/mcp";
 import { TocLayout } from "@/components/OnThisPage";
 import { KeepReading } from "@/components/KeepReading";
 import { ModelName } from "@/components/ProviderLogo";
@@ -32,45 +32,27 @@ const ALLOWANCES = [
   { plan: "Autopilot", price: "$100/month", calls: "300 a month", data: "Every dataset, including keyword gaps and backlinks" },
 ];
 
-const CLIENTS: { name: string; steps: React.ReactNode[] }[] = [
-  {
-    name: "Claude (Web and Desktop App)",
-    steps: [
-      <>Open <strong>Customize</strong>, then <strong>Connectors</strong>, then click <strong>+ Add</strong>.</>,
-      <>Name it Draftly and paste the connector URL above. Click <strong>Add</strong>.</>,
-      <>Click <strong>Connect</strong>, sign in to Draftly and approve the connection.</>,
-      <>Start a new chat and ask Claude to use Draftly.</>,
-    ],
-  },
-  {
-    name: "ChatGPT",
-    steps: [
-      <>Open <strong>Plugins</strong>, click <strong>+</strong> and choose <strong>Add custom MCP server</strong>.</>,
-      <>Paste the connector URL above and choose OAuth sign-in.</>,
-      <>Sign in to Draftly and approve the connection.</>,
-    ],
-  },
-  {
-    name: "Cursor",
-    steps: [
-      <>Open <strong>Settings</strong>, then the MCP section, and add a new server. Or add this to <code>~/.cursor/mcp.json</code>:</>,
-      <pre key="cursor" className="text-xs sm:text-sm rounded-lg p-3 overflow-x-auto" style={{ background: "#111", color: "#eee" }}>{`{
-  "mcpServers": {
-    "draftly": { "url": "${MCP_URL}" }
-  }
-}`}</pre>,
-      <>Cursor opens Draftly&apos;s sign-in page. Approve the connection.</>,
-    ],
-  },
-  {
-    name: "Claude Code",
-    steps: [
-      <>Run this in your terminal:</>,
-      <pre key="cc" className="text-xs sm:text-sm rounded-lg p-3 overflow-x-auto" style={{ background: "#111", color: "#eee" }}>{`claude mcp add --transport http draftly ${MCP_URL}`}</pre>,
-      <>In Claude Code, type <code>/mcp</code>, pick draftly and choose <strong>Authenticate</strong>. Your browser opens Draftly&apos;s sign-in page.</>,
-    ],
-  },
-];
+/** "**Menu**" and "`code`" in a setup step, as <strong> and <code>. */
+function richStep(text: string): React.ReactNode {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) =>
+    part.startsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part.startsWith("`") ? <code key={i}>{part.slice(1, -1)}</code> : part,
+  );
+}
+
+const CLIENTS: { name: string; steps: React.ReactNode[] }[] = CLIENT_SETUP.map((c) => ({
+  name: c.name,
+  steps: c.steps.flatMap((step, i) => {
+    const out: React.ReactNode[] = [<>{richStep(step)}</>];
+    if (c.code && c.codeAfterStep === i) {
+      out.push(
+        <pre key={`${c.client}-code`} className="text-xs sm:text-sm rounded-lg p-3 overflow-x-auto" style={{ background: "#111", color: "#eee" }}>
+          {c.code}
+        </pre>,
+      );
+    }
+    return out;
+  }),
+}));
 
 const PROMPTS = [
   "Use Draftly to pull my brand voice, then research the keyword “roof replacement cost” and outline a post that can rank for it.",
@@ -82,11 +64,19 @@ const PROMPTS = [
 const FAQS = [
   {
     q: "What is the Draftly MCP connector?",
-    a: "It is a Model Context Protocol server at app.draftly.blog/mcp. Once you connect it, Claude, ChatGPT or Cursor can read your Draftly brand voice, posts and topic ideas, look up live SEO data, and have Draftly check and save the drafts it writes.",
+    a: "It is a Model Context Protocol server at app.draftly.blog/mcp. Once you connect it, Claude, ChatGPT, Cursor or Claude Code can read your Draftly brand voice, posts and topic ideas, look up live SEO data on paid plans, and have Draftly check and save the drafts it writes.",
+  },
+  {
+    q: "Can the connector publish or change my website?",
+    a: `No. ${PUBLISH_LINE} ${SETTINGS_CHANGE_LINE}`,
   },
   {
     q: "Which plans include it?",
-    a: "Every plan can connect, Free included. On Free, your assistant can read your brand voice, posts and topic ideas, write one post with your own AI, and run check_draft, check_copy and edit_copy on your free monthly credits. The live SEO data tools (keyword research, Google results, domain overviews, competitors, keyword gaps and backlinks) come with Solopreneur, Growth and Autopilot.",
+    a: `Every plan can connect, Free included. ${FREE_PLAN_LINE} ${PLUGIN_PLAN_LINE}`,
+  },
+  {
+    q: "Which AI apps does it work with?",
+    a: "This page has setup steps for Claude, ChatGPT, Cursor and Claude Code, and those are the apps we support. Your app needs to support remote MCP servers with OAuth sign-in.",
   },
   {
     q: "Where does the SEO data come from?",
@@ -119,7 +109,7 @@ export default async function McpPage() {
         description: DESCRIPTION,
         url: "https://www.draftly.blog/mcp",
         datePublished: "2026-10-06",
-        dateModified: "2026-10-08",
+        dateModified: "2026-12-22",
         author: authorRef,
         publisher: { "@type": "Organization", name: "Draftly", url: "https://www.draftly.blog" },
       },
@@ -145,9 +135,10 @@ export default async function McpPage() {
               </AccentText>
             </h1>
             <p className="text-lg mb-8" style={{ color: "var(--color-text-secondary)" }}>
-              Paste one URL into Claude, ChatGPT or Cursor. Your assistant gets your brand voice, your posts and your
-              topic ideas, plus live keyword, Google and backlink data, so it plans and writes like someone who knows your
-              business. Free accounts can connect and write one post with their own AI. Live SEO data comes with a paid plan.
+              Paste one URL into Claude, ChatGPT, Cursor or Claude Code. Your assistant gets your brand voice, your posts
+              and your topic ideas, plus live keyword, Google and backlink data on paid plans, so it plans and writes like
+              someone who knows your business. It saves drafts to Draftly, and you review and publish them there. Free
+              accounts can connect, and their one free post can come from the app or from their own AI.
             </p>
             <p className="text-sm font-semibold mb-2">Connector URL</p>
             <CopyUrl url={MCP_URL} />
@@ -204,15 +195,16 @@ export default async function McpPage() {
               What Your Assistant Can Do
             </h2>
             <p className="mb-4" style={{ color: "var(--color-text-secondary)" }}>
-              {TOOLS.length} tools. {READ_ONLY_TOOL_COUNT} only read your data; the other {TOOLS.length - READ_ONLY_TOOL_COUNT} brief,
-              check, edit or save drafts, and none of them publishes. Tools marked with a data call use your monthly SEO data
-              allowance.
+              {TOOLS_SUMMARY} {PUBLISH_LINE} Tools marked with a data call use your monthly SEO data allowance.
+            </p>
+            <p className="mb-4" style={{ color: "var(--color-text-secondary)" }}>
+              {SETTINGS_LINE}
             </p>
             <p className="mb-4" style={{ color: "var(--color-text-secondary)" }}>
               {BYO_AI_LINE}
             </p>
             <p className="mb-8" style={{ color: "var(--color-text-secondary)" }}>
-              {FREE_PLAN_LINE}
+              {FREE_PLAN_LINE} {PLUGIN_PLAN_LINE}
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm min-w-[560px]">
@@ -266,7 +258,7 @@ export default async function McpPage() {
                 assistant can match what already works on your site.
               </p>
               <p>
-                If you would rather have Draftly write and publish the posts itself, see{" "}
+                If you would rather have Draftly write the posts for you, see{" "}
                 <a href="/ai-copywriter" style={{ color: "var(--color-accent)" }}>
                   how Draftly works as an AI copywriter
                 </a>
@@ -331,7 +323,8 @@ export default async function McpPage() {
               Start With One Free Post
             </h2>
             <p className="mb-8" style={{ color: "var(--color-text-secondary)" }}>
-              Paste your URL and Draftly writes your first post. Then connect your AI and write one more with it, free.
+              Paste your URL and Draftly writes your first post free. Then connect your AI to plan and check posts in your
+              brand voice.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <a href={registerUrl} className="btn btn-primary">{s.heroCtaText}</a>

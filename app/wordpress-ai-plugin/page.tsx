@@ -8,6 +8,7 @@ import { KeepReading } from "@/components/KeepReading";
 import { WordPressCompare } from "@/components/WordPressCompare";
 import { WordPressPlans } from "@/components/WordPressPlans";
 import { PAID_PLANS } from "@/lib/pricing";
+import { AUTO_MODE_DOES, AUTO_MODE_DOES_NOT, AUTO_MODE_UNDO } from "@/lib/automation";
 import { imageObjectJsonLd } from "@/lib/product-shots";
 import { jsonLdHtml } from "@/lib/schema";
 import { WP_PLANS, WP_PLUGIN_DOWNLOAD_PATH, WP_PLUGIN_PATH, WP_PLUGIN_VERSION, WP_SHOTS, WP_TOP_UPS } from "@/lib/wordpress-plugin";
@@ -62,11 +63,11 @@ const FIXES: { title: string; body: string; soon?: boolean }[] = [
   },
   {
     title: "Old posts nobody has time for",
-    body: "Turn on auto mode and Draftly works through your published posts a few at a time, at Safe or Full. Every change is a revision you can revert.",
+    body: "Auto mode is off until you turn it on, on a paid plan. Once it's on, Draftly works through your published posts a few at a time, at Safe or Full. Every change is a revision you can revert.",
   },
   {
     title: "Missing meta titles and descriptions",
-    body: "Auto mode fills them in Yoast SEO, Rank Math or All in One SEO, so they show up where you already edit them.",
+    body: "Once you turn on auto mode, it fills missing ones in Yoast SEO, Rank Math or All in One SEO, so they show up where you already edit them. It never rewrites a title or description you already have.",
   },
   {
     title: "Bulk meta for the whole site",
@@ -101,7 +102,7 @@ const SEO_PLUGINS = [
 const FAQS: Faq[] = [
   {
     q: "Does it publish without asking?",
-    a: "No. By default Optimize only suggests edits, and nothing on your site changes until you approve them. On a paid plan you can turn on auto mode, which applies edits to your posts by itself at the level you choose: Safe (writing-rule fixes, AI-sounding phrases, headings, missing SEO titles and descriptions) or Full (everything Optimize suggests). It works only on posts, never pages, and stays within your plan's monthly allowance. Every change, approved or automatic, is saved as a WordPress revision you can revert. A post reaches your site from Draftly only when you send it from the Draftly app yourself, or when you turn on scheduled publishing on Draftly's Autopilot plan.",
+    a: `No. By default Optimize only suggests edits, and nothing on your site changes until you approve them. Auto mode is opt-in: it does nothing until a WordPress administrator turns it on, on a paid plan. ${AUTO_MODE_DOES} ${AUTO_MODE_DOES_NOT} It stays within your plan's monthly allowance. ${AUTO_MODE_UNDO} A new post reaches your site from Draftly only when you send it from the Draftly app yourself, or when you turn on an Autopilot posting schedule with Search Console connected.`,
   },
   {
     q: "Will it change my SEO plugin settings?",
@@ -309,13 +310,13 @@ export default function WordPressAiPluginPage() {
             <p>Available to businesses in the United States only.</p>
             <p>
               <B>Coming soon</B>{" "}marks features in your plan that aren&apos;t in the plugin yet. Version {WP_PLUGIN_VERSION}{" "}
-              does Check, Optimize with review and approval, Revert, auto mode, and SEO titles and descriptions in Yoast
+              does Check, Optimize with review and approval, Revert, opt-in auto mode, and SEO titles and descriptions in Yoast
               SEO, Rank Math and All in One SEO. De-AI already runs in the Draftly web editor.
             </p>
             <p>
-              If you want Draftly to write new posts too, topic ideas from your industry&apos;s news, AI images and
-              autopilot publishing come with the <A href="/pricing">main Draftly plans</A>, from ${PAID_PLANS[0].price} a
-              month.
+              If you want Draftly to write new posts too, topic ideas from your industry&apos;s news and AI images come
+              with the <A href="/pricing">main Draftly plans</A>, from ${PAID_PLANS[0].price} a month. Autopilot posting
+              schedules come with the ${PAID_PLANS[PAID_PLANS.length - 1].price} Autopilot plan.
             </p>
           </div>
         </section>
@@ -352,8 +353,8 @@ export default function WordPressAiPluginPage() {
           </div>
 
           <DarkCta
-            title="Try it on up to 5 posts free"
-            body="Download the plugin, connect it to a free Draftly account and optimize up to 5 posts. No credit card."
+            title="Check up to 5 posts free"
+            body="Download the plugin, connect it to a free Draftly account and check up to 5 posts. Optimize needs a paid plan. No credit card."
             href={WP_PLUGIN_DOWNLOAD_PATH}
             label="Download for Free"
           />

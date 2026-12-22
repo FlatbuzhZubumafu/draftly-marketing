@@ -1,6 +1,13 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
+import { ConnectorDiagram } from "@/components/ConnectorDiagram";
 
 export type CardImage = { src: string; alt: string };
+
+/** Cards whose picture is drawn in code instead of a screenshot, keyed by href. Used when no image is passed. */
+const THUMB_ART: Record<string, ReactNode> = {
+  "/mcp": <ConnectorDiagram compact className="w-full h-full justify-center" />,
+};
 
 /**
  * A linked card with a 16:10 thumbnail on top, a small label, the title and a blurb.
@@ -34,6 +41,10 @@ export function ThumbCard({
       {image ? (
         <span className="relative block w-full" style={{ aspectRatio: "16 / 10", borderBottom: "1px solid var(--color-border)", background: "#f0efed" }}>
           <Image src={image.src} alt={image.alt} fill sizes={sizes} className="object-cover object-top" />
+        </span>
+      ) : THUMB_ART[href] ? (
+        <span className="block w-full overflow-hidden p-3" style={{ aspectRatio: "16 / 10", borderBottom: "1px solid var(--color-border)", background: "#f0efed" }}>
+          {THUMB_ART[href]}
         </span>
       ) : null}
       <span className="flex flex-col flex-1 p-5">

@@ -156,7 +156,7 @@ export const TABLE: TableRow[] = [
   { label: "Linked the business's own pages in our test", draftly: true, draftlyNote: "4 of 4 posts", jasper: false, jasperNote: "0 of 4 posts" },
   { label: "One-click publish to WordPress", feature: "publishing", draftly: true, jasper: false, jasperNote: "Not on its integrations page" },
   { label: "Publish to Shopify, Webflow, Ghost, HubSpot, Squarespace", draftly: true, jasper: "Webflow app" },
-  { label: "Scheduled auto-publishing", feature: "autopilot", draftly: true, draftlyNote: "Autopilot plan", jasper: false, jasperNote: "Not listed" },
+  { label: "Scheduled auto-publishing", feature: "autopilot", draftly: true, draftlyNote: "Autopilot plan, with Search Console connected", jasper: false, jasperNote: "Not listed" },
   { label: "Claude and ChatGPT connector (MCP)", feature: "mcp", draftly: true, draftlyNote: "Every plan", jasper: true, jasperNote: "Business plan only" },
   { label: "Ads, emails and social posts", draftly: false, draftlyNote: "Blog posts only", jasper: true, jasperNote: "100+ agents" },
   { label: "Languages other than English", draftly: false, draftlyNote: "US businesses only", jasper: true, jasperNote: "30+ languages" },

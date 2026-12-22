@@ -80,8 +80,7 @@ export const GUIDE_THUMBS: Record<string, ProductShot> = {
     "Preview of the SEO copywriting rules page: a generic AI opening for a water heater post with four flagged rules beside Draftly's opening for the same post with none", ""),
   "/best-ai-for-writing": shot("guide-thumb-best-ai.webp", 1280, 800,
     "Preview of the Best AI for writing page: the leaderboard of 14 models scored on formatting, voice and cost", ""),
-  "/mcp": shot("guide-thumb-mcp.webp", 1280, 800,
-    "Preview of the SEO MCP page: Claude, ChatGPT, Grok, Cursor, OpenClaw and Hermes Agent connecting to Draftly, which publishes to six CMSs", ""),
+  // "/mcp" has no screenshot: its card draws components/ConnectorDiagram (ThumbCard THUMB_ART).
   "/ai-seo-agency-vs-tool": shot("guide-thumb-agency-vs-tool.webp", 1280, 800,
     "Preview of the AI SEO agency vs tool page: a table matching business situations to an agency, a tool or both", ""),
   "/jasper-vs-draftly": shot("guide-thumb-jasper-vs-draftly.webp", 1280, 800,

@@ -408,14 +408,14 @@ function Results({ outcome, registerUrl }: { outcome: Outcome; registerUrl: stri
               {d.sentences.length ? `Rewrite the ${plural(d.sentences.length, "flagged sentence")} in Draftly` : "Check and fix more copy in Draftly"}
             </h3>
             <p className="mt-2 leading-relaxed max-w-2xl" style={secondary}>
-              Draftly&apos;s Editor runs this same check, then Edit rewrites only the flagged sentences. Numbers, quotes and links stay exactly as written, and you keep or reject each change.
+              Draftly&apos;s Editor runs this same check on every plan. On a paid plan, Edit then rewrites only the flagged sentences. Numbers, quotes and links stay exactly as written, and you keep or reject each change.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a href={registerUrl} className="btn btn-primary">
                 {d.sentences.length ? "Fix the flagged sentences" : "Try Draftly free"}
               </a>
               <span className="text-sm" style={secondary}>
-                Free first post. No credit card.
+                {d.sentences.length ? "Checking is on every plan. Fixing needs a paid plan." : "Free first post. No credit card."}
               </span>
             </div>
             <p className="mt-4 text-sm" style={secondary}>

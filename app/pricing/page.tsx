@@ -14,6 +14,9 @@ import { PlanCompare } from "@/components/PlanCompare";
 import { BILLING_TERMS_HREF, CANCEL_NOTE, PAID_PLANS, PLANS, SITE_ADDON, TEAM_NOTE, paidPostCounts, paidPriceList, type Plan } from "@/lib/pricing";
 import { FaqList, faqJsonLd, type Faq } from "@/components/ArticleParts";
 import { jsonLdHtml, softwareApplicationJsonLd } from "@/lib/schema";
+import { AUTOPILOT_CREDITS_NOTE, AUTOPILOT_RULES } from "@/lib/automation";
+import { FREE_POST_LINE, PUBLISH_LINE } from "@/lib/mcp";
+import { ConnectorDiagram } from "@/components/ConnectorDiagram";
 
 export const revalidate = 3600;
 
@@ -45,8 +48,8 @@ const EVERY_PLAN = [
     body: "Slug, meta title, meta description and target keywords are written with the post.",
   },
   {
-    title: "Rewrites on Request",
-    body: "Tell Draftly what to change and it rewrites the post on the model that wrote it. Your free post includes 2 rewrites.",
+    title: "Search Console and Analytics",
+    body: "Connect Google Search Console and Analytics to see which searches bring people to your posts. Read-only access.",
   },
   {
     title: "One-Click Publishing",
@@ -60,7 +63,7 @@ const CREDIT_COSTS = [
   { action: "Image inside a post (Solopreneur and up)", credits: "53" },
   { action: "Outline", credits: "15 (free on paid plans)" },
   { action: "Topic refresh", credits: "10 (free on paid plans)" },
-  { action: "Rewrite", credits: "30 (50 on premium models). 2 free on your first post" },
+  { action: "Rewrite (paid plans)", credits: "30 (50 on premium models)" },
 ];
 
 const plan = (name: string) => PLANS.find((p) => p.name === name) as Plan;
@@ -107,7 +110,7 @@ export default async function PricingPage() {
             </h1>
             <p className="text-lg" style={{ color: "var(--color-text-secondary)" }}>
               Every plan writes in your brand&apos;s voice and publishes straight to your CMS. Paid plans add volume,
-              your choice of AI model, AI images inside your posts and, on Autopilot, a blog that runs on a schedule.
+              your choice of AI model, AI images inside your posts and, on Autopilot, posting schedules you turn on.
             </p>
           </div>
 
@@ -117,8 +120,13 @@ export default async function PricingPage() {
 
           <ul className="mt-8 max-w-2xl mx-auto space-y-1.5 text-sm" style={{ color: "var(--color-text-muted)" }}>
             <li>
-              Post counts assume the default model, Claude Sonnet 5.5. Premium models such as Claude Opus 5.5 use about 1.7x
-              the credits per post. {READER_QUALITY_EVIDENCE}
+              {AUTOPILOT_CREDITS_NOTE} Post counts assume the default model, Claude Sonnet 5.5. Premium models such as
+              Claude Opus 5.5 use about 1.7x the credits per post. {READER_QUALITY_EVIDENCE}
+            </li>
+            <li>{AUTOPILOT_RULES}</li>
+            <li>
+              The free post is your only free generation. Rewrites, outlines and AI edits need a paid plan. Free credits
+              cover checks, topic ideas and thumbnails.
             </li>
             <li>
               Every post is checked against{" "}
@@ -166,30 +174,23 @@ export default async function PricingPage() {
           </h2>
           <div className="max-w-2xl space-y-4 text-base leading-relaxed" style={{ color: "#bbb" }}>
             <p>
-              Connect Draftly to Claude, ChatGPT or Cursor with one URL. Your assistant reads your brand voice, your
-              posts and your topic ideas, and pulls live SEO data while it plans and writes with you.
+              Connect Draftly to Claude, ChatGPT, Cursor or Claude Code with one URL. Your assistant reads your brand
+              voice, your posts and your topic ideas, and pulls live SEO data while it plans and writes with you.{" "}
+              {PUBLISH_LINE}
             </p>
             <p>
               Every paid plan includes keyword data. Growth adds the live top 10 and domain data, and Autopilot opens
               every dataset, including keyword gaps and backlinks. Data packs add more lookups any time.
             </p>
             <p className="font-semibold text-white">
-              Free accounts can connect and write one post with their own AI.{" "}
+              Free accounts can connect too. {FREE_POST_LINE}{" "}
               <a href="/mcp" className="underline" style={{ color: "#ffce59" }}>
                 Read the setup guide
               </a>
             </p>
           </div>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/mcp-connections.png"
-            alt="Claude, ChatGPT, Grok, Cursor, OpenClaw and Hermes Agent connect to Draftly, which publishes to WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot"
-            width={1200}
-            height={782}
-            loading="lazy"
-            className="w-full h-auto"
-          />
+          <ConnectorDiagram tone="dark" className="w-full" />
         </section>
 
         <section className="container-draftly max-w-5xl mt-24 grid grid-cols-1 md:grid-cols-2 gap-10">

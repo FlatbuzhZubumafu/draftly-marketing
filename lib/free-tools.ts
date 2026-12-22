@@ -116,19 +116,19 @@ export const FREE_TOOLS: FreeTool[] = [
         paragraphs: [
           "Each flagged sentence comes with its reasons, and most fixes are small. Swap the stock word for the plain one. Cut the transition. Replace the three-item list with the one item that matters. Add the name, the number or the example only you know.",
           "Then vary the rhythm: split one long sentence, join two short ones. Paste the result back in and check again.",
-          "Draftly's Editor does this for you. It runs the same check, rewrites only the flagged sentences and keeps numbers, quotes and links exactly as written. You keep or reject each change.",
+          "Draftly's Editor runs the same check on every plan. On a paid plan it also rewrites only the flagged sentences and keeps numbers, quotes and links exactly as written. You keep or reject each change.",
         ],
       },
     ],
     draftly: {
-      title: "Fix the flagged sentences in Draftly",
+      title: "Check and fix the flagged sentences in Draftly",
       points: [
         "Draftly runs this same detector as the Reads as AI score, next to Human voice, Readability and SEO scores.",
-        "Edit rewrites only the flagged sentences. Numbers, quotes and links stay exactly as written, and you keep or reject each change.",
+        "On a paid plan, Edit rewrites only the flagged sentences. Numbers, quotes and links stay exactly as written, and you keep or reject each change.",
         "Bring in copy by pasting it, entering a page URL or pulling a post from your connected CMS.",
       ],
-      cta: "Free first post. No credit card.",
-      button: "Fix the flagged sentences",
+      cta: "Check is on every plan, Free included. Fixing needs a paid plan.",
+      button: "Check your copy in Draftly",
     },
     faqHeading: "AI content detector FAQ",
     faqs: [

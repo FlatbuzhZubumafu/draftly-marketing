@@ -81,7 +81,7 @@ export const WP_COMPARE_ROWS: CompareRow[] = [
   {
     label: "Free use",
     cells: {
-      draftly: { text: "Up to 5 posts, no card" },
+      draftly: { text: "Check up to 5 posts, no card. Optimize needs a paid plan" },
       rankmath: { text: "Limited monthly AI use with the free plugin" },
       yoast: { text: "Free plugin has no AI writing" },
       aioseo: { text: "Free Lite plugin; AI runs on credits you buy" },
@@ -132,7 +132,7 @@ export const WP_COMPARE_ROWS: CompareRow[] = [
     },
   },
   {
-    label: "Auto mode: fixes posts across your site on its own",
+    label: "Auto mode: fixes posts across your site once you turn it on",
     cells: {
       draftly: { mark: "yes", text: "Opt-in, Safe or Full, posts only, paid plans" },
       rankmath: { mark: "notListed" },
@@ -211,5 +211,5 @@ export const WP_COMPARE_NOTES: string[] = [
   "Rank Math's Fix with AI edits a post to pass 12 of Rank Math's SEO tests, such as keyword placement, content length and keyword density, and it also has a paragraph rewriter. Yoast AI Optimize covers five checks: keyphrase in introduction, keyphrase density, keyphrase distribution, paragraph length and sentence length.",
   "Anything you save in the WordPress editor goes into WordPress's own revision history, whichever plugin you use. \"Not listed\" means the vendor doesn't describe a revert for its AI changes. Rank Math keeps past AI output under Content AI > History so you can copy it back.",
   "Draftly uses the brand voice saved for your website in your Draftly account. It's learned from your site when you add the site in the Draftly app, and you can edit it there. A site first connected from the plugin starts with Draftly's default writing rules until you set a voice.",
-  "Auto mode fills a missing SEO title or description from the post's title and opening lines, in the fields your SEO plugin uses. It doesn't rewrite meta you already have. AI-written meta for many posts at once is coming soon to the plugin plans.",
+  "Once you turn it on, auto mode fills a missing SEO title or description from the post's title and opening lines, in the fields your SEO plugin uses. It doesn't rewrite meta you already have. AI-written meta for many posts at once is coming soon to the plugin plans.",
 ];

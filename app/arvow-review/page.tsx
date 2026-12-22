@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
+import { AUTOPILOT_LIMITS } from "@/lib/automation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { A, B, Bullets, Byline, FaqList, Section, faqJsonLd, type Faq } from "@/components/ArticleParts";
@@ -72,7 +73,7 @@ const COMPARE: CompareRow[] = [
   {
     label: "Scheduled publishing",
     them: "AutoBlog on every plan",
-    draftly: `Posting schedules on Autopilot, $${AUTOPILOT.price} a month, for WordPress and Shopify`,
+    draftly: `Posting schedules you turn on, on Autopilot ($${AUTOPILOT.price} a month). Live posts to WordPress and Shopify need Search Console`,
   },
   { label: "Backlinks", them: "Backlink exchange from Business, plus paid DR40+ links", draftly: "None" },
   { label: "AI visibility tracking", them: "LLM brand visibility tracker from Business", draftly: "None. A free check of AI crawler access" },
@@ -280,7 +281,8 @@ export default function ArvowReviewPage() {
             </p>
             <p>
               Growth is ${GROWTH.price} a month with {GROWTH.seats} team members. Autopilot, at ${AUTOPILOT.price}, adds
-              posting schedules that pick topics, write and publish to WordPress or Shopify on your cadence. Draftly doesn&apos;t build links or
+              posting schedules you turn on: they pick topics, write, and publish to WordPress or Shopify once Search
+              Console is connected, starting at {AUTOPILOT_LIMITS.startPerWeek} post a week. Draftly doesn&apos;t build links or
               track AI mentions. Its free <A href="/tools/ai-visibility-checker">AI visibility checker</A> tells you
               whether AI crawlers can read your site.
             </p>
