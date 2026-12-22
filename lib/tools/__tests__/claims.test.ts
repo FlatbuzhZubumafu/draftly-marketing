@@ -31,8 +31,8 @@ const ROOT = join(import.meta.dirname, "..", "..", "..");
 
 // ---- The connector's tools ----
 
-// supabase/functions/_shared/mcp-auth.ts MCP_TOOL_ACCESS (the 23 tools mcp/index.ts registers),
-// plus get_account_status from the app's 2026-12-22 connector work.
+// supabase/functions/_shared/mcp-auth.ts MCP_TOOL_ACCESS: the tools production's mcp/index.ts
+// registers. Add a tool here, and to TOOLS, when the app that serves it ships.
 const APP_TOOL_ACCESS: Record<string, "editor" | "free" | "paid" | "account"> = {
   get_brand_context: "editor",
   check_copy: "editor",
@@ -57,14 +57,13 @@ const APP_TOOL_ACCESS: Record<string, "editor" | "free" | "paid" | "account"> = 
   get_backlinks_summary: "paid",
   list_accounts: "account",
   switch_account: "account",
-  get_account_status: "account",
 };
 
-test("the public tool list matches the app's 24 tools, each listed once", () => {
+test("the public tool list matches the app's tools, each listed once", () => {
   const names = TOOLS.map((t) => t.name);
   assert.equal(new Set(names).size, names.length, "a tool is listed twice");
   assert.deepEqual([...names].sort(), Object.keys(APP_TOOL_ACCESS).sort());
-  assert.equal(TOOLS.length, 24);
+  assert.equal(TOOLS.length, Object.keys(APP_TOOL_ACCESS).length);
 });
 
 test("tool plans follow the app's access classes", () => {
@@ -90,13 +89,12 @@ test("tool plans follow the app's access classes", () => {
 test("the tool summary says what changes settings and that nothing publishes", () => {
   assert.deepEqual(toolsOfKind("settings").map((t) => t.name).sort(), ["add_keywords", "import_brand_memory", "switch_account", "update_brand_rules"]);
   assert.equal(toolsOfKind("read").length + toolsOfKind("draft").length + toolsOfKind("settings").length, TOOLS.length);
-  assert.match(TOOLS_SUMMARY, /^24 tools\./);
+  assert.ok(TOOLS_SUMMARY.startsWith(`${Object.keys(APP_TOOL_ACCESS).length} tools.`));
   assert.match(TOOLS_SUMMARY, /None of them publishes or changes your website\./);
   assert.match(TOOLS_SUMMARY, /brand memory, brand rules, your keyword list/);
   assert.match(PUBLISH_LINE, /saves drafts/);
   assert.match(PUBLISH_LINE, /publishes it from Draftly/);
   assert.match(SETTINGS_LINE, /no undo button/);
-  assert.equal(TOOLS.find((t) => t.name === "get_account_status")?.does, "Your plan, credits and connections at a glance.");
 });
 
 test("Free gets one free generation, shared by the app and the connector", () => {
