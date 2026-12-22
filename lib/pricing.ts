@@ -20,7 +20,7 @@ export const PLANS: Plan[] = [
   {
     name: "Free",
     price: 0,
-    credits: "1,000 credits a month",
+    credits: "1,000 credits a month for checks, topic ideas and thumbnails",
     posts: "1 free blog post",
     seats: 1,
     pitch: "Try Draftly on your own site first.",
