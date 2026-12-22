@@ -1,0 +1,198 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import {
+  CLIENT_SETUP,
+  FREE_PLAN_LINE,
+  FREE_POST_LINE,
+  MCP_CLIENTS,
+  PLUGIN_PLAN_TOOLS,
+  PUBLISH_LINE,
+  SETTINGS_LINE,
+  TOOLS,
+  TOOLS_SUMMARY,
+  clientSetupText,
+  toolsOfKind,
+} from "../../mcp.ts";
+import {
+  AUTOPILOT_CREDITS_NOTE,
+  AUTOPILOT_LIMITS,
+  AUTOPILOT_LIVE_CMS,
+  AUTOPILOT_RULES,
+  AUTO_MODE_RULES,
+} from "../../automation.ts";
+
+// Public claims checked against the app (draftly.blog repo, origin/main b86299d).
+// When the app changes one of these facts, change the copy and this test together.
+
+const ROOT = join(import.meta.dirname, "..", "..", "..");
+
+// ---- The connector's tools ----
+
+// supabase/functions/_shared/mcp-auth.ts MCP_TOOL_ACCESS (the 23 tools mcp/index.ts registers),
+// plus get_account_status from the app's 2026-12-22 connector work.
+const APP_TOOL_ACCESS: Record<string, "editor" | "free" | "paid" | "account"> = {
+  get_brand_context: "editor",
+  check_copy: "editor",
+  edit_copy: "editor",
+  detect_ai_writing: "editor",
+  start_brand_setup: "editor",
+  import_brand_memory: "editor",
+  update_brand_rules: "editor",
+  list_posts: "free",
+  get_post: "free",
+  find_topics: "free",
+  add_keywords: "free",
+  get_writing_brief: "free",
+  check_draft: "free",
+  save_draft: "free",
+  preview_brand_voice: "free",
+  research_keyword: "paid",
+  get_serp: "paid",
+  get_domain_overview: "paid",
+  get_competitors: "paid",
+  get_keyword_gap: "paid",
+  get_backlinks_summary: "paid",
+  list_accounts: "account",
+  switch_account: "account",
+  get_account_status: "account",
+};
+
+test("the public tool list matches the app's 24 tools, each listed once", () => {
+  const names = TOOLS.map((t) => t.name);
+  assert.equal(new Set(names).size, names.length, "a tool is listed twice");
+  assert.deepEqual([...names].sort(), Object.keys(APP_TOOL_ACCESS).sort());
+  assert.equal(TOOLS.length, 24);
+});
+
+test("tool plans follow the app's access classes", () => {
+  for (const t of TOOLS) {
+    const access = APP_TOOL_ACCESS[t.name];
+    if (access === "paid") {
+      assert.notEqual(t.plan, "Free", `${t.name} is a live SEO data tool`);
+      assert.equal(t.data, true, `${t.name} uses a data call`);
+    } else if (t.name === "edit_copy") {
+      // An Edit is a counted generation that can't be the free one (free-generation-kinds.ts).
+      assert.notEqual(t.plan, "Free");
+    } else if (t.name === "add_keywords") {
+      // site-keywords.ts keywordImportAllowed refuses below Solopreneur.
+      assert.equal(t.plan, "Solopreneur");
+    } else {
+      assert.equal(t.plan, "Free", `${t.name} works on Free`);
+    }
+  }
+  // Marketplace (WordPress plugin) plans reach the "editor" class only.
+  assert.deepEqual([...PLUGIN_PLAN_TOOLS].sort(), Object.keys(APP_TOOL_ACCESS).filter((n) => APP_TOOL_ACCESS[n] === "editor").sort());
+});
+
+test("the tool summary says what changes settings and that nothing publishes", () => {
+  assert.deepEqual(toolsOfKind("settings").map((t) => t.name).sort(), ["add_keywords", "import_brand_memory", "switch_account", "update_brand_rules"]);
+  assert.equal(toolsOfKind("read").length + toolsOfKind("draft").length + toolsOfKind("settings").length, TOOLS.length);
+  assert.match(TOOLS_SUMMARY, /^24 tools\./);
+  assert.match(TOOLS_SUMMARY, /None of them publishes or changes your website\./);
+  assert.match(TOOLS_SUMMARY, /brand memory, brand rules, your keyword list/);
+  assert.match(PUBLISH_LINE, /saves drafts/);
+  assert.match(PUBLISH_LINE, /publishes it from Draftly/);
+  assert.match(SETTINGS_LINE, /no undo button/);
+  assert.equal(TOOLS.find((t) => t.name === "get_account_status")?.does, "Your plan, credits and connections at a glance.");
+});
+
+test("Free gets one free generation, shared by the app and the connector", () => {
+  assert.match(FREE_POST_LINE, /one free post in total, shared by the Draftly app and the connector/);
+  assert.ok(FREE_PLAN_LINE.startsWith(FREE_POST_LINE));
+  assert.match(FREE_PLAN_LINE, /edit_copy and the live SEO data tools need a paid plan/);
+  assert.doesNotMatch(FREE_PLAN_LINE, /one more|edit_copy on your free monthly credits/);
+});
+
+test("setup steps exist for exactly the apps the site names", () => {
+  assert.deepEqual(CLIENT_SETUP.map((c) => c.client), [...MCP_CLIENTS]);
+  for (const c of CLIENT_SETUP) assert.ok(c.steps.length >= 2, `${c.name} has steps`);
+  for (const name of ["Grok", "OpenClaw", "Hermes"]) {
+    assert.ok(!MCP_CLIENTS.some((c) => c.includes(name)), `${name} has no setup steps`);
+  }
+  const text = clientSetupText();
+  assert.match(text, /### ChatGPT\n\n1\. Open Plugins, click \+ and choose Add custom MCP server\./);
+  assert.match(text, /claude mcp add --transport http draftly https:\/\/app\.draftly\.blog\/mcp/);
+  assert.doesNotMatch(text, /\*\*/);
+});
+
+// ---- Autopilot and auto mode ----
+
+test("Autopilot limits match the app's velocity governor", () => {
+  // _shared/publish-velocity.ts VELOCITY: START_PER_WEEK 1, ABSOLUTE_MAX_PER_WEEK 7, ABSOLUTE_MAX_PER_DAY 2.
+  assert.deepEqual({ ...AUTOPILOT_LIMITS }, { startPerWeek: 1, maxPerWeek: 7, maxPerDay: 2 });
+  assert.deepEqual([...AUTOPILOT_LIVE_CMS], ["WordPress", "Shopify"]);
+});
+
+test("the Autopilot rules name every condition on live publishing", () => {
+  assert.match(AUTOPILOT_RULES, /schedules you turn on/);
+  assert.match(AUTOPILOT_RULES, /only while Search Console is connected and syncing/);
+  assert.match(AUTOPILOT_RULES, /saved as a draft/);
+  assert.match(AUTOPILOT_RULES, /start at 1 a week/);
+  assert.match(AUTOPILOT_RULES, /never goes above 7 a week or 2 a day/);
+  assert.match(AUTOPILOT_RULES, /fails a check is held as a draft/);
+  assert.match(AUTOPILOT_CREDITS_NOTE, /not how many posts Autopilot publishes/);
+});
+
+test("the auto mode rules say it is opt-in and what it never changes", () => {
+  assert.match(AUTO_MODE_RULES, /off until a WordPress administrator turns it on/);
+  assert.match(AUTO_MODE_RULES, /never edits pages, never adds links, never deletes a sentence/);
+  assert.match(AUTO_MODE_RULES, /never rewrites an SEO title or description you already have/);
+  assert.match(AUTO_MODE_RULES, /already rank .* only get a missing SEO title or description/);
+  assert.match(AUTO_MODE_RULES, /revision you can revert/);
+});
+
+// ---- Claims that must not come back ----
+
+const RETIRED: { phrase: RegExp; why: string }[] = [
+  { phrase: /About 333 posts a month/, why: "credit capacity read as posts published (use \"Credits for about 333 posts\")" },
+  { phrase: /Your blog runs on a schedule|a blog that runs on a schedule/, why: "Autopilot runs only on schedules you turn on" },
+  { phrase: /actually ranks/i, why: "no ranking evidence" },
+  { phrase: /voice, with no made-up stats/, why: "the fact checker can't confirm every figure" },
+  { phrase: /OpenClaw|Hermes Agent/, why: "no setup docs for these apps" },
+  { phrase: /Grok, Cursor/, why: "Grok in a works-with list; no setup docs" },
+  { phrase: /which publishes to six CMSs|connect to Draftly, which publishes/, why: "the connector never publishes" },
+  { phrase: /write one more with it, free|one more, free/i, why: "Free has one free generation in total" },
+  { phrase: /edit_copy on your free monthly credits/, why: "edit_copy needs a paid plan" },
+  { phrase: /free post includes 2 rewrites|2 free on your first post/, why: "rewrites use the one free generation" },
+  { phrase: /optimize up to 5 posts/i, why: "Optimize on Free uses the one free generation, which it can't be" },
+  { phrase: /fixes posts across your site on its own/, why: "auto mode is opt-in" },
+  { phrase: /ready to publish\." \}|saved to Draftly, ready to publish/, why: "a person publishes from Draftly" },
+];
+
+function sourceFiles(dir: string): string[] {
+  const out: string[] = [];
+  for (const name of readdirSync(dir)) {
+    if (name === "node_modules" || name === "__tests__" || name.startsWith(".")) continue;
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) out.push(...sourceFiles(p));
+    else if (/\.(ts|tsx|txt|md)$/.test(name)) out.push(p);
+  }
+  return out;
+}
+
+test("retired claims stay off the site's own copy", () => {
+  const files = ["app", "components", "lib"].flatMap((d) => sourceFiles(join(ROOT, d)));
+  assert.ok(files.length > 50, "found the source files");
+  const hits: string[] = [];
+  for (const file of files) {
+    // Comments may quote a retired claim to explain it. JSX text wraps across lines, so
+    // the rest is joined into one line before matching.
+    const text = readFileSync(file, "utf8")
+      .split("\n")
+      .filter((line) => !/^\s*(\/\/|\*|\/\*)/.test(line))
+      .map((line) => line.trim())
+      .join(" ");
+    for (const r of RETIRED) {
+      if (r.phrase.test(text)) hits.push(`${relative(ROOT, file)} (${r.why})`);
+    }
+  }
+  assert.deepEqual(hits, []);
+});
+
+test("the raster images that showed agents publishing are gone", () => {
+  for (const f of ["public/images/mcp-connections.png", "public/images/product/guide-thumb-mcp.webp", "public/images/og/mcp.jpg"]) {
+    assert.equal(existsSync(join(ROOT, f)), false, `${f} should be deleted`);
+  }
+});
