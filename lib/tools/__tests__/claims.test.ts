@@ -221,7 +221,8 @@ test("retired claims stay off the site's own copy", () => {
 
 // Raster images with claims baked in: the old connector diagram (Grok, OpenClaw and Hermes Agent,
 // with Draftly publishing for them), the share cards built from it, and the share card made from
-// an old screenshot of the plan cards (outlines on Free, 8 AI models). Delete a file from this list
+// an old screenshot of the plan cards (outlines on Free, 8 AI models), and a dashboard shot with the
+// app's launchpad showing OpenClaw and Hermes Agent logos. Delete a file from this list
 // only after it is rebuilt from a source that shows what the app does today.
 const RETIRED_IMAGES = [
   "public/images/mcp-connections.png",
@@ -230,6 +231,7 @@ const RETIRED_IMAGES = [
   "public/images/og/feature-mcp.jpg",
   "public/images/og/feature-keyword-research.jpg",
   "public/images/og/pricing.jpg",
+  "public/images/product/feature-dashboard-connect.webp",
 ];
 
 test("the raster images that showed agents publishing are gone", () => {

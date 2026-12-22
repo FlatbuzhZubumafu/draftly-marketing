@@ -123,11 +123,13 @@ const editorShot: ProductShot = {
   alt: "Draftly's Editor with the blog writing service page brought in from its URL (1,375 words), Check selected at about 3 credits, target keyword blog writing service cost, and the scores SEO 30, Human voice 83, Readability 75 and Reads as AI 9",
   caption: "A published page checked straight from its URL. The SEO score is measured against the target keyword you type in.",
 };
+// Cropped 2026-12-22 from the dashboard's Connect Your Tools panel. The old shot's third card showed the
+// app's connector launchpad with OpenClaw and Hermes Agent logos, apps the site has no setup steps for.
 const dashboardShot: ProductShot = {
-  src: "/images/product/feature-dashboard-connect.webp",
-  width: 1568,
-  height: 453,
-  alt: "Draftly's Connect Your Tools panel: Google Analytics, Google Search Console and Your AI (connected to Claude), each with a Connect button",
+  src: "/images/product/feature-dashboard-google.webp",
+  width: 1075,
+  height: 352,
+  alt: "Draftly's Connect Your Tools panel with Google Analytics and Google Search Console, each with a Connect button",
   caption: "Connect Google Analytics and Search Console from the dashboard. Both are free on every plan.",
 };
 
