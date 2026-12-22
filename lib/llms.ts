@@ -8,7 +8,7 @@ import {
   SEO_TABLE,
   tableToMarkdown,
 } from "@/lib/benchmarkTables";
-import { BYO_AI_LINE, FREE_PLAN_LINE, MCP_URL, PLUGIN_PLAN_TOOLS, PUBLISH_LINE, SETTINGS_LINE, TOOLS, TOOLS_SUMMARY, clientSetupText, toolPlans } from "@/lib/mcp";
+import { BYO_AI_LINE, FREE_PLAN_LINE, MCP_URL, PLUGIN_PLAN_LINE, PUBLISH_LINE, SETTINGS_LINE, TOOLS, TOOLS_SUMMARY, clientSetupText, toolPlans } from "@/lib/mcp";
 import { AUTOPILOT_CREDITS_NOTE, AUTOPILOT_RULES, AUTO_MODE_RULES } from "@/lib/automation";
 import { PLANS, TEAM_NOTE } from "@/lib/pricing";
 import { APP_MODELS, APP_MODEL_COUNT } from "@/lib/app-models";
@@ -105,7 +105,7 @@ ${SETTINGS_LINE}
 
 ${BYO_AI_LINE}
 
-${FREE_PLAN_LINE} WordPress plugin plans get the copy tools only: ${PLUGIN_PLAN_TOOLS.join(", ")}.
+${FREE_PLAN_LINE} ${PLUGIN_PLAN_LINE}
 
 ${toolsTable()}
 

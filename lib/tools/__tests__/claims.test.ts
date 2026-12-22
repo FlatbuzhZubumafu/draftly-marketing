@@ -7,8 +7,10 @@ import {
   FREE_PLAN_LINE,
   FREE_POST_LINE,
   MCP_CLIENTS,
+  PLUGIN_PLAN_LINE,
   PLUGIN_PLAN_TOOLS,
   PUBLISH_LINE,
+  SETTINGS_CHANGE_LINE,
   SETTINGS_LINE,
   TOOLS,
   TOOLS_SUMMARY,
@@ -69,6 +71,7 @@ test("the public tool list matches the app's tools, each listed once", () => {
 test("tool plans follow the app's access classes", () => {
   for (const t of TOOLS) {
     const access = APP_TOOL_ACCESS[t.name];
+    assert.equal(t.access, access, `${t.name} access class`);
     if (access === "paid") {
       assert.notEqual(t.plan, "Free", `${t.name} is a live SEO data tool`);
       assert.equal(t.data, true, `${t.name} uses a data call`);
@@ -82,8 +85,13 @@ test("tool plans follow the app's access classes", () => {
       assert.equal(t.plan, "Free", `${t.name} works on Free`);
     }
   }
-  // Marketplace (WordPress plugin) plans reach the "editor" class only.
-  assert.deepEqual([...PLUGIN_PLAN_TOOLS].sort(), Object.keys(APP_TOOL_ACCESS).filter((n) => APP_TOOL_ACCESS[n] === "editor").sort());
+  // Marketplace (WordPress plugin) plans reach the "editor" class, plus the "account" class that
+  // every plan reaches (mcp-auth.ts mcpTierDenial returns null for 'account' first).
+  const pluginNames = Object.keys(APP_TOOL_ACCESS).filter((n) => APP_TOOL_ACCESS[n] === "editor" || APP_TOOL_ACCESS[n] === "account");
+  assert.deepEqual([...PLUGIN_PLAN_TOOLS].sort(), pluginNames.sort());
+  for (const name of pluginNames) assert.ok(PLUGIN_PLAN_LINE.includes(name), `plugin line names ${name}`);
+  assert.match(PLUGIN_PLAN_LINE, /^WordPress plugin plans get the brand and copy tools only: /);
+  assert.doesNotMatch(PLUGIN_PLAN_LINE, /research_keyword|save_draft|list_posts/);
 });
 
 test("the tool summary says what changes settings and that nothing publishes", () => {
@@ -95,6 +103,12 @@ test("the tool summary says what changes settings and that nothing publishes", (
   assert.match(PUBLISH_LINE, /saves drafts/);
   assert.match(PUBLISH_LINE, /publishes it from Draftly/);
   assert.match(SETTINGS_LINE, /no undo button/);
+  // Auto mode reads brand settings, not the keyword list.
+  assert.match(SETTINGS_LINE, /Your keyword list steers topic ideas\./);
+  assert.doesNotMatch(SETTINGS_LINE, /keyword list steer every post/);
+  // switch_account has no preview or apply step (mcp/index.ts).
+  assert.match(SETTINGS_CHANGE_LINE, /Switching accounts happens right away, with no preview\./);
+  assert.doesNotMatch(SETTINGS_CHANGE_LINE, /Each of those returns a preview/);
 });
 
 test("Free gets one free generation, shared by the app and the connector", () => {
@@ -169,6 +183,8 @@ const RETIRED: { phrase: RegExp; why: string }[] = [
   { phrase: /this same check, then Edit rewrites|Then Edit rewrites only the flagged sentences/, why: "Edit needs a paid plan" },
   { phrase: /cta: "Free first post\. No credit card\.", button: "Fix the flagged sentences"/, why: "fixing needs a paid plan" },
   { phrase: /fixes posts across your site on its own/, why: "auto mode is opt-in" },
+  { phrase: /Each of those returns a preview first/, why: "switch_account switches at once, with no preview" },
+  { phrase: /plugin plans get the copy tools only/, why: "plugin plans get the brand and copy tools plus the account tools" },
   { phrase: /ready to publish\." \}|saved to Draftly, ready to publish/, why: "a person publishes from Draftly" },
 ];
 

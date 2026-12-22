@@ -5,7 +5,7 @@ import { getHomepageData } from "@/lib/graphql";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CopyUrl } from "@/components/CopyUrl";
-import { BYO_AI_LINE, CLIENT_SETUP, FREE_PLAN_LINE, MCP_URL, PLUGIN_PLAN_TOOLS, PUBLISH_LINE, SETTINGS_LINE, TOOLS, TOOLS_SUMMARY, toolPlans } from "@/lib/mcp";
+import { BYO_AI_LINE, CLIENT_SETUP, FREE_PLAN_LINE, MCP_URL, PLUGIN_PLAN_LINE, PUBLISH_LINE, SETTINGS_CHANGE_LINE, SETTINGS_LINE, TOOLS, TOOLS_SUMMARY, toolPlans } from "@/lib/mcp";
 import { TocLayout } from "@/components/OnThisPage";
 import { KeepReading } from "@/components/KeepReading";
 import { ModelName } from "@/components/ProviderLogo";
@@ -68,11 +68,11 @@ const FAQS = [
   },
   {
     q: "Can the connector publish or change my website?",
-    a: `No. ${PUBLISH_LINE} It can change Draftly settings: your brand memory, brand rules, keyword list and which account the tools use. Each of those returns a preview first, and your AI saves the change when it sends it again to apply, so ask it to show you the preview.`,
+    a: `No. ${PUBLISH_LINE} ${SETTINGS_CHANGE_LINE}`,
   },
   {
     q: "Which plans include it?",
-    a: `Every plan can connect, Free included. ${FREE_PLAN_LINE} WordPress plugin plans get the copy tools only: ${PLUGIN_PLAN_TOOLS.join(", ")}.`,
+    a: `Every plan can connect, Free included. ${FREE_PLAN_LINE} ${PLUGIN_PLAN_LINE}`,
   },
   {
     q: "Which AI apps does it work with?",
@@ -204,7 +204,7 @@ export default async function McpPage() {
               {BYO_AI_LINE}
             </p>
             <p className="mb-8" style={{ color: "var(--color-text-secondary)" }}>
-              {FREE_PLAN_LINE} WordPress plugin plans get the copy tools only: {PLUGIN_PLAN_TOOLS.join(", ")}.
+              {FREE_PLAN_LINE} {PLUGIN_PLAN_LINE}
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm min-w-[560px]">
