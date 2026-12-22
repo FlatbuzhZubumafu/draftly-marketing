@@ -22,6 +22,7 @@ import {
   AUTOPILOT_RULES,
   AUTO_MODE_RULES,
 } from "../../automation.ts";
+import { OG_IMAGES } from "../../og-images.ts";
 
 // Public claims checked against the app (draftly.blog repo, origin/main b86299d).
 // When the app changes one of these facts, change the copy and this test together.
@@ -148,6 +149,7 @@ test("the auto mode rules say it is opt-in and what it never changes", () => {
 const RETIRED: { phrase: RegExp; why: string }[] = [
   { phrase: /About 333 posts a month/, why: "credit capacity read as posts published (use \"Credits for about 333 posts\")" },
   { phrase: /Your blog runs on a schedule|a blog that runs on a schedule/, why: "Autopilot runs only on schedules you turn on" },
+  { phrase: /published on your schedule/, why: "Autopilot runs only on schedules you turn on and publishes live only with Search Console" },
   { phrase: /actually ranks/i, why: "no ranking evidence" },
   { phrase: /voice, with no made-up stats/, why: "the fact checker can't confirm every figure" },
   { phrase: /OpenClaw|Hermes Agent/, why: "no setup docs for these apps" },
@@ -191,8 +193,30 @@ test("retired claims stay off the site's own copy", () => {
   assert.deepEqual(hits, []);
 });
 
+// Raster images with claims baked in: the old connector diagram (Grok, OpenClaw and Hermes Agent,
+// with Draftly publishing for them), the share cards built from it, and the share card made from
+// an old screenshot of the plan cards (outlines on Free, 8 AI models). Delete a file from this list
+// only after it is rebuilt from a source that shows what the app does today.
+const RETIRED_IMAGES = [
+  "public/images/mcp-connections.png",
+  "public/images/product/guide-thumb-mcp.webp",
+  "public/images/og/mcp.jpg",
+  "public/images/og/feature-mcp.jpg",
+  "public/images/og/feature-keyword-research.jpg",
+  "public/images/og/pricing.jpg",
+];
+
 test("the raster images that showed agents publishing are gone", () => {
-  for (const f of ["public/images/mcp-connections.png", "public/images/product/guide-thumb-mcp.webp", "public/images/og/mcp.jpg"]) {
+  for (const f of RETIRED_IMAGES) {
     assert.equal(existsSync(join(ROOT, f)), false, `${f} should be deleted`);
+  }
+});
+
+test("every share image entry points at a file that exists and isn't retired", () => {
+  for (const [path, { file, alt }] of Object.entries(OG_IMAGES)) {
+    const rel = `public/images/og/${file}`;
+    assert.ok(!RETIRED_IMAGES.includes(rel), `${path} uses ${file}, a retired image`);
+    assert.ok(existsSync(join(ROOT, rel)), `${path}: ${rel} is missing`);
+    assert.doesNotMatch(alt, /Grok|OpenClaw|Hermes|published on your schedule|which publishes/, `${path} alt`);
   }
 });
