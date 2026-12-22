@@ -41,12 +41,12 @@ function Tile({ icon, label, compact, tone }: { icon: ReactNode; label: string; 
       >
         {icon}
       </span>
-      <span
-        className={compact ? "hidden" : "text-xs font-medium text-center leading-tight"}
-        style={{ color: tone === "dark" ? "#ddd" : "var(--color-text-secondary)" }}
-      >
-        {label}
-      </span>
+      {/* Compact draws icons only. The label isn't rendered at all, so it doesn't end up as hidden link text in a card. */}
+      {!compact && (
+        <span className="text-xs font-medium text-center leading-tight" style={{ color: tone === "dark" ? "#ddd" : "var(--color-text-secondary)" }}>
+          {label}
+        </span>
+      )}
     </li>
   );
 }

@@ -165,6 +165,7 @@ test("the auto mode rules say it is opt-in and what it never changes", () => {
 
 const RETIRED: { phrase: RegExp; why: string }[] = [
   { phrase: /About 333 posts a month/, why: "credit capacity read as posts published (use \"Credits for about 333 posts\")" },
+  { phrase: /scope="col">Posts a month</, why: "post counts are what credits cover (use \"Posts your credits cover a month\")" },
   { phrase: /Your blog runs on a schedule|a blog that runs on a schedule/, why: "Autopilot runs only on schedules you turn on" },
   { phrase: /published on your schedule/, why: "Autopilot runs only on schedules you turn on and publishes live only with Search Console" },
   { phrase: /actually ranks/i, why: "no ranking evidence" },
@@ -244,4 +245,20 @@ test("every share image entry points at a file that exists and isn't retired", (
     assert.ok(existsSync(join(ROOT, rel)), `${path}: ${rel} is missing`);
     assert.doesNotMatch(alt, /Grok|OpenClaw|Hermes|published on your schedule|which publishes/, `${path} alt`);
   }
+});
+
+test("nothing renders VideoSection while its narration still says the old claims", () => {
+  // components/VideoSection.tsx plays draftly-demo-narrated.*, whose audio and captions still say the
+  // content "actually ranks". Its TRANSCRIPT was edited and no longer matches the audio. Re-record the
+  // narration and captions before importing it again, then delete this test.
+  const files = ["app", "components", "lib"].flatMap((d) => sourceFiles(join(ROOT, d)));
+  const importers = files.filter((f) => !f.endsWith("VideoSection.tsx") && /from\s+["'][^"']*VideoSection["']/.test(readFileSync(f, "utf8")));
+  assert.deepEqual(importers.map((f) => relative(ROOT, f)), []);
+});
+
+test("the compact connector diagram puts no hidden labels inside card links", () => {
+  // In a ThumbCard the diagram sits inside the card's link. Hidden labels would still be anchor text.
+  const src = readFileSync(join(ROOT, "components", "ConnectorDiagram.tsx"), "utf8");
+  assert.doesNotMatch(src, /compact \? "hidden"/);
+  assert.match(src, /\{!compact && \(\s*<span className="text-xs font-medium text-center leading-tight"/);
 });

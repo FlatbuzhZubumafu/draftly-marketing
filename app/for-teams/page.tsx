@@ -128,7 +128,7 @@ export default async function ForTeamsPage() {
                     <th className="px-4 py-2 font-semibold" scope="col">Plan</th>
                     <th className="px-4 py-2 font-semibold" scope="col">Price</th>
                     <th className="px-4 py-2 font-semibold" scope="col">Team members</th>
-                    <th className="px-4 py-2 font-semibold" scope="col">Posts a month</th>
+                    <th className="px-4 py-2 font-semibold" scope="col">Posts your credits cover a month</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -137,7 +137,7 @@ export default async function ForTeamsPage() {
                       <th scope="row" className="px-4 py-3 text-left font-semibold">{p.name}</th>
                       <td className="px-4 py-3">{p.price === 0 ? "$0" : `$${p.price}/mo`}</td>
                       <td className="px-4 py-3">{p.seats ?? "Unlimited"}</td>
-                      <td className="px-4 py-3" style={{ color: "var(--color-text-secondary)" }}>{p.posts.replace(/ a month$/, "")}</td>
+                      <td className="px-4 py-3" style={{ color: "var(--color-text-secondary)" }}>{p.posts.replace(/^Credits for about/, "About").replace(/ a month$/, "")}</td>
                     </tr>
                   ))}
                 </tbody>
