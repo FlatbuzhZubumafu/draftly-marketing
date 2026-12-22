@@ -126,15 +126,15 @@ export const DIFFERENCE: Record<FeatureId, Difference> = {
   },
   autopilot: {
     problem: "Writing is the first thing to slip in a busy week, and then the blog goes quiet for months.",
-    approach: "Autopilot runs the whole job on a schedule you set.",
+    approach: "Autopilot writes on a schedule you turn on, and publishes only when it can watch your site in Search Console.",
     lead: "On a schedule, each post is:",
     points: [
       "On a topic Draftly picks for you",
       "Written in your brand voice",
       "Run through every check",
-      "Published, or held as a draft for you to review",
+      "Published within a weekly limit, or held as a draft for you to review",
     ],
-    close: "A weekly email lists everything it published.",
+    close: "A weekly email lists what was written and published.",
   },
   analytics: {
     problem: "The numbers that show which posts bring in readers sit in Google Analytics and Search Console, two tools a busy owner rarely opens.",
@@ -158,7 +158,7 @@ export const DIFFERENCE: Record<FeatureId, Difference> = {
       "Your writing checks",
       "Live SEO data, on paid plans",
     ],
-    close: "Drafts are checked against your rules and saved to Draftly, ready to publish.",
+    close: "Drafts are checked against your rules and saved to Draftly. You review and publish them there.",
   },
   "wordpress-plugin": {
     problem: "Posts already in WordPress rarely get a second look, and fixing them means copying each one out to another tool.",
@@ -304,7 +304,7 @@ export const HEADINGS: Record<FeatureId, FeatureHeadings> = {
   },
   autopilot: {
     difference: { lead: "Blog automation with", accent: "an approval step" },
-    fits: { lead: "Where automated blogging takes over", accent: "every step" },
+    fits: { lead: "Where automated blogging fits", accent: "in your week" },
     plans: { lead: "Which plan includes", accent: "automated blogging" },
     limits: "Which blogs can auto-publish",
     compare: "Scheduled publishing: Draftly vs Jasper",
@@ -329,7 +329,7 @@ export const HEADINGS: Record<FeatureId, FeatureHeadings> = {
     compare: "The connector in Draftly vs Jasper's MCP",
     faq: "Claude and ChatGPT connector FAQ",
     related: "Features your AI can reach through the connector",
-    cta: { lead: "Connect your AI and write", accent: "a free post" },
+    cta: { lead: "Connect your AI and write", accent: "your free post" },
   },
   "wordpress-plugin": {
     difference: { lead: "Suggested edits you approve", accent: "one at a time" },

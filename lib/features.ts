@@ -11,7 +11,9 @@
 // - Writing rules: _shared/post-checks.ts, _shared/writing-rules.ts.
 // - AI detector: _shared/ai-detect.ts (free, no model call).
 // - Topics: _shared/brand-topic-engine.ts, _shared/topic-sources.ts.
-// - Schedules: functions/process-content-schedules (fixed 2026-10-08, PR #54).
+// - Schedules: functions/process-content-schedules (fixed 2026-10-08, PR #54). Autopilot's
+//   live-publishing rules (Search Console, velocity cap, held drafts) are in lib/automation.ts,
+//   checked 2026-12-22.
 // Jasper claims are either from lib/jasper-vs-draftly.ts (its public pages, CHECKED)
 // or from our own test of its app on JASPER_TESTED, with screenshots kept.
 import type { Faq } from "@/components/ArticleParts";
@@ -20,6 +22,8 @@ import { APP_MODEL_COUNT } from "@/lib/app-models";
 import { DEFAULT_WRITER } from "@/lib/ruleCheck";
 import { BAKEOFF_TOTALS, CHECKED, JASPER_PRO } from "@/lib/jasper-vs-draftly";
 import { PLANS, SITE_ADDON } from "@/lib/pricing";
+import { AUTOPILOT_CHECK_RULE, AUTOPILOT_LIMITS, AUTOPILOT_LIVE_RULE, AUTOPILOT_PACE_RULE, AUTO_MODE_OPT_IN } from "@/lib/automation";
+import { PUBLISH_LINE } from "@/lib/mcp";
 
 export const FEATURES_DATE = { iso: "2026-10-20", label: "October 20, 2026" };
 /** The day we ran Jasper's own tools on a test account for the comparisons below. */
@@ -460,35 +464,39 @@ export const FEATURES: Feature[] = [
     name: "Automated blogging",
     icon: "CalendarClock",
     category: "publish",
-    summary: "Set a schedule once. Draftly picks topics, writes the posts and publishes them on your cadence.",
+    summary: "Turn on a posting schedule and Draftly picks topics, writes the posts and runs every check. Live posts need Search Console.",
     title: "Automated Blogging: AI Posts on Your Schedule | Draftly",
     description:
-      "Automated blogging on the Autopilot plan: Draftly picks topics, writes posts and publishes them to WordPress or Shopify on your schedule, with a weekly digest.",
+      `Automated blogging on the Autopilot plan: turn on a posting schedule and Draftly picks topics and writes posts. It publishes to WordPress or Shopify once Search Console is connected, starting at ${AUTOPILOT_LIMITS.startPerWeek} post a week.`,
     h1: { lead: "Automated blogging on", accent: "your schedule" },
     intro: [
-      "Set a schedule once: how often, how many topics and how many posts can go out without your review. Draftly picks the topics, writes each post, runs every check and publishes on that cadence.",
-      "You get a weekly email listing everything it published. Posts you'd rather check first wait for you as drafts.",
+      "Autopilot runs only on the posting schedules you turn on. You choose how often it runs, how many posts each run writes, and whether posts go live or wait for you as drafts. Draftly picks the topics, writes each post and runs every check.",
+      `${AUTOPILOT_LIVE_RULE} ${AUTOPILOT_PACE_RULE} ${AUTOPILOT_CHECK_RULE} A weekly email lists what was written and published.`,
     ],
     steps: [
-      { title: "Set the cadence", text: "Choose how often and how many posts." },
-      { title: "Choose what auto-publishes", text: "Approve everything yourself, or let a set number go straight to WordPress or Shopify." },
-      { title: "Draftly runs it", text: "Topics, writing, checks, images and publishing, on schedule." },
-      { title: "Read the digest", text: "A weekly email lists every post that went out." },
+      { title: "Turn on a schedule", text: "Choose how often it runs and how many posts each run writes." },
+      { title: "Choose live or drafts", text: "Keep every post as a draft for you, or let posts go live on WordPress or Shopify once Search Console is connected." },
+      { title: "Draftly runs it", text: `Topics, writing and checks on schedule. Live posts start at ${AUTOPILOT_LIMITS.startPerWeek} a week, and a post that fails a check waits as a draft.` },
+      { title: "Read the digest", text: "A weekly email lists what was written and published." },
     ],
     plans: "Autopilot plan ($100 a month).",
-    limits: ["Automatic publishing works with WordPress and Shopify. Other CMSs get the post ready for one-click publishing."],
+    limits: [
+      "Automatic publishing works with WordPress and Shopify. Other CMSs get the post ready for one-click publishing.",
+      "Live posts need Search Console connected and syncing for the site. Without it, every post is saved as a draft.",
+      `Live posts are capped per website: ${AUTOPILOT_LIMITS.startPerWeek} a week to start on most sites, never more than ${AUTOPILOT_LIMITS.maxPerWeek} a week or ${AUTOPILOT_LIMITS.maxPerDay} a day.`,
+    ],
     compare: {
-      draftly: "Scheduled auto-publishing on the Autopilot plan.",
+      draftly: "Scheduled auto-publishing on the Autopilot plan, with Search Console connected.",
       jasper: "Scheduled publishing isn't listed on its site.",
       basis: "pricing-page",
     },
     faqs: [
-      { q: "What is automated blogging?", a: "Software that picks topics, writes posts and publishes them on a schedule. In Draftly that's the Autopilot plan: you set the cadence and choose how many posts go live without your review." },
-      { q: "Can Draftly post to my blog automatically?", a: "Yes, on the Autopilot plan, to WordPress or Shopify on a schedule you set." },
-      { q: "Can I approve posts before they go live?", a: "Yes. You choose how many posts publish on their own; the rest wait for you as drafts." },
+      { q: "What is automated blogging?", a: "Software that picks topics, writes posts and publishes them on a schedule. In Draftly that's the Autopilot plan: you turn on a schedule, set how often it runs and choose whether posts go live or wait for your review." },
+      { q: "Can Draftly post to my blog automatically?", a: `Yes, on the Autopilot plan, to WordPress or Shopify on a schedule you turn on, once Search Console is connected for the site. ${AUTOPILOT_PACE_RULE}` },
+      { q: "Can I approve posts before they go live?", a: `Yes. Set the schedule to drafts and every post waits for you. ${AUTOPILOT_CHECK_RULE}` },
     ],
     related: ["publishing", "topic-ideas", "analytics"],
-    ogAlt: "Draftly automated blogging: posts picked, written and published on your schedule",
+    ogAlt: "Draftly automated blogging: posts picked and written on a schedule you turn on",
     howHeading: "How automated blogging works in Draftly",
   },
   {
@@ -528,23 +536,26 @@ export const FEATURES: Feature[] = [
     name: "Claude and ChatGPT connector",
     icon: "Plug",
     category: "anywhere",
-    summary: "Use Draftly from Claude, ChatGPT or Cursor: your brand voice, posts, topics, checks and live SEO data.",
+    summary: "Use Draftly from Claude, ChatGPT, Cursor or Claude Code: your brand voice, posts, topics, checks and live SEO data.",
     title: "Claude and ChatGPT Connector for Blog Writing | Draftly",
     description:
-      "Connect Draftly to Claude, ChatGPT or Cursor. Your AI gets your brand voice, topics, posts, writing checks and live SEO data, and can save drafts to Draftly.",
+      "Connect Draftly to Claude, ChatGPT, Cursor or Claude Code. Your AI gets your brand voice, topics, posts, writing checks and live SEO data, and saves drafts that you publish from Draftly.",
     h1: { lead: "A Claude and ChatGPT connector for", accent: "your blog" },
     intro: [
-      "Draftly has a connector (an MCP server) for Claude, ChatGPT, Cursor and other AI apps. Once connected, your AI can read your brand voice, find topics, look up live SEO data and check its own drafts against your rules.",
-      "You can also bring your own AI: your Claude or ChatGPT writes the post on your existing subscription, and Draftly briefs it, checks the draft and saves it to your account.",
+      "Draftly has a connector (an MCP server) for Claude, ChatGPT, Cursor and Claude Code. Once connected, your AI can read your brand voice, find topics, look up live SEO data and check its own drafts against your rules.",
+      `You can also bring your own AI: your Claude or ChatGPT writes the post on your existing subscription, and Draftly briefs it, checks the draft and saves it to your account. ${PUBLISH_LINE}`,
     ],
     steps: [
-      { title: "Add the connector", text: "Add Draftly's MCP address in Claude, ChatGPT or Cursor and sign in." },
+      { title: "Add the connector", text: "Add Draftly's MCP address in Claude, ChatGPT, Cursor or Claude Code and sign in." },
       { title: "Ask in plain words", text: "\"Find three topics for my plumbing site and draft the best one in my voice.\"" },
-      { title: "Draftly checks and saves", text: "The draft is checked against your rules and saved to Draftly, ready to publish." },
+      { title: "Draftly checks and saves", text: "The draft is checked against your rules and saved to Draftly as a draft. You review it and publish it from Draftly." },
     ],
-    shot: { ...FEATURE_SLIDES[0].shot, src: "/images/product/guide-thumb-mcp.webp", width: 1280, height: 800, alt: "Claude, ChatGPT, Grok, Cursor, OpenClaw and Hermes Agent connecting to Draftly, which publishes to six CMSs", caption: "Your AI on top, Draftly in the middle, your CMS below." },
-    plans: "Every plan, including Free. Live SEO data tools are on paid plans.",
-    limits: ["Your AI app needs to support MCP connectors."],
+    plans: "Every plan, including Free. Live SEO data tools and edit_copy are on paid plans.",
+    limits: [
+      "The connector saves drafts. It can't publish or change your website; you publish from Draftly.",
+      "It can change your brand memory, brand rules and keyword list. Each change is previewed first.",
+      "Setup steps cover Claude, ChatGPT, Cursor and Claude Code. Your AI app needs to support MCP connectors with OAuth sign-in.",
+    ],
     compare: {
       draftly: "The connector is on every plan.",
       jasper: "Jasper's MCP connector is on the Business plan.",
@@ -552,7 +563,8 @@ export const FEATURES: Feature[] = [
     },
     faqs: [
       { q: "What is an MCP connector?", a: "A standard way for AI apps like Claude and ChatGPT to use outside tools. Draftly's connector gives your AI your brand voice, topics, checks and SEO data." },
-      { q: "Do I need a paid plan to use it?", a: "No. Free can connect and write one post with your own AI. Live SEO data needs a paid plan." },
+      { q: "Do I need a paid plan to use it?", a: "No. Free can connect. Free includes one free post in total: write it in the Draftly app or with your own AI, not both. Live SEO data and edit_copy need a paid plan." },
+      { q: "Can my AI publish through the connector?", a: `No. ${PUBLISH_LINE}` },
     ],
     related: ["seo-research", "brand-voice", "editor"],
     guide: { href: "/mcp", label: "SEO MCP connector page" },
@@ -584,7 +596,7 @@ export const FEATURES: Feature[] = [
     limits: ["The plugin edits existing posts. Writing new posts happens in the Draftly app."],
     faqs: [
       { q: "Does the plugin work with Yoast or Rank Math?", a: "Yes. It works with Yoast SEO, Rank Math and All in One SEO." },
-      { q: "Will it change my posts without asking?", a: "Not by default. Each suggestion waits for your approval, and Revert restores the original." },
+      { q: "Will it change my posts without asking?", a: `Not by default. Each suggestion waits for your approval, and Revert restores the original. ${AUTO_MODE_OPT_IN}` },
     ],
     related: ["editor", "publishing", "writing-rules"],
     guide: { href: "/wordpress-ai-plugin", label: "WordPress plugin page" },

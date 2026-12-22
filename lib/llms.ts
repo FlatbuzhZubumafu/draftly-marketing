@@ -8,7 +8,8 @@ import {
   SEO_TABLE,
   tableToMarkdown,
 } from "@/lib/benchmarkTables";
-import { BYO_AI_LINE, FREE_PLAN_LINE, MCP_URL, READ_ONLY_TOOL_COUNT, TOOLS, toolPlans } from "@/lib/mcp";
+import { BYO_AI_LINE, FREE_PLAN_LINE, MCP_URL, PLUGIN_PLAN_TOOLS, PUBLISH_LINE, SETTINGS_LINE, TOOLS, TOOLS_SUMMARY, clientSetupText, toolPlans } from "@/lib/mcp";
+import { AUTOPILOT_CREDITS_NOTE, AUTOPILOT_RULES, AUTO_MODE_RULES } from "@/lib/automation";
 import { PLANS, TEAM_NOTE } from "@/lib/pricing";
 import { APP_MODELS, APP_MODEL_COUNT } from "@/lib/app-models";
 import { APP_URL, SITE_URL } from "@/lib/site";
@@ -72,7 +73,7 @@ function wpCompareTable(): string {
 export function buildLlmsTxt(): string {
   return `# Draftly
 
-> Draftly (${SITE_URL}) is an AI blog writer for small businesses: paste your website URL and it writes SEO-ready blog posts in your brand's voice, then publishes them to your CMS.
+> Draftly (${SITE_URL}) is an AI blog writer for small businesses: paste your website URL and it writes SEO-ready blog posts in your brand's voice, then publishes them to your CMS when you click Publish.
 
 ${BRAND_DISAMBIGUATION}
 
@@ -84,6 +85,10 @@ The first post is free and comes with a thumbnail. Paid plans add volume, a choi
 
 ${plansTable()}
 
+${AUTOPILOT_CREDITS_NOTE}
+
+${AUTOPILOT_RULES}
+
 ## AI Models
 
 Claude Sonnet 5.5 is the default writer on paid plans. Free accounts, including the free first post, write with Claude Haiku 5.5. Paid plans pick the model for each post from this list.
@@ -94,21 +99,29 @@ ${modelsTable()}
 
 Connector URL: ${MCP_URL}
 
-Connect Draftly to Claude, ChatGPT, Cursor or Claude Code with this URL. Sign-in uses OAuth, and every plan can connect, Free included. It has ${TOOLS.length} tools: ${READ_ONLY_TOOL_COUNT} only read data, and ${TOOLS.length - READ_ONLY_TOOL_COUNT} brief, check, edit or save drafts. No tool publishes. SEO data comes from DataForSEO.
+Connect Draftly to Claude, ChatGPT, Cursor or Claude Code with this URL. Sign-in uses OAuth, and every plan can connect, Free included. ${TOOLS_SUMMARY} ${PUBLISH_LINE} SEO data comes from DataForSEO.
+
+${SETTINGS_LINE}
 
 ${BYO_AI_LINE}
 
-${FREE_PLAN_LINE}
+${FREE_PLAN_LINE} WordPress plugin plans get the copy tools only: ${PLUGIN_PLAN_TOOLS.join(", ")}.
 
 ${toolsTable()}
 
+## Connector Setup
+
+Setup steps for the apps Draftly supports. Each one uses the connector URL above.
+
+${clientSetupText()}
+
 ## WordPress Plugin
 
-Draftly's AI plugin for WordPress (version ${WP_PLUGIN_VERSION}, in beta, coming to the WordPress plugin directory) checks existing posts for human voice and readability, suggests sentence-level edits in the site's brand voice, and saves the edits a user approves as a WordPress revision that Revert can undo. By default nothing changes without approval. On paid plans an administrator can turn on auto mode, which applies edits to published posts by itself at Safe or Full level, each as a revision that can be reverted. Auto mode also fills a missing SEO title or description in Yoast SEO, Rank Math or All in One SEO. The plugin shows no SEO score. Free accounts can check and optimize up to 5 posts. Its plans are billed by Draftly and listed only at ${SITE_URL}/wordpress-ai-plugin. Available to businesses in the United States only. Features marked "coming soon" are in the plan but not in the plugin yet; De-AI already runs in the Draftly web editor.
+Draftly's AI plugin for WordPress (version ${WP_PLUGIN_VERSION}, in beta, coming to the WordPress plugin directory) checks existing posts for human voice and readability, suggests sentence-level edits in the site's brand voice, and saves the edits a user approves as a WordPress revision that Revert can undo. ${AUTO_MODE_RULES} Missing SEO titles and descriptions go in the fields Yoast SEO, Rank Math or All in One SEO already use. The plugin shows no SEO score. Free accounts can check up to 5 posts; Optimize needs a paid plan. Its plans are billed by Draftly and listed only at ${SITE_URL}/wordpress-ai-plugin. Available to businesses in the United States only. Features marked "coming soon" are in the plan but not in the plugin yet; De-AI already runs in the Draftly web editor.
 
 ${wpPlansTable()}
 
-${WP_TOP_UPS} Writing new posts, topic ideas, AI images and autopilot are on the main plans above.
+${WP_TOP_UPS} Writing new posts, topic ideas, AI images and Autopilot posting schedules are on the main plans above.
 
 ### Compared with other WordPress AI plugins (checked ${WP_COMPARED_ON})
 
@@ -145,7 +158,7 @@ ${DECISION_PAGES.filter(isPublishable).map((p) => `- [${p.h1.charAt(0).toUpperCa
 - [Blog Ideas by Industry](${SITE_URL}${INDUSTRIES_HUB.path}): ${INDUSTRIES_HUB.description}
 ${INDUSTRIES.map((i) => `  - [${i.title}](${SITE_URL}${industryPath(i)}): ${topicCount(i)} topics. ${i.description}`).join("\n")}
 - [SEO MCP Server](${SITE_URL}/mcp): What an SEO MCP is, setup steps for each AI app, the tool list and data allowances by plan.
-- [How to Use an SEO MCP Server With Claude and ChatGPT](${SITE_URL}/blog/seo-mcp-server): What an SEO MCP server does, Draftly's ${TOOLS.length} tools by plan (${READ_ONLY_TOOL_COUNT} read-only, plus tools that brief, check, edit and save drafts; none publishes), example requests and setup for Claude, ChatGPT, Claude Code and Cursor.
+- [How to Use an SEO MCP Server With Claude and ChatGPT](${SITE_URL}/blog/seo-mcp-server): What an SEO MCP server does, what Draftly's connector tools do by plan (none publishes), example requests and setup for Claude, ChatGPT, Claude Code and Cursor. The current tool list is on the SEO MCP Server page.
 - [AEO and GEO for Small Business Blogs in 2026](${SITE_URL}/blog/the-death-of-keyword-how-aeo-aio-is-leaving-keywords-behind): How to get a small business blog cited by ChatGPT, Claude and Google AI Overviews, based on Google's guidance, the GEO research paper and Pew's 2025 click data.
 - [WordPress AI Plugin](${SITE_URL}/wordpress-ai-plugin): The Draftly plugin for WordPress: check, optimize, approve as a revision and revert existing posts, meta for Yoast SEO, Rank Math and AIOSEO, plugin plans and a feature and price comparison with Rank Math Content AI, Yoast SEO Premium, All in One SEO and GetGenie.
 - [Pricing](${SITE_URL}/pricing): Plans, credit costs and the AI models on each plan.
