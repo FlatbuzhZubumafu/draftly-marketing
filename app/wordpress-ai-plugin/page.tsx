@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 const STEPS = [
   {
     title: "Connect your site",
-    body: "In WordPress, go to Plugins, Add New, Upload Plugin and choose the zip you downloaded, then Activate. Open Draftly > Connection, click Connect to Draftly and approve the site in your free Draftly account. No WordPress password or application password changes hands.",
+    body: "In WordPress, go to Plugins, Add Plugin (Add New on older versions), Upload Plugin and choose the zip you downloaded, then Activate. Open Draftly > Connection, click Connect to Draftly and approve the site in your free Draftly account. No WordPress password or application password changes hands.",
     shots: [WP_SHOTS.connect],
   },
   {
@@ -114,7 +114,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Is it in the WordPress plugin directory?",
-    a: "Not yet. The plugin is in beta and coming to the WordPress plugin directory. Create a free Draftly account to join the beta.",
+    a: "Not yet. The plugin is in beta and coming to the WordPress plugin directory. Until then, click Download for Free on this page, then in WordPress go to Plugins, Add Plugin, Upload Plugin and choose the zip.",
   },
   {
     q: "Can I use it outside the United States?",
