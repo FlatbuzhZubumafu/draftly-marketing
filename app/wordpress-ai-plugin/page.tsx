@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 const STEPS = [
   {
     title: "Connect your site",
-    body: "In WordPress, go to Plugins, Add New, Upload Plugin and choose the zip you downloaded, then Activate. Open Draftly > Connection, click Connect to Draftly and approve the site in your free Draftly account. No WordPress password or application password changes hands.",
+    body: "In WordPress, go to Plugins, Add Plugin (Add New on older versions), Upload Plugin and choose the zip you downloaded, then Activate. Open Draftly > Connection, click Connect to Draftly and approve the site in your free Draftly account. No WordPress password or application password changes hands.",
     shots: [WP_SHOTS.connect],
   },
   {
