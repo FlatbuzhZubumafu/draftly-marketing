@@ -24,7 +24,8 @@ export const CODE_FAQS: WPFaq[] = [
   {
     // "Draftly" is shared with Draft.ly and a WordPress theme; this answers "draftly ai" searches directly.
     title: "Is this the same Draftly as Draft.ly or the WordPress theme?",
-    answer: `No. ${BRAND_DISAMBIGUATION} Sign in to the app at app.draftly.blog.`,
+    // /login, not the bare address: the app shows signup on every other logged-out path.
+    answer: `No. ${BRAND_DISAMBIGUATION} Sign in at app.draftly.blog/login.`,
   },
   {
     // Credit prices: model_catalog and credit_costs in production, mirrored in lib/app-models.ts.

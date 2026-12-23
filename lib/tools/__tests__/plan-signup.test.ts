@@ -93,3 +93,11 @@ test("Log in in the header goes to the app's sign-in page", () => {
   assert.equal(logInLinks.length, 2, "desktop header and phone menu");
   for (const link of logInLinks) assert.equal(link[1], "loginUrl");
 });
+
+// The homepage FAQ (lib/faq.ts CODE_FAQS) told returning customers to sign in at the bare app
+// address, which shows "Create your account" (D-review 2026-12-23, finding 6).
+test("the FAQ sends people who want to sign in to the app's sign-in page", () => {
+  const src = readFileSync(join(ROOT, "lib", "faq.ts"), "utf8");
+  assert.match(src, /Sign in at app\.draftly\.blog\/login\./);
+  assert.doesNotMatch(src, /app\.draftly\.blog(?!\/login)/, "a bare app address is still in the FAQ");
+});
