@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PLAN_SIGNUP_TIERS, planSignupTier, planSignupUrl } from "../../plan-signup.ts";
 
-// Signup links from the marketing site into the app (QA 2026-12-23, M4).
+// Signup links from the marketing site into the app (QA 2026-12-23, M4 and M15).
 
 const ROOT = join(import.meta.dirname, "..", "..", "..");
 const REGISTER = "https://app.draftly.blog/register";
@@ -82,4 +82,14 @@ test("the plan cards build their button links with planSignupUrl", () => {
   assert.match(src, /import \{ planSignupUrl \} from "@\/lib\/plan-signup";/);
   assert.match(src, /href=\{planSignupUrl\(registerUrl, plan\.name\)\}/);
   assert.doesNotMatch(src, /href=\{registerUrl\}/, "a card still links to plain signup");
+});
+
+// The app shows signup on every logged-out path except /login (draftly.blog src/App.tsx), so a
+// returning customer who clicked "Log in" saw "Create your account".
+test("Log in in the header goes to the app's sign-in page", () => {
+  const src = readFileSync(join(ROOT, "components", "Header.tsx"), "utf8");
+  assert.match(src, /const loginUrl = `\$\{s\.appName\}\/login`;/);
+  const logInLinks = [...src.matchAll(/<a\s+href=\{([^}]+)\}[^>]*>\s*Log in\s*<\/a>/g)];
+  assert.equal(logInLinks.length, 2, "desktop header and phone menu");
+  for (const link of logInLinks) assert.equal(link[1], "loginUrl");
 });
