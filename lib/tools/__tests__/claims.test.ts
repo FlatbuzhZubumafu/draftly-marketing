@@ -252,18 +252,38 @@ test("every share image entry points at a file that exists and isn't retired", (
   }
 });
 
+const demoCaptions = () => readFileSync(join(ROOT, "public", "videos", "draftly-demo.en.vtt"), "utf8");
+/** The words of every caption cue, in order, joined into one line. */
+const captionText = (vtt: string) =>
+  vtt.split(/\n\n+/).filter((cue) => cue.includes("-->")).map((cue) => cue.split("\n").slice(2).join(" ")).join(" ");
+
 test("the demo video's captions make no ranking promise", () => {
   // "actually ranks and" was cut from the narrated demo (audio, captions and on-screen text) on 2026-12-22.
-  const vtt = readFileSync(join(ROOT, "public", "videos", "draftly-demo.en.vtt"), "utf8");
+  const vtt = demoCaptions();
   assert.doesNotMatch(vtt, /\branks?\b/i);
   assert.match(vtt, /to create content that reads well\./);
 });
 
-test("nothing renders VideoSection while its narration still says the old claims", () => {
-  // components/VideoSection.tsx plays draftly-demo-narrated.*, whose audio and captions still say the
-  // post has "SEO and GEO optimizations already in place". Its TRANSCRIPT was edited and no longer matches
-  // the audio on that line. Re-record it and update the captions before importing VideoSection again,
-  // then delete this test.
+test("the demo video's captions don't say SEO and GEO are already done", () => {
+  // ", with your SEO and GEO optimizations already in place" was cut from scene 6 of the narrated demo
+  // (audio, captions, and the "SEO ready"/"GEO ready" badges in both cuts) on 2026-12-23.
+  const vtt = demoCaptions();
+  assert.doesNotMatch(vtt, /\bGEO\b|optimi[sz]ations?|already in place/i);
+  assert.match(vtt, /When you like what it wrote, it's ready to launch\.\n/);
+});
+
+test("VideoSection's transcript matches the demo video's captions word for word", () => {
+  const src = readFileSync(join(ROOT, "components", "VideoSection.tsx"), "utf8");
+  const block = src.match(/const TRANSCRIPT = \[([\s\S]*?)\]\.join\(" "\);/);
+  assert.ok(block, "TRANSCRIPT array not found in VideoSection.tsx");
+  const transcript = [...block[1].matchAll(/^\s*"((?:[^"\\]|\\.)*)",?\s*$/gm)].map((m) => m[1]).join(" ");
+  assert.equal(transcript, captionText(demoCaptions()));
+});
+
+test("nothing renders VideoSection until someone decides to put it back on a page", () => {
+  // The owner took the demo off the homepage in #108 (it didn't explain Draftly well). Its unbacked claims
+  // were cut on 2026-12-22 and 2026-12-23 (see the tests above), so they no longer block it, but showing it
+  // again is the owner's call: delete this test in the change that imports VideoSection.
   const files = ["app", "components", "lib"].flatMap((d) => sourceFiles(join(ROOT, d)));
   const importers = files.filter((f) => !f.endsWith("VideoSection.tsx") && /from\s+["'][^"']*VideoSection["']/.test(readFileSync(f, "utf8")));
   assert.deepEqual(importers.map((f) => relative(ROOT, f)), []);
