@@ -6,7 +6,8 @@ import { Menu } from "lucide-react";
 export async function Header() {
   const { marketingSettings: s } = await getHomepageData();
   const registerUrl = `${s.appName}/register`;
-  const loginUrl = s.appName;
+  // The app shows signup on every logged-out path except /login.
+  const loginUrl = `${s.appName}/login`;
 
   return (
     <>
