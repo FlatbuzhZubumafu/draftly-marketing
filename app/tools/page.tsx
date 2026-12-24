@@ -9,6 +9,7 @@ import { jsonLdHtml } from "@/lib/schema";
 import { APP_URL, SITE_URL } from "@/lib/site";
 import { pageImages } from "@/lib/og";
 import { AccentText } from "@/components/AccentText";
+import { CMS_WITH_SHOPIFY } from "@/lib/publishing";
 
 export const revalidate = 3600;
 
@@ -102,7 +103,7 @@ export default function ToolsHub() {
                 Fix the failures first. Each one comes with the reason it matters and the steps to fix it. Most take a few minutes in your CMS or SEO plugin.
               </p>
               <p>
-                If the checks show your blog has gone quiet or your posts are thin, that&apos;s the part Draftly does. It writes SEO-ready posts in your brand&apos;s voice and publishes them to WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot.{" "}
+                If the checks show your blog has gone quiet or your posts are thin, that&apos;s the part Draftly does. It writes SEO-ready posts in your brand&apos;s voice and publishes them to {CMS_WITH_SHOPIFY}.{" "}
                 <a href={`${APP_URL}/register`} style={{ color: "var(--color-accent)" }}>
                   Your first post is free
                 </a>

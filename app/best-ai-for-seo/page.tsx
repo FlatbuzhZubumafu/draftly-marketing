@@ -17,6 +17,7 @@ import { GUIDE_SHOTS, imageObjectJsonLd } from "@/lib/product-shots";
 import { CHECKED, DRAFTLY, PICKS, SOURCES, type Source } from "@/lib/best-ai-for-seo";
 import { pageImages } from "@/lib/og";
 import { AccentText } from "@/components/AccentText";
+import { CMS_WITH_SHOPIFY, ONE_CLICK_OR } from "@/lib/publishing";
 
 export const revalidate = 3600;
 
@@ -229,7 +230,7 @@ export default function BestAiForSeoPage() {
             <p>
               Draftly reads your website, builds your brand voice from it, picks topics and writes the post. Every post
               is checked against <A href="/seo-copywriting">SEO copywriting rules</A> and for AI-sounding writing before
-              you see it, then publishes in one click to WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot.
+              you see it, then publishes in one click to {ONE_CLICK_OR}, or you copy and paste it into Shopify.
             </p>
             <p>
               Solopreneur is ${SOLO.price} a month for {SOLO.posts.toLowerCase()} with {SOLO.seats} team members. Growth
@@ -400,7 +401,7 @@ export default function BestAiForSeoPage() {
           <div className="max-w-3xl mt-16">
             <SignupCta
               heading="Try the writing part free"
-              body="Paste your URL and Draftly writes a full blog post in your brand's voice, ready for WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot. No credit card."
+              body={`Paste your URL and Draftly writes a full blog post in your brand's voice, ready for ${CMS_WITH_SHOPIFY}. No credit card.`}
             />
           </div>
 

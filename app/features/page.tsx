@@ -18,6 +18,7 @@ import { jsonLdHtml, softwareApplicationJsonLd } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
 import { pageImages } from "@/lib/og";
 import { paidPriceList } from "@/lib/pricing";
+import { CMS_WITH_SHOPIFY } from "@/lib/publishing";
 
 export const revalidate = 3600;
 
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
 const FAQS: Faq[] = [
   {
     q: "What does Draftly do?",
-    a: "Draftly writes SEO blog posts in your brand's voice. It suggests topics from your industry, writes the post, checks it for AI filler and SEO basics, and publishes it to WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot.",
+    a: `Draftly writes SEO blog posts in your brand's voice. It suggests topics from your industry, writes the post, checks it for AI filler and SEO basics, and publishes it to ${CMS_WITH_SHOPIFY}.`,
   },
   {
     q: "Which features are on the Free plan?",

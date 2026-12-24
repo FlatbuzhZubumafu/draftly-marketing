@@ -14,6 +14,7 @@
 
 import { JASPER_PRO } from "./jasper-vs-draftly";
 import { PAID_PLANS, SITE_ADDON } from "./pricing";
+import { CMS_WITH_SHOPIFY, PUBLISHES_TO } from "./publishing";
 import {
   ARVOW_CREDITS_PER_ARTICLE,
   ARVOW_PLANS,
@@ -70,7 +71,7 @@ export const TOOLS = {
     name: "Draftly",
     draftly: true,
     startingPrice: `$${SOLO.price} a month`,
-    publishing: "WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot",
+    publishing: PUBLISHES_TO,
     freeOption: "First post free, no credit card",
     perPost: SOLO.price / soloPosts,
     perPostBasis: `Solopreneur, $${SOLO.price} for ${SOLO.posts.toLowerCase()}`,
@@ -307,7 +308,7 @@ export const DISTRIBB_ALTERNATIVES: DecisionPage = {
   keepReading: { guides: ["/arvow-review", "/best-ai-for-seo"], topic: "distribb alternative backlinks ai seo tool compare pricing" },
   cta: {
     heading: "Try a Distribb alternative for free",
-    body: "Paste your URL and Draftly writes a full blog post in your brand's voice, ready for WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot. No credit card.",
+    body: `Paste your URL and Draftly writes a full blog post in your brand's voice, ready for ${CMS_WITH_SHOPIFY}. No credit card.`,
   },
 };
 
@@ -349,7 +350,7 @@ export const SEOBOT_ALTERNATIVES: DecisionPage = {
     {
       tool: "draftly",
       bestFor: "posts you approve, in your brand voice",
-      summary: `Solopreneur is $${SOLO.price} a month for ${SOLO.posts.toLowerCase()}. You pick the topic from your industry's news, read the draft, and publish in one click to ${draftlyPublishing}. Autopilot, $${AUTOPILOT.price} a month, adds posting schedules you turn on, publishing to WordPress and Shopify once Search Console is connected.`,
+      summary: `Solopreneur is $${SOLO.price} a month for ${SOLO.posts.toLowerCase()}. You pick the topic from your industry's news, read the draft, and publish in one click to ${draftlyPublishing}. Autopilot, $${AUTOPILOT.price} a month, adds posting schedules you turn on, publishing to WordPress once Search Console is connected.`,
       pickIf: "SEObot's posts didn't sound like your business and you want a say before anything goes live.",
       skipIf: "You want zero involvement, or you need posts in languages other than English. Draftly serves US businesses.",
     },

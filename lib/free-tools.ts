@@ -16,6 +16,7 @@
 // brief and blog ideas generators make one GPT 6 Luna call each and are off unless
 // TOOLS_AI_GATEWAY_API_KEY is set.
 import type { Faq } from "@/components/ArticleParts";
+import { CMS_WITH_SHOPIFY } from "./publishing.ts";
 
 export type CheckerId = "ai-visibility" | "blog-seo" | "content-refresh" | "eeat";
 /** The AI-written generators. The FAQ schema generator is a browser-only generator. */
@@ -208,7 +209,7 @@ export const FREE_TOOLS: FreeTool[] = [
       points: [
         "Draftly writes blog posts that answer the questions your customers ask, with question-style headings and a direct answer under each one.",
         "Every post comes with a meta title, meta description and slug.",
-        "It publishes to WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot, so your newest-post date keeps moving.",
+        `It publishes to ${CMS_WITH_SHOPIFY}, so your newest-post date keeps moving.`,
       ],
       cta: "Your first post is free. Paste your URL and Draftly writes it in your brand's voice.",
     },
@@ -481,7 +482,7 @@ export const FREE_TOOLS: FreeTool[] = [
       points: [
         "Draftly writes blog posts in your brand's voice. With the FAQ setting on (it is by default), a post's FAQ uses questions readers ask, answered from the post itself.",
         "Every FAQ answer is checked for length. Answers over three sentences get flagged before you publish.",
-        "Drop the finished FAQ into this generator for the schema, and publish the post to WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot.",
+        `Drop the finished FAQ into this generator for the schema, and publish the post to ${CMS_WITH_SHOPIFY}.`,
       ],
       cta: "Your first post is free. No credit card.",
     },
@@ -560,7 +561,7 @@ export const FREE_TOOLS: FreeTool[] = [
         "Draftly writes the whole post in your brand's voice, built from your website.",
         "Every post is checked against your writing rules, like keyword placement, meta lengths, banned AI words and unsourced numbers, and gets one automatic fix pass.",
         "Growth and Autopilot plans add live Google results and People Also Ask data for your keywords.",
-        "It publishes to WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot.",
+        `It publishes to ${CMS_WITH_SHOPIFY}.`,
       ],
       cta: "Your first post is free. Paste your URL and Draftly writes it in your brand's voice.",
     },
@@ -626,7 +627,7 @@ export const FREE_TOOLS: FreeTool[] = [
       points: [
         "Draftly suggests timely topics from your industry's news, scored for fit with your business.",
         "It writes the post in your brand's voice and checks it against your writing rules before you see it.",
-        "It publishes to WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot.",
+        `It publishes to ${CMS_WITH_SHOPIFY}.`,
       ],
       cta: "Your first post is free. Paste your URL and Draftly writes it in your brand's voice.",
     },

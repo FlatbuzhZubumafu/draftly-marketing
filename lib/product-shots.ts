@@ -97,10 +97,12 @@ export const GUIDE_THUMBS: Record<string, ProductShot> = {
     "Preview of the Draftly blog: guide cards for the AI copywriter, SEO copywriting rules and the best AI for writing", ""),
 };
 
+// The image still draws Shopify among the platforms. The alt text describes the picture, and the
+// caption says Shopify is copy and paste until the Shopify app is live (lib/publishing.ts).
 export const INTEGRATIONS_SHOT = shot(
   "integrations.webp", 1400, 616,
-  "Draftly connected to six publishing platforms: WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot",
-  "One draft, six places it can go.",
+  "The Draftly logo linked to the logos of WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot",
+  "One draft, six places it can go. Shopify is copy and paste for now.",
 );
 
 /** 16:9 graphics for the long-form guide pages (/ai-copywriter, /seo-copywriting, /ai-seo-agency-vs-tool). */

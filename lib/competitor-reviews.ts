@@ -12,6 +12,7 @@ import { JASPER_PRO, JASPER_SOURCES } from "./jasper-vs-draftly";
 import { PAID_PLANS } from "./pricing";
 import { SOURCES as WS_SOURCES, WRITESONIC_PLANS, type Source } from "./writesonic-alternatives";
 import { SOURCES as SEO_SOURCES } from "./best-ai-for-seo";
+import { PUBLISHES_TO } from "./publishing";
 
 export type { Source };
 
@@ -107,7 +108,7 @@ export const COPYAI_ALTERNATIVES: Alternative[] = [
     draftly: true,
     bestFor: "SEO blog posts in your brand voice, published to your CMS",
     startingPrice: `$${SOLO.price} a month for ${SOLO.posts.toLowerCase()}`,
-    publishing: "WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot",
+    publishing: PUBLISHES_TO,
     summary: `Draftly writes blog posts and nothing else. Paste your URL, it sets your brand voice from your site, and posts publish in one click to your CMS. Solopreneur is $${SOLO.price} a month with ${SOLO.seats} team members, Growth is $${GROWTH.price} with ${GROWTH.seats}, and your first post is free.`,
     pickIf: "Blog posts were the main thing you used Copy.ai for and you want them published straight to your CMS.",
     skipIf: "You need sales emails, social posts or translation, or you write in languages other than English. Draftly serves US businesses only.",

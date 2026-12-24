@@ -17,6 +17,7 @@ import { JASPER_PRO } from "@/lib/jasper-vs-draftly";
 import { CHECKED, COPYAI_ALTERNATIVES, COPYAI_PLANS, GROWTH, SOURCES } from "@/lib/competitor-reviews";
 import { pageImages } from "@/lib/og";
 import { AccentText } from "@/components/AccentText";
+import { CMS_WITH_SHOPIFY } from "@/lib/publishing";
 
 export const revalidate = 3600;
 
@@ -281,7 +282,7 @@ export default function CopyAiAlternativesPage() {
           <div className="max-w-3xl mt-16">
             <SignupCta
               heading="Try a Copy.ai alternative for blog posts"
-              body="Paste your URL and Draftly writes a full blog post in your brand's voice, ready for WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot. No credit card."
+              body={`Paste your URL and Draftly writes a full blog post in your brand's voice, ready for ${CMS_WITH_SHOPIFY}. No credit card.`}
             />
           </div>
 

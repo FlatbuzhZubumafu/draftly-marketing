@@ -2,6 +2,7 @@
 // and model_catalog in the draftly.blog repo. Change those first, then this.
 import { APP_MODEL_COUNT } from "./app-models";
 import { AUTOPILOT_LIMITS, AUTOPILOT_SHORT } from "./automation";
+import { ONE_CLICK_CMS } from "./publishing";
 
 export type Plan = {
   name: string;
@@ -27,7 +28,7 @@ export const PLANS: Plan[] = [
     features: [
       "One full blog post",
       "Brand voice from your website",
-      "Publish to 6 platforms",
+      `One-click publishing to ${ONE_CLICK_CMS.length} platforms`,
       "Google Analytics and Search Console reports",
     ],
   },
@@ -72,7 +73,7 @@ export const PLANS: Plan[] = [
     includesFrom: "Growth",
     features: [
       `${AUTOPILOT_SHORT}: topics, writing and checks`,
-      `Auto-publish to WordPress and Shopify once Search Console is connected, starting at ${AUTOPILOT_LIMITS.startPerWeek} post a week`,
+      `Auto-publish to WordPress once Search Console is connected, starting at ${AUTOPILOT_LIMITS.startPerWeek} post a week`,
       "Every SEO dataset, including backlinks",
     ],
   },
@@ -88,7 +89,9 @@ export const COMPARE_ROWS: { label: string; values: (string | boolean)[] }[] = [
   { label: "Team members", values: PLANS.map((p) => String(p.seats ?? "Unlimited")) },
   { label: "AI models", values: ["Claude Haiku 5.5", `All ${APP_MODEL_COUNT}`, `All ${APP_MODEL_COUNT}`, `All ${APP_MODEL_COUNT}`] },
   { label: "Brand voice from your site", values: [true, true, true, true] },
-  { label: "Publish to WordPress, Shopify, Webflow, Ghost, Squarespace, HubSpot", values: [true, true, true, true] },
+  { label: `One-click publishing to ${ONE_CLICK_CMS.join(", ")}`, values: [true, true, true, true] },
+  // No store can connect to Shopify right now; the copy-and-paste window gives each field (lib/publishing.ts).
+  { label: "Shopify: every field ready to copy and paste (a Shopify app is on the way)", values: [true, true, true, true] },
   { label: "Google Analytics and Search Console reports", values: [true, true, true, true] },
   { label: "Write with your own AI (Claude, ChatGPT, Cursor, Claude Code)", values: ["Your 1 free post", true, true, true] },
   { label: "Outlines and topic refreshes", values: ["Topic refreshes on credits", "Free", "Free", "Free"] },
@@ -99,7 +102,7 @@ export const COMPARE_ROWS: { label: string; values: (string | boolean)[] }[] = [
   { label: "Email alerts when posts are ready", values: [false, false, true, true] },
   { label: "Posting schedules you turn on", values: [false, false, false, true] },
   {
-    label: "Live auto-publishing to WordPress and Shopify (needs Search Console)",
+    label: "Live auto-publishing to WordPress (needs Search Console)",
     values: [false, false, false, `From ${AUTOPILOT_LIMITS.startPerWeek} a week, never over ${AUTOPILOT_LIMITS.maxPerWeek} a week or ${AUTOPILOT_LIMITS.maxPerDay} a day`],
   },
   { label: "Weekly digest email", values: [false, false, false, true] },

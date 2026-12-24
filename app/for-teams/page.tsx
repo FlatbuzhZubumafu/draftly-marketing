@@ -16,6 +16,7 @@ import { GUIDE_SHOTS, INTEGRATIONS_SHOT, imageObjectJsonLd } from "@/lib/product
 import { ContentImage } from "@/components/ContentImage";
 import { STOCK } from "@/lib/stock-images";
 import { AccentText } from "@/components/AccentText";
+import { ONE_CLICK_OR } from "@/lib/publishing";
 
 export const revalidate = 3600;
 
@@ -217,9 +218,9 @@ export default async function ForTeamsPage() {
 
           <Section id="publishing" title="Publishing to the CMS your team already uses">
             <p>
-              Posts go to WordPress, Shopify, Ghost, Webflow, HubSpot or Squarespace in one click. On {growth.name} and
+              Posts go to {ONE_CLICK_OR} in one click, or you copy and paste them into Shopify. On {growth.name} and
               above, Draftly emails you when posts are ready. Autopilot adds posting schedules you turn on: Draftly picks
-              topics and writes, and publishes to WordPress and Shopify once Search Console is connected.
+              topics and writes, and publishes to WordPress once Search Console is connected.
             </p>
             <ProductFigure shot={INTEGRATIONS_SHOT} className="mt-2" />
           </Section>

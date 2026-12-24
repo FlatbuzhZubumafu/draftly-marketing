@@ -9,6 +9,7 @@ import { jsonLdHtml } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
 import { pageImages } from "@/lib/og";
 import { AccentText } from "@/components/AccentText";
+import { CMS_WITH_SHOPIFY } from "@/lib/publishing";
 
 export const revalidate = 3600;
 
@@ -81,7 +82,7 @@ export default function BlogIdeasHub() {
           <SignupCta
             className="mt-16 max-w-3xl"
             heading="Turn one of these ideas into a post"
-            body="Paste your URL and Draftly writes a full post in your brand's voice, ready for WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot."
+            body={`Paste your URL and Draftly writes a full post in your brand's voice, ready for ${CMS_WITH_SHOPIFY}.`}
           />
 
           <KeepReading exclude={INDUSTRIES_HUB.path} guides={["/seo-copywriting", "/ai-copywriter"]} topic="small business blog topics local service" />

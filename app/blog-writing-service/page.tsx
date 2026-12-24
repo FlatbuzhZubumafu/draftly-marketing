@@ -16,6 +16,7 @@ import { ContentImage } from "@/components/ContentImage";
 import { STOCK } from "@/lib/stock-images";
 import { AccentText } from "@/components/AccentText";
 import { BENCHMARK } from "@/lib/benchmark";
+import { ONE_CLICK_OR } from "@/lib/publishing";
 
 export const revalidate = 3600;
 
@@ -90,7 +91,7 @@ const ROWS: Row[] = [
     label: "Publishing",
     freelancer: "Usually a Google Doc you paste in",
     agency: "Often included, depends on the contract",
-    draftly: "One click to WordPress, Shopify, Ghost, Webflow, HubSpot or Squarespace",
+    draftly: `One click to ${ONE_CLICK_OR}, or copy and paste into Shopify`,
   },
   {
     label: "Original interviews and reporting",

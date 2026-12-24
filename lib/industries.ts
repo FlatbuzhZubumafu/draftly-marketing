@@ -1,4 +1,5 @@
 import type { Faq } from "@/components/ArticleParts";
+import { CMS_WITH_SHOPIFY } from "./publishing.ts";
 
 // Data for the /blog-ideas/<industry> pages. One entry per industry; the route renders
 // them all the same way, so a new industry is one more entry here plus its keyword check.
@@ -52,7 +53,8 @@ export const INDUSTRIES_HUB = {
     "Blog topic ideas for eight industries, from plumbers and roofers to dentists, law firms and financial advisors, plus the advertising rules each one follows.",
 };
 
-const CMS_LINE = "WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot";
+// Shopify is copy and paste until the Shopify app is live (lib/publishing.ts).
+const CMS_LINE = CMS_WITH_SHOPIFY;
 
 export const INDUSTRIES: Industry[] = [
   {

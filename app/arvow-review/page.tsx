@@ -27,6 +27,7 @@ import {
 } from "@/lib/competitor-reviews";
 import { pageImages } from "@/lib/og";
 import { AccentText } from "@/components/AccentText";
+import { CMS_WITH_SHOPIFY, PUBLISHES_TO } from "@/lib/publishing";
 
 export const revalidate = 3600;
 
@@ -68,12 +69,12 @@ const COMPARE: CompareRow[] = [
   {
     label: "Publishes to",
     them: "9 platforms, including WordPress, Shopify, Webflow, Ghost, Squarespace, Framer and Blogger, plus Zapier and webhooks",
-    draftly: "WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot",
+    draftly: PUBLISHES_TO,
   },
   {
     label: "Scheduled publishing",
     them: "AutoBlog on every plan",
-    draftly: `Posting schedules you turn on, on Autopilot ($${AUTOPILOT.price} a month). Live posts to WordPress and Shopify need Search Console`,
+    draftly: `Posting schedules you turn on, on Autopilot ($${AUTOPILOT.price} a month). Live posts to WordPress need Search Console`,
   },
   { label: "Backlinks", them: "Backlink exchange from Business, plus paid DR40+ links", draftly: "None" },
   { label: "AI visibility tracking", them: "LLM brand visibility tracker from Business", draftly: "None. A free check of AI crawler access" },
@@ -281,7 +282,7 @@ export default function ArvowReviewPage() {
             </p>
             <p>
               Growth is ${GROWTH.price} a month with {GROWTH.seats} team members. Autopilot, at ${AUTOPILOT.price}, adds
-              posting schedules you turn on: they pick topics, write, and publish to WordPress or Shopify once Search
+              posting schedules you turn on: they pick topics, write, and publish to WordPress once Search
               Console is connected, starting at {AUTOPILOT_LIMITS.startPerWeek} post a week. Draftly doesn&apos;t build links or
               track AI mentions. Its free <A href="/tools/ai-visibility-checker">AI visibility checker</A> tells you
               whether AI crawlers can read your site.
@@ -292,7 +293,7 @@ export default function ArvowReviewPage() {
           <div className="max-w-3xl mt-16">
             <SignupCta
               heading="See what Draftly writes for your site"
-              body="Paste your URL and Draftly writes a full blog post in your brand's voice, ready for WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot. No credit card."
+              body={`Paste your URL and Draftly writes a full blog post in your brand's voice, ready for ${CMS_WITH_SHOPIFY}. No credit card.`}
             />
           </div>
 

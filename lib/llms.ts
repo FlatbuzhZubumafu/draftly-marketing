@@ -10,6 +10,7 @@ import {
 } from "@/lib/benchmarkTables";
 import { BYO_AI_LINE, FREE_PLAN_LINE, MCP_URL, PLUGIN_PLAN_LINE, PUBLISH_LINE, SETTINGS_LINE, TOOLS, TOOLS_SUMMARY, clientSetupText, toolPlans } from "@/lib/mcp";
 import { AUTOPILOT_CREDITS_NOTE, AUTOPILOT_RULES, AUTO_MODE_RULES } from "@/lib/automation";
+import { ONE_CLICK_AND, SHOPIFY_NOTE } from "@/lib/publishing";
 import { PLANS, TEAM_NOTE } from "@/lib/pricing";
 import { APP_MODELS, APP_MODEL_COUNT } from "@/lib/app-models";
 import { APP_URL, SITE_URL } from "@/lib/site";
@@ -77,7 +78,7 @@ export function buildLlmsTxt(): string {
 
 ${BRAND_DISAMBIGUATION}
 
-Draftly learns a brand's voice from its website, suggests topics from industry news, writes posts with a 0 to 100 human-voice score, and publishes to WordPress, Shopify, Ghost, Webflow, HubSpot and Squarespace. The default model on paid plans is Claude Sonnet 5.5; in a 20-brief test, 95% of Claude Sonnet 5.5 posts passed Draftly's reader-quality bar after its quality check. Free accounts write with Claude Haiku 5.5. GPT 6 Luna, Claude Haiku 5.5 and DeepSeek V4.1 Flash are 50-credit budget options on paid plans. A Preston Vawdrey SEO product.
+Draftly learns a brand's voice from its website, suggests topics from industry news, writes posts with a 0 to 100 human-voice score, and publishes to ${ONE_CLICK_AND} in one click. ${SHOPIFY_NOTE} The default model on paid plans is Claude Sonnet 5.5; in a 20-brief test, 95% of Claude Sonnet 5.5 posts passed Draftly's reader-quality bar after its quality check. Free accounts write with Claude Haiku 5.5. GPT 6 Luna, Claude Haiku 5.5 and DeepSeek V4.1 Flash are 50-credit budget options on paid plans. A Preston Vawdrey SEO product.
 
 ## Plans
 

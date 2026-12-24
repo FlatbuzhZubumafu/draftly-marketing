@@ -125,12 +125,12 @@ export const PAIN_POINTS: PainPoint[] = [
       [
         "Yes. Connect WordPress once and Draftly ",
         { id: "publishing", text: "publishes a finished post" },
-        " with its title, slug, meta title and meta description in place, or sends it as a draft for you to review first. Shopify, Webflow, Ghost, Squarespace and HubSpot work the same way.",
+        " with its title, slug, meta title and meta description in place, or sends it as a draft for you to review first. Webflow, Ghost, Squarespace and HubSpot work the same way. Shopify is copy and paste today, with each field ready to paste, and a Shopify app is on the way.",
       ],
       [
         "On the Autopilot plan, ",
         { id: "autopilot", text: "automated blogging" },
-        ` picks the topics and writes the posts on a schedule you turn on. It publishes them to WordPress or Shopify once Search Console is connected, starting at ${AUTOPILOT_LIMITS.startPerWeek} post a week, and holds any post that fails a check as a draft.`,
+        ` picks the topics and writes the posts on a schedule you turn on. It publishes them to WordPress once Search Console is connected, starting at ${AUTOPILOT_LIMITS.startPerWeek} post a week, and holds any post that fails a check as a draft.`,
       ],
     ],
     features: ["publishing", "autopilot", "wordpress-plugin"],

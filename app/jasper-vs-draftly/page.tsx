@@ -27,6 +27,7 @@ import {
 import { pageImages } from "@/lib/og";
 import { AccentText } from "@/components/AccentText";
 import { featurePathById } from "@/lib/features";
+import { ONE_CLICK_AND } from "@/lib/publishing";
 
 export const revalidate = 3600;
 
@@ -531,8 +532,8 @@ export default async function JasperVsDraftlyPage() {
           >
             <p>
               WordPress isn&apos;t on Jasper&apos;s integrations page.
-              <SourceLinks items={[SRC.integrations]} /> Draftly publishes in one click to WordPress, Shopify, Webflow, Ghost, HubSpot and
-              Squarespace. On Autopilot (${AUTOPILOT.price} a month) it writes on a schedule you turn on and publishes to WordPress and Shopify
+              <SourceLinks items={[SRC.integrations]} /> Draftly publishes in one click to {ONE_CLICK_AND}, and Shopify works
+              by copy and paste. On Autopilot (${AUTOPILOT.price} a month) it writes on a schedule you turn on and publishes to WordPress
               once Search Console is connected.
             </p>
           </KeywordSection>

@@ -1,5 +1,6 @@
 import { getHomepageData } from "@/lib/graphql";
 import { SiteUrlForm } from "@/components/SiteUrlForm";
+import { CMS_WITH_SHOPIFY } from "@/lib/publishing";
 
 type Props = {
   heading?: string;
@@ -13,7 +14,7 @@ type Props = {
  */
 export async function SignupCta({
   heading = "Want posts like this for your own site?",
-  body = "Paste your URL and Draftly writes a blog post in your brand's voice, ready to publish to WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot.",
+  body = `Paste your URL and Draftly writes a blog post in your brand's voice, ready to publish to ${CMS_WITH_SHOPIFY}.`,
   className = "",
 }: Props) {
   const { marketingSettings: s } = await getHomepageData();

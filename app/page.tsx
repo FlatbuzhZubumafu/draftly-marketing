@@ -21,6 +21,7 @@ import { jsonLdHtml, softwareApplicationJsonLd } from "@/lib/schema";
 import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/site";
 import { HomeGuides } from "@/components/HomeGuides";
 import { withCodeFaqs } from "@/lib/faq";
+import { ONE_CLICK_OR, SHOPIFY_TODAY } from "@/lib/publishing";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -62,7 +63,7 @@ export default async function HomePage() {
         <CtaBand
           tone="accent"
           heading="Publish Your First Post Today"
-          body="Draftly writes it, scores it and sends it to WordPress, Shopify, Ghost, Webflow, HubSpot or Squarespace."
+          body={`Draftly writes it, scores it and sends it to ${ONE_CLICK_OR}. ${SHOPIFY_TODAY}`}
           secondary={{ href: "/best-ai-for-writing", label: "See Which AI Model Writes Best" }}
         />
         <NotForEveryone />

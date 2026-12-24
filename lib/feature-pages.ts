@@ -293,7 +293,7 @@ export const HEADINGS: Record<FeatureId, FeatureHeadings> = {
     cta: { lead: "Get a meta title and description with", accent: "your free post" },
   },
   publishing: {
-    difference: { lead: "Shopify blog posts with", accent: "the meta filled in" },
+    difference: { lead: "Blog posts with", accent: "the meta filled in" },
     fits: { lead: "Where publishing fits after", accent: "the final check" },
     plans: { lead: "Which plans include", accent: "one-click publishing" },
     limits: "Platforms Draftly can't publish to yet",

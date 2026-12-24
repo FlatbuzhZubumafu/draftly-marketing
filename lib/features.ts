@@ -24,6 +24,7 @@ import { BAKEOFF_TOTALS, CHECKED, JASPER_PRO } from "@/lib/jasper-vs-draftly";
 import { PLANS, SITE_ADDON } from "@/lib/pricing";
 import { AUTOPILOT_CHECK_RULE, AUTOPILOT_LIMITS, AUTOPILOT_LIVE_RULE, AUTOPILOT_PACE_RULE, AUTO_MODE_OPT_IN } from "@/lib/automation";
 import { PUBLISH_LINE } from "@/lib/mcp";
+import { ONE_CLICK_AND, ONE_CLICK_OR, SHOPIFY_NOTE, SHOPIFY_TODAY } from "@/lib/publishing";
 
 export const FEATURES_DATE = { iso: "2026-10-20", label: "October 20, 2026" };
 /** The day we ran Jasper's own tools on a test account for the comparisons below. */
@@ -430,14 +431,15 @@ export const FEATURES: Feature[] = [
     name: "One-click publishing",
     icon: "Send",
     category: "publish",
-    summary: "Send a finished post to WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot in one click.",
+    summary: `Send a finished post to ${ONE_CLICK_OR} in one click, or copy and paste it into Shopify.`,
+    // Title and URL stay until the Shopify app is live (wording option C, lib/publishing.ts).
     title: "Publish AI Blog Posts to WordPress and Shopify | Draftly",
     description:
-      "Draftly publishes finished posts to WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot in one click, with meta title, description and slug filled in.",
-    h1: { lead: "Publish blog posts to WordPress and Shopify", accent: "in one click" },
+      `Publish to ${ONE_CLICK_AND} in one click, with meta title, description and slug filled in. For Shopify, they're ready to paste.`,
+    h1: { lead: "Publish blog posts to WordPress and Shopify", accent: "with the SEO fields ready" },
     intro: [
       "Connect your CMS once, then publish any post from Draftly with its title, body, slug, meta title and meta description in place. You can also send it as a draft to review in your CMS first.",
-      "Draftly works with WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot. You can also copy the post or send it to Google Docs.",
+      `Draftly publishes to ${ONE_CLICK_AND} in one click. ${SHOPIFY_TODAY} You can also copy the post or send it to Google Docs.`,
     ],
     steps: [
       { title: "Connect your CMS", text: "In Settings > Integrations, once per website." },
@@ -446,18 +448,22 @@ export const FEATURES: Feature[] = [
     ],
     shot: INTEGRATIONS_SHOT,
     plans: "Every plan, including your free post.",
-    limits: ["Wix isn't supported yet."],
+    limits: [
+      "Shopify: no store can make a new connection right now, so Shopify is copy and paste. Draftly gives you each field ready to paste, and a Shopify app is on the way.",
+      "Wix isn't supported yet.",
+    ],
     compare: {
-      draftly: "One-click publishing to six CMSs on every plan.",
+      draftly: "One-click publishing to five CMSs on every plan, plus Shopify by copy and paste.",
       jasper: "In our test its documents could be downloaded as Word, PDF, text, Markdown or HTML. Its integrations page doesn't list WordPress.",
       basis: "tested",
     },
     faqs: [
-      { q: "Which platforms can Draftly publish to?", a: "WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot. You can also copy a post or send it to Google Docs." },
+      { q: "Which platforms can Draftly publish to?", a: `${ONE_CLICK_AND}, in one click. ${SHOPIFY_NOTE} You can also copy a post or send it to Google Docs.` },
       { q: "Can I review it in WordPress before it goes live?", a: "Yes. Send it as a draft and publish it from WordPress when you're ready." },
     ],
     related: ["autopilot", "wordpress-plugin", "seo-meta"],
-    ogAlt: "Draftly publishing to WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot",
+    // Describes the share image (public/images/og/feature-publishing.jpg), which still shows the Shopify logo.
+    ogAlt: "Draftly publishing: the Draftly logo above the logos of WordPress, Shopify, Webflow, Ghost and Squarespace",
     howHeading: "How to post to WordPress without copy and paste",
   },
   {
@@ -469,7 +475,7 @@ export const FEATURES: Feature[] = [
     summary: "Turn on a posting schedule and Draftly picks topics, writes the posts and runs every check. Live posts need Search Console.",
     title: "Automated Blogging: AI Posts on Your Schedule | Draftly",
     description:
-      `Automated blogging on the Autopilot plan: turn on a posting schedule and Draftly picks topics and writes posts. It publishes to WordPress or Shopify once Search Console is connected, starting at ${AUTOPILOT_LIMITS.startPerWeek} post a week.`,
+      `Automated blogging on the Autopilot plan: turn on a posting schedule and Draftly picks topics and writes posts. It publishes to WordPress once Search Console is connected, starting at ${AUTOPILOT_LIMITS.startPerWeek} post a week.`,
     h1: { lead: "Automated blogging on", accent: "your schedule" },
     intro: [
       "Autopilot runs only on the posting schedules you turn on. You choose how often it runs, how many posts each run writes, and whether posts go live or wait for you as drafts. Draftly picks the topics, writes each post and runs every check.",
@@ -477,13 +483,13 @@ export const FEATURES: Feature[] = [
     ],
     steps: [
       { title: "Turn on a schedule", text: "Choose how often it runs and how many posts each run writes." },
-      { title: "Choose live or drafts", text: "Keep every post as a draft for you, or let posts go live on WordPress or Shopify once Search Console is connected." },
+      { title: "Choose live or drafts", text: "Keep every post as a draft for you, or let posts go live on WordPress once Search Console is connected." },
       { title: "Draftly runs it", text: `Topics, writing and checks on schedule. Live posts start at ${AUTOPILOT_LIMITS.startPerWeek} a week, and a post that fails a check waits as a draft.` },
       { title: "Read the digest", text: "A weekly email lists what was written and published." },
     ],
     plans: "Autopilot plan ($100 a month).",
     limits: [
-      "Automatic publishing works with WordPress and Shopify. Other CMSs get the post ready for one-click publishing.",
+      "Automatic publishing works with WordPress. Other CMSs get the post ready for one-click publishing, and Shopify gets it ready to paste until the Shopify app is live.",
       "Live posts need Search Console connected and syncing for the site. Without it, every post is saved as a draft.",
       `Live posts are capped per website: ${AUTOPILOT_LIMITS.startPerWeek} a week to start on most sites, never more than ${AUTOPILOT_LIMITS.maxPerWeek} a week or ${AUTOPILOT_LIMITS.maxPerDay} a day.`,
     ],
@@ -494,7 +500,7 @@ export const FEATURES: Feature[] = [
     },
     faqs: [
       { q: "What is automated blogging?", a: "Software that picks topics, writes posts and publishes them on a schedule. In Draftly that's the Autopilot plan: you turn on a schedule, set how often it runs and choose whether posts go live or wait for your review." },
-      { q: "Can Draftly post to my blog automatically?", a: `Yes, on the Autopilot plan, to WordPress or Shopify on a schedule you turn on, once Search Console is connected for the site. ${AUTOPILOT_PACE_RULE}` },
+      { q: "Can Draftly post to my blog automatically?", a: `Yes, on the Autopilot plan, to WordPress on a schedule you turn on, once Search Console is connected for the site. ${AUTOPILOT_PACE_RULE}` },
       { q: "Can I approve posts before they go live?", a: `Yes. Set the schedule to drafts and every post waits for you. ${AUTOPILOT_CHECK_RULE}` },
     ],
     related: ["publishing", "topic-ideas", "analytics"],
