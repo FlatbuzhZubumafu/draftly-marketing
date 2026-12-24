@@ -8,6 +8,11 @@ export const LOGO_URL = "https://wp.draftly.blog/wp-content/uploads/2025/10/Draf
 // so a small local file keeps that preload cheap on every page.
 export const LOGO_SRC = "/brand/draftly-logo-64.webp";
 
+// How long the first post takes after someone pastes their URL. QA measured about 150 seconds from
+// start to post, plus a topic choice in the middle (2026-12-23, new-user-flow M3), so the site says
+// "about 2 to 3 minutes", the same as the app's setup screen should (src/components/WebsiteOnboarding.tsx).
+export const FIRST_POST_TIME = "about 2 to 3 minutes";
+
 export const HOME_TITLE = "Draftly: AI Blog Writer That Sounds Like Your Brand";
 export const HOME_DESCRIPTION =
   "Draftly is an AI blog writer for small businesses. Paste your URL and get SEO-ready posts in your brand's voice, free of AI filler. Your first post is free.";

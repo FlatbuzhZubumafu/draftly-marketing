@@ -1,4 +1,4 @@
-import { SITE_URL } from "@/lib/site";
+import { FIRST_POST_TIME, SITE_URL } from "@/lib/site";
 
 /** Real screenshots of app.draftly.blog (demo account, October 2026) and graphics built from them. */
 export interface ProductShot {
@@ -20,7 +20,7 @@ const shot = (file: string, width: number, height: number, alt: string, caption:
 export const SHOWCASE_WIDE = shot(
   "showcase-wide.webp", 1600, 574,
   "Draftly's setup screen with harborandpineplumbing.com entered as the website URL, beside an example draft Claude Sonnet 5.5 wrote for Harbor & Pine Plumbing, a made-up plumber: How Often to Flush a Water Heater: A Homeowner's Guide, 1,118 words, an SEO score of 60 out of 100, and the opening section of the article",
-  "A website URL in, a 1,118-word draft with an SEO score out, in one to two minutes.",
+  `A website URL in, a 1,118-word draft with an SEO score out, in ${FIRST_POST_TIME}.`,
 );
 export const SHOWCASE_TALL = shot("showcase-tall.webp", 800, 1125, SHOWCASE_WIDE.alt, SHOWCASE_WIDE.caption);
 

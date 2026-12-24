@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageImages } from "@/lib/og";
-import { APP_URL, SITE_URL } from "@/lib/site";
+import { APP_URL, FIRST_POST_TIME, SITE_URL } from "@/lib/site";
 import { getHomepageData } from "@/lib/graphql";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -79,7 +79,7 @@ const ROWS: Row[] = [
     label: "Time to a first draft",
     freelancer: "Set by the writer's schedule",
     agency: "Set by the agency's calendar",
-    draftly: "One to two minutes",
+    draftly: FIRST_POST_TIME.charAt(0).toUpperCase() + FIRST_POST_TIME.slice(1),
   },
   {
     label: "Brand voice",
