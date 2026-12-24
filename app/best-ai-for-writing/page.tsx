@@ -45,6 +45,7 @@ import {
 } from "@/lib/benchmarkExamples";
 import { authorRef } from "@/lib/schema";
 import { FaqList } from "@/components/ArticleParts";
+import { CMS_WITH_SHOPIFY } from "@/lib/publishing";
 
 export const revalidate = 3600;
 
@@ -331,7 +332,7 @@ export default async function BenchmarkPage() {
             <p>
               Draftly is built around that pairing. It finds timely topics from your industry&apos;s news, writes in your
               brand voice with Claude Sonnet 5.5 by default (GPT 6 Luna on paid plans as a budget option), scores each draft for
-              machine-sounding phrasing and publishes to WordPress, Shopify, Ghost, Webflow, HubSpot or Squarespace. Here
+              machine-sounding phrasing and publishes to {CMS_WITH_SHOPIFY}. Here
               is{" "}
               <a href="/ai-copywriter" style={{ color: "var(--color-accent)" }}>
                 how Draftly works as an AI copywriter

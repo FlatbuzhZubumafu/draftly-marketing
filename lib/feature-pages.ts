@@ -122,7 +122,7 @@ export const DIFFERENCE: Record<FeatureId, Difference> = {
       "Its meta title and meta description",
       "A choice to publish now or send it as a draft",
     ],
-    close: "Updating a live post never unpublishes it.",
+    close: "For Shopify, Draftly gives you the title, body, slug, meta title and meta description ready to paste instead. Updating a live post never unpublishes it.",
   },
   autopilot: {
     problem: "Writing is the first thing to slip in a busy week, and then the blog goes quiet for months.",
@@ -293,7 +293,7 @@ export const HEADINGS: Record<FeatureId, FeatureHeadings> = {
     cta: { lead: "Get a meta title and description with", accent: "your free post" },
   },
   publishing: {
-    difference: { lead: "Shopify blog posts with", accent: "the meta filled in" },
+    difference: { lead: "Blog posts with", accent: "the meta filled in" },
     fits: { lead: "Where publishing fits after", accent: "the final check" },
     plans: { lead: "Which plans include", accent: "one-click publishing" },
     limits: "Platforms Draftly can't publish to yet",

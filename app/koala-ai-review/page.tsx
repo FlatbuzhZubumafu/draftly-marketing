@@ -29,6 +29,7 @@ import {
 } from "@/lib/competitor-reviews";
 import { pageImages } from "@/lib/og";
 import { AccentText } from "@/components/AccentText";
+import { CMS_WITH_SHOPIFY, PUBLISHES_TO } from "@/lib/publishing";
 
 export const revalidate = 3600;
 
@@ -63,7 +64,7 @@ const COMPARE: CompareRow[] = [
     draftly: `${SOLO.posts}, counted in posts`,
   },
   { label: "Free option", them: KOALA_FREE, draftly: "Your first full post, no credit card" },
-  { label: "Publishes to", them: KOALA_PUBLISHING, draftly: "WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot" },
+  { label: "Publishes to", them: KOALA_PUBLISHING, draftly: PUBLISHES_TO },
   {
     label: "Brand voice",
     them: "Brand DNA from your Google Maps listing or website, 1 brand on Starter",
@@ -72,7 +73,7 @@ const COMPARE: CompareRow[] = [
   {
     label: "Scheduled publishing",
     them: `Content Calendar Autopilot on Boost, $${BOOST.monthly} a month`,
-    draftly: `Posting schedules you turn on, on Autopilot ($${AUTOPILOT.price} a month). Live posts to WordPress and Shopify need Search Console`,
+    draftly: `Posting schedules you turn on, on Autopilot ($${AUTOPILOT.price} a month). Live posts to WordPress need Search Console`,
   },
   { label: "Affiliate data", them: "Live Amazon data for affiliate articles", draftly: "None" },
   { label: "Team", them: "No seat count listed. Accounts can be shared inside your organization", draftly: `${SOLO.seats} team members on Solopreneur, ${GROWTH.seats} on Growth` },
@@ -316,7 +317,7 @@ export default function KoalaReviewPage() {
           <div className="max-w-3xl mt-16">
             <SignupCta
               heading="See what Draftly writes for your site"
-              body="Paste your URL and Draftly writes a full blog post in your brand's voice, ready for WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot. No credit card."
+              body={`Paste your URL and Draftly writes a full blog post in your brand's voice, ready for ${CMS_WITH_SHOPIFY}. No credit card.`}
             />
           </div>
 

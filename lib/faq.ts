@@ -2,10 +2,14 @@ import type { WPFaq } from "./graphql";
 import { APP_MODELS } from "./app-models";
 import { PAID_PLANS } from "./pricing";
 import { BRAND_DISAMBIGUATION } from "./schema";
+import { fixWpFaqs } from "./publishing";
 
 // Homepage questions that live in code because their answers come from data
 // here (credit prices) or from the app's writing rules. The rest of the FAQ is
 // edited in WordPress. A WordPress question with the same title replaces one of these.
+// WordPress answers that still say Draftly publishes to Shopify are corrected here
+// (lib/publishing.ts fixWpFaqs) until the WordPress text is changed, and any answer that still
+// names Shopify without "copy and paste" is reported in the build log.
 
 const defaultModel = APP_MODELS.find((m) => m.note?.startsWith("default")) ?? APP_MODELS[0];
 const premium = Math.max(...APP_MODELS.map((m) => m.credits));
@@ -20,7 +24,8 @@ export const CODE_FAQS: WPFaq[] = [
   {
     // "Draftly" is shared with Draft.ly and a WordPress theme; this answers "draftly ai" searches directly.
     title: "Is this the same Draftly as Draft.ly or the WordPress theme?",
-    answer: `No. ${BRAND_DISAMBIGUATION} Sign in to the app at app.draftly.blog.`,
+    // /login, not the bare address: the app shows signup on every other logged-out path.
+    answer: `No. ${BRAND_DISAMBIGUATION} Sign in at app.draftly.blog/login.`,
   },
   {
     // Credit prices: model_catalog and credit_costs in production, mirrored in lib/app-models.ts.
@@ -48,5 +53,6 @@ export const CODE_FAQS: WPFaq[] = [
 /** WordPress FAQs followed by the code ones, without repeating a question. */
 export function withCodeFaqs(wp: WPFaq[]): WPFaq[] {
   const titles = new Set(wp.map((f) => f.title.trim().toLowerCase()));
-  return [...wp, ...CODE_FAQS.filter((f) => !titles.has(f.title.trim().toLowerCase()))];
+  const fixed = fixWpFaqs(wp);
+  return [...fixed, ...CODE_FAQS.filter((f) => !titles.has(f.title.trim().toLowerCase()))];
 }

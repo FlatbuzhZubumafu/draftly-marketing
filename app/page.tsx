@@ -18,9 +18,10 @@ import { HomePricing } from "@/components/HomePricing";
 import { CtaBand } from "@/components/CtaBand";
 import { PAID_PLANS } from "@/lib/pricing";
 import { jsonLdHtml, softwareApplicationJsonLd } from "@/lib/schema";
-import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/site";
+import { FIRST_POST_TIME, HOME_DESCRIPTION, HOME_TITLE } from "@/lib/site";
 import { HomeGuides } from "@/components/HomeGuides";
 import { withCodeFaqs } from "@/lib/faq";
+import { ONE_CLICK_OR, SHOPIFY_TODAY } from "@/lib/publishing";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -53,7 +54,7 @@ export default async function HomePage() {
         <TestimonialSlider testimonials={testimonials} />
         <CtaBand
           heading={<>See What Draftly Writes <em className="italic" style={{ color: "var(--color-accent)" }}>for Your Site</em></>}
-          body="Paste your URL and get a finished, SEO-ready post in your brand's voice in one to two minutes."
+          body={`Paste your URL and get a finished, SEO-ready post in your brand's voice in ${FIRST_POST_TIME}.`}
           secondary={{ href: "/pricing", label: "See Pricing" }}
         />
         <HowItWorks />
@@ -62,7 +63,7 @@ export default async function HomePage() {
         <CtaBand
           tone="accent"
           heading="Publish Your First Post Today"
-          body="Draftly writes it, scores it and sends it to WordPress, Shopify, Ghost, Webflow, HubSpot or Squarespace."
+          body={`Draftly writes it, scores it and sends it to ${ONE_CLICK_OR}. ${SHOPIFY_TODAY}`}
           secondary={{ href: "/best-ai-for-writing", label: "See Which AI Model Writes Best" }}
         />
         <NotForEveryone />

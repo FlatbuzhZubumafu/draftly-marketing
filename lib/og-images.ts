@@ -8,8 +8,12 @@
 // - "/pricing" removed. Its card was a screenshot of old plan cards (outlines on Free, 8 AI
 //   models). Rebuild it from the current guide-thumb-pricing.webp.
 // - "/feature/automated-blogging" alt now matches ogAlt in lib/features.ts.
+// Hand edits 2026-12-23 (make the same changes in build-og.mjs): the "/" and "/feature/publishing"
+// alts describe the pictures instead of saying Draftly publishes to Shopify. No store can connect
+// to Shopify right now (lib/publishing.ts). Both images still show the Shopify logo; rebuild them
+// without it, or with "copy and paste", if they should change before the Shopify app is live.
 export const OG_IMAGES: Record<string, { file: string; alt: string }> = {
-  "/": { file: "home.jpg", alt: "Draftly, the AI copywriter that hates AI copy, publishing to WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot" },
+  "/": { file: "home.jpg", alt: "Draftly, the AI copywriter that hates AI copy, with the logos of WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot" },
   "/ai-copywriter": { file: "ai-copywriter.jpg", alt: "The AI copywriter for small-business blogs: a website URL going into Draftly and a finished 1,118-word draft coming out" },
   "/seo-copywriting": { file: "seo-copywriting.jpg", alt: "SEO copywriting rules Draftly checks on every post: a generic AI paragraph with four flagged rules beside a Draftly draft with none" },
   "/best-ai-for-writing": { file: "best-ai-for-writing.jpg", alt: "Best AI for writing in 2026: the leaderboard of 14 AI models, with Claude Sonnet 5.5 as the most human-sounding and GPT 5.4 Mini as the best value" },
@@ -55,7 +59,7 @@ export const OG_IMAGES: Record<string, { file: string; alt: string }> = {
   "/feature/ai-detector": { file: "feature-ai-detector.jpg", alt: "Draftly's AI detection score: a Reads as AI score with the passages that sound machine-written" },
   "/feature/ai-copy-editor": { file: "feature-ai-copy-editor.jpg", alt: "Draftly's AI copy editor scoring a page loaded from its URL: SEO, Human voice, Readability and Reads as AI" },
   "/feature/seo-meta": { file: "feature-seo-meta.jpg", alt: "SEO fields Draftly writes with every post: URL slug, meta title and meta description" },
-  "/feature/publishing": { file: "feature-publishing.jpg", alt: "Draftly publishing to WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot" },
+  "/feature/publishing": { file: "feature-publishing.jpg", alt: "Draftly publishing: the Draftly logo above the logos of WordPress, Shopify, Webflow, Ghost and Squarespace" },
   "/feature/automated-blogging": { file: "feature-automated-blogging.jpg", alt: "Draftly automated blogging: posts picked and written on a schedule you turn on" },
   "/feature/blog-analytics": { file: "feature-blog-analytics.jpg", alt: "Draftly's dashboard with Google Analytics and Search Console, free on every plan" },
   "/feature/wordpress-plugin": { file: "feature-wordpress-plugin.jpg", alt: "Draftly's WordPress plugin suggesting edits with Approve and Skip" },

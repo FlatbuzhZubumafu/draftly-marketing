@@ -222,8 +222,9 @@ const DEFAULT_HOMEPAGE_DATA: HomepageData = {
   features: { nodes: [] },
   faqs: { nodes: [] },
   steps: { nodes: [] },
-  // The integrations caption names these; they're the same six the homepage copy lists.
-  integrations: { nodes: ["WordPress", "Shopify", "Ghost", "Webflow", "HubSpot", "Squarespace"].map((title) => ({ title, colorClasses: "" })) },
+  // The integrations caption names these: the one-click platforms the homepage copy lists. Shopify is
+  // copy and paste until the Shopify app is live, and components/Integrations.tsx says so (lib/publishing.ts).
+  integrations: { nodes: ["WordPress", "Ghost", "Webflow", "HubSpot", "Squarespace"].map((title) => ({ title, colorClasses: "" })) },
   testimonials: { nodes: [] },
 };
 

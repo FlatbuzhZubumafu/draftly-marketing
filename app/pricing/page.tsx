@@ -17,6 +17,7 @@ import { jsonLdHtml, softwareApplicationJsonLd } from "@/lib/schema";
 import { AUTOPILOT_CREDITS_NOTE, AUTOPILOT_RULES } from "@/lib/automation";
 import { FREE_POST_LINE, PUBLISH_LINE } from "@/lib/mcp";
 import { ConnectorDiagram } from "@/components/ConnectorDiagram";
+import { ONE_CLICK_AND, SHOPIFY_TODAY } from "@/lib/publishing";
 
 export const revalidate = 3600;
 
@@ -53,7 +54,7 @@ const EVERY_PLAN = [
   },
   {
     title: "One-Click Publishing",
-    body: "WordPress, Shopify, Ghost, Webflow, HubSpot and Squarespace.",
+    body: `${ONE_CLICK_AND}. ${SHOPIFY_TODAY}`,
   },
 ];
 

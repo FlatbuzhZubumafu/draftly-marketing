@@ -14,6 +14,7 @@ import { ProductFigure } from "@/components/ProductFigure";
 import { GUIDE_SHOTS, imageObjectJsonLd } from "@/lib/product-shots";
 import { AccentText } from "@/components/AccentText";
 import { BENCHMARK } from "@/lib/benchmark";
+import { ONE_CLICK_OR } from "@/lib/publishing";
 
 export const revalidate = 3600;
 
@@ -152,7 +153,7 @@ export default async function AgencyVsToolPage() {
                   shows how other models handle the same rules.
                 </>,
                 <>
-                  <B>Publishing.</B> One click to WordPress, Shopify, Ghost, Webflow, HubSpot or Squarespace.
+                  <B>Publishing.</B> One click to {ONE_CLICK_OR}, or copy and paste into Shopify.
                 </>,
                 <>
                   <B>A fixed monthly cost.</B> Your first post is free, and paid plans cost {paidPriceList()} a month.

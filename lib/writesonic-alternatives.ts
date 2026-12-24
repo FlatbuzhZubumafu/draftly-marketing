@@ -6,6 +6,7 @@
 
 import { JASPER_PRO, JASPER_SOURCES } from "./jasper-vs-draftly";
 import { PAID_PLANS } from "./pricing";
+import { ONE_CLICK_OR, PUBLISHES_TO } from "./publishing";
 
 export const CHECKED = { iso: "2026-10-16", label: "October 16, 2026", month: "October 2026" };
 
@@ -65,9 +66,9 @@ export const ALTERNATIVES: Alternative[] = [
     bestFor: "Small-business and team blogs written in your brand voice",
     startingPrice: `$${SOLO.price} a month`,
     included: `${SOLO.posts} on Solopreneur, ${SOLO.seats} team members`,
-    publishing: "WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot",
+    publishing: PUBLISHES_TO,
     freeOption: "First post free, no credit card",
-    summary: `Solopreneur is $${SOLO.price} a month for ${SOLO.posts.toLowerCase()}, with ${SOLO.seats} team members. Posts publish in one click to WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot, and your first post is free.`,
+    summary: `Solopreneur is $${SOLO.price} a month for ${SOLO.posts.toLowerCase()}, with ${SOLO.seats} team members. Posts publish in one click to ${ONE_CLICK_OR} and go into Shopify by copy and paste. Your first post is free.`,
     pickIf: "You want regular SEO blog posts that sound like your business, published to your CMS, without per-seat pricing.",
     skipIf: "You need AI visibility tracking, posts in languages other than English, or you're outside the US. Draftly writes blog posts only.",
     sources: [],

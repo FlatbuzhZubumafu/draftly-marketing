@@ -5,7 +5,7 @@
 // Checked against the app (draftly.blog repo, origin/main b86299d) on 2026-12-22:
 // - Autopilot runs only for a schedule with automation turned on, on the Autopilot
 //   plan (_shared/publish-gate.ts AUTOPILOT_TIERS; process-content-schedules).
-// - It publishes live only to WordPress or Shopify (publish-gate.ts LIVE_MODES), and
+// - It publishes live only to WordPress (publish-gate.ts LIVE_MODES), and
 //   only while Search Console is connected and syncing for the site. Otherwise the
 //   velocity governor allows 0 live posts a week and every post is written as a
 //   draft for approval (_shared/publish-velocity.ts "no_search_data";
@@ -22,14 +22,19 @@
 // - Auto mode: _shared/wp-auto-mode.ts header and SAFE_RULES; editor-guards.ts
 //   fullChangeProblem (Full skips an edit that deletes a sentence, changes a number, or
 //   adds a dash, a name, a negation or an absolute claim); gsc-tiers.ts "protect".
+// - LIVE_MODES also lists Shopify, but no store can make a new Shopify connection
+//   (Shopify stopped that kind of custom app on 2026-01-01) and no website in production
+//   has one, so the site names WordPress only (lib/publishing.ts, checked 2026-12-23).
+//   The Shopify app now being built saves Autopilot posts as Shopify drafts by default,
+//   so even at launch "publishes live to Shopify" needs the store owner to turn it on.
 // If the app changes any of these, change this file and the tests in
-// lib/tools/__tests__/claims.test.ts.
+// lib/tools/__tests__/claims.test.ts and shopify-claims.test.ts.
 
 /** Live automatic posts per website (publish-velocity.ts VELOCITY). */
 export const AUTOPILOT_LIMITS = { startPerWeek: 1, maxPerWeek: 7, maxPerDay: 2 } as const;
 
-/** The only platforms Autopilot publishes to live. Every other CMS gets a draft to publish in one click. */
-export const AUTOPILOT_LIVE_CMS = ["WordPress", "Shopify"] as const;
+/** The only platforms Autopilot publishes to live. Every other CMS gets a draft to publish in one click, and Shopify a draft to copy and paste. */
+export const AUTOPILOT_LIVE_CMS = ["WordPress"] as const;
 
 const L = AUTOPILOT_LIMITS;
 
@@ -42,7 +47,7 @@ export const AUTOPILOT_SCHEDULE_RULE =
 
 /** What has to be true before a post goes live. */
 export const AUTOPILOT_LIVE_RULE =
-  "It publishes live only to WordPress or Shopify, and only while Search Console is connected and syncing for that site. Without it, each post is saved as a draft for you to publish.";
+  "It publishes live only to WordPress, and only while Search Console is connected and syncing for that site. Without it, each post is saved as a draft for you to publish.";
 
 /** How many posts may go live. */
 export const AUTOPILOT_PACE_RULE = `Live posts start at ${L.startPerWeek} a week per website on most sites. The limit rises with your site's posting history and search results, and never goes above ${L.maxPerWeek} a week or ${L.maxPerDay} a day. The limit counts every new post on the site, including ones you publish yourself.`;

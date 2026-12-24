@@ -14,6 +14,7 @@ import { KeepReading } from "@/components/KeepReading";
 import { ProductFigure } from "@/components/ProductFigure";
 import { GUIDE_SHOTS } from "@/lib/product-shots";
 import { AccentText } from "@/components/AccentText";
+import { ONE_CLICK_OR } from "@/lib/publishing";
 
 export const revalidate = 3600;
 
@@ -52,7 +53,7 @@ const STEPS = [
   },
   {
     title: "Publish to your CMS",
-    body: "Send it to WordPress, Shopify, Ghost, Webflow, HubSpot or Squarespace in one click. On Autopilot, it can publish to WordPress and Shopify on a schedule you turn on, once Search Console is connected.",
+    body: `Send it to ${ONE_CLICK_OR} in one click, or copy and paste it into Shopify. On Autopilot, it can publish to WordPress on a schedule you turn on, once Search Console is connected.`,
   },
 ];
 

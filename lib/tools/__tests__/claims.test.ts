@@ -25,6 +25,7 @@ import {
   AUTO_MODE_RULES,
 } from "../../automation.ts";
 import { OG_IMAGES } from "../../og-images.ts";
+import { FIRST_POST_TIME } from "../../site.ts";
 
 // Public claims checked against the app (draftly.blog repo, origin/main b86299d).
 // When the app changes one of these facts, change the copy and this test together.
@@ -138,7 +139,9 @@ test("setup steps exist for exactly the apps the site names", () => {
 test("Autopilot limits match the app's velocity governor", () => {
   // _shared/publish-velocity.ts VELOCITY: START_PER_WEEK 1, ABSOLUTE_MAX_PER_WEEK 7, ABSOLUTE_MAX_PER_DAY 2.
   assert.deepEqual({ ...AUTOPILOT_LIMITS }, { startPerWeek: 1, maxPerWeek: 7, maxPerDay: 2 });
-  assert.deepEqual([...AUTOPILOT_LIVE_CMS], ["WordPress", "Shopify"]);
+  // publish-gate.ts LIVE_MODES also has Shopify, but no store can connect to Shopify right now
+  // (lib/publishing.ts), so the site names WordPress only. shopify-claims.test.ts has the rest.
+  assert.deepEqual([...AUTOPILOT_LIVE_CMS], ["WordPress"]);
 });
 
 test("the Autopilot rules name every condition on live publishing", () => {
@@ -190,6 +193,7 @@ const RETIRED: { phrase: RegExp; why: string }[] = [
   { phrase: /Each of those returns a preview first/, why: "switch_account switches at once, with no preview" },
   { phrase: /plugin plans get the copy tools only/, why: "plugin plans get the brand and copy tools plus the account tools" },
   { phrase: /ready to publish\." \}|saved to Draftly, ready to publish/, why: "a person publishes from Draftly" },
+  { phrase: /one to two minutes|1 to 2 minutes|1-2 minutes|(about|in|under) 60 seconds/i, why: "the first post takes about 2 to 3 minutes (FIRST_POST_TIME in lib/site.ts)" },
 ];
 
 function sourceFiles(dir: string): string[] {
@@ -220,6 +224,21 @@ test("retired claims stay off the site's own copy", () => {
     }
   }
   assert.deepEqual(hits, []);
+});
+
+// The first post's wait. QA timed about 150 seconds from a pasted URL to the post (2026-12-23,
+// new-user-flow M3). The app's setup screen said "about 60 seconds" and this site "one to two
+// minutes"; both should say about 2 to 3 minutes. The retired list above keeps the old times out.
+test("the site gives the first post's wait as about 2 to 3 minutes", () => {
+  assert.equal(FIRST_POST_TIME, "about 2 to 3 minutes");
+  const read = (...p: string[]) => readFileSync(join(ROOT, ...p), "utf8");
+  assert.match(read("app", "page.tsx"), /SEO-ready post in your brand's voice in \$\{FIRST_POST_TIME\}\./, "homepage CTA band");
+  assert.match(read("lib", "product-shots.ts"), /SEO score out, in \$\{FIRST_POST_TIME\}\./, "homepage showcase caption");
+  assert.match(
+    read("app", "blog-writing-service", "page.tsx"),
+    /label: "Time to a first draft",[^}]*draftly: FIRST_POST_TIME\b/,
+    "the blog writing service table",
+  );
 });
 
 // Raster images with claims baked in: the old connector diagram (Grok, OpenClaw and Hermes Agent,

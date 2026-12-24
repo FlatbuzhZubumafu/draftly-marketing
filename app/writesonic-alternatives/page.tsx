@@ -25,6 +25,7 @@ import {
 } from "@/lib/writesonic-alternatives";
 import { pageImages } from "@/lib/og";
 import { AccentText } from "@/components/AccentText";
+import { CMS_WITH_SHOPIFY } from "@/lib/publishing";
 
 export const revalidate = 3600;
 
@@ -305,7 +306,7 @@ export default function WritesonicAlternativesPage() {
           <div className="max-w-3xl mt-16">
             <SignupCta
               heading="Try a Writesonic alternative for free"
-              body="Paste your URL and Draftly writes a full blog post in your brand's voice, ready for WordPress, Shopify, Webflow, Ghost, Squarespace or HubSpot. No credit card."
+              body={`Paste your URL and Draftly writes a full blog post in your brand's voice, ready for ${CMS_WITH_SHOPIFY}. No credit card.`}
             />
           </div>
 
