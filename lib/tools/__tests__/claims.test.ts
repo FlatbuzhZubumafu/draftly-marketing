@@ -138,7 +138,9 @@ test("setup steps exist for exactly the apps the site names", () => {
 test("Autopilot limits match the app's velocity governor", () => {
   // _shared/publish-velocity.ts VELOCITY: START_PER_WEEK 1, ABSOLUTE_MAX_PER_WEEK 7, ABSOLUTE_MAX_PER_DAY 2.
   assert.deepEqual({ ...AUTOPILOT_LIMITS }, { startPerWeek: 1, maxPerWeek: 7, maxPerDay: 2 });
-  assert.deepEqual([...AUTOPILOT_LIVE_CMS], ["WordPress", "Shopify"]);
+  // publish-gate.ts LIVE_MODES also has Shopify, but no store can connect to Shopify right now
+  // (lib/publishing.ts), so the site names WordPress only. shopify-claims.test.ts has the rest.
+  assert.deepEqual([...AUTOPILOT_LIVE_CMS], ["WordPress"]);
 });
 
 test("the Autopilot rules name every condition on live publishing", () => {
