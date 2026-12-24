@@ -91,7 +91,7 @@ export const COMPARE_ROWS: { label: string; values: (string | boolean)[] }[] = [
   { label: "Brand voice from your site", values: [true, true, true, true] },
   { label: `One-click publishing to ${ONE_CLICK_CMS.join(", ")}`, values: [true, true, true, true] },
   // No store can connect to Shopify right now; the copy-and-paste window gives each field (lib/publishing.ts).
-  { label: "Shopify: every field ready to copy and paste (a Shopify app is on the way)", values: [true, true, true, true] },
+  { label: "Shopify: each field ready to copy and paste (a Shopify app is on the way)", values: [true, true, true, true] },
   { label: "Google Analytics and Search Console reports", values: [true, true, true, true] },
   { label: "Write with your own AI (Claude, ChatGPT, Cursor, Claude Code)", values: ["Your 1 free post", true, true, true] },
   { label: "Outlines and topic refreshes", values: ["Topic refreshes on credits", "Free", "Free", "Free"] },

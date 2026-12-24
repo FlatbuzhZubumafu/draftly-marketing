@@ -435,7 +435,7 @@ export const FEATURES: Feature[] = [
     // Title and URL stay until the Shopify app is live (wording option C, lib/publishing.ts).
     title: "Publish AI Blog Posts to WordPress and Shopify | Draftly",
     description:
-      `Publish to ${ONE_CLICK_AND} in one click, with meta title, description and slug filled in. For Shopify, they're ready to paste.`,
+      `Publish to ${ONE_CLICK_AND} in one click, with meta title, description and slug filled in. Shopify: ready to paste.`,
     h1: { lead: "Publish blog posts to WordPress and Shopify", accent: "with the SEO fields ready" },
     intro: [
       "Connect your CMS once, then publish any post from Draftly with its title, body, slug, meta title and meta description in place. You can also send it as a draft to review in your CMS first.",
