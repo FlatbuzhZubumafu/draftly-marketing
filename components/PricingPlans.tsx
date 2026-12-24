@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { CANCEL_NOTE, FIRST_MONTH_OFFER, PLANS } from "@/lib/pricing";
+import { planSignupUrl } from "@/lib/plan-signup";
 
 /**
  * The four plan cards. Shared by /pricing and the homepage so the two can never
@@ -77,8 +78,9 @@ export function PricingPlans({
               ))}
             </ul>
 
+            {/* Paid cards carry ?plan=, so the app goes on to checkout for that plan after signup. */}
             <a
-              href={registerUrl}
+              href={planSignupUrl(registerUrl, plan.name)}
               className={`btn mt-6 justify-center text-sm ${plan.highlight ? "btn-primary" : ""}`}
               style={
                 plan.highlight
