@@ -2,6 +2,7 @@ import { getHomepageData } from "@/lib/graphql";
 import { AccentText } from "./AccentText";
 import { ProductFigure } from "./ProductFigure";
 import { INTEGRATIONS_SHOT } from "@/lib/product-shots";
+import { integrationsCaption } from "@/lib/publishing";
 
 export async function Integrations() {
   const { integrations } = await getHomepageData();
@@ -24,7 +25,9 @@ export async function Integrations() {
           shot={INTEGRATIONS_SHOT}
           framed={false}
           className="reveal max-w-3xl mx-auto"
-          caption={<>Publish to {integrations.nodes.map((p) => p.title).join(", ").replace(/, ([^,]*)$/, " or $1")}.</>}
+          // The list is edited in WordPress. No store can connect to Shopify right now, so the caption
+          // keeps it out of "in one click" and adds the copy-and-paste line (lib/publishing.ts).
+          caption={integrationsCaption(integrations.nodes.map((p) => p.title))}
         />
       </div>
     </section>

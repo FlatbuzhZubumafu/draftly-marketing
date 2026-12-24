@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { SquareTerminal } from "lucide-react";
-import { SiClaude, SiGhost, SiHubspot, SiOpenai, SiShopify, SiSquarespace, SiWebflow, SiWordpress } from "react-icons/si";
+import { SiClaude, SiGhost, SiHubspot, SiOpenai, SiSquarespace, SiWebflow, SiWordpress } from "react-icons/si";
 import { ProviderLogo } from "@/components/ProviderLogo";
 import { LOGO_SRC } from "@/lib/site";
 import { MCP_CLIENTS } from "@/lib/mcp";
@@ -19,9 +19,10 @@ const AI_ICONS: Record<(typeof MCP_CLIENTS)[number], ReactNode> = {
   "Claude Code": <SquareTerminal color="#D97757" strokeWidth={2.2} />,
 };
 
+// Where a person publishes from Draftly. Shopify comes back when the Shopify app is live: today
+// it is copy and paste, not publishing from Draftly (lib/publishing.ts).
 const CMS: { name: string; icon: ReactNode }[] = [
   { name: "WordPress", icon: <SiWordpress color="#21759B" /> },
-  { name: "Shopify", icon: <SiShopify color="#5E8E3E" /> },
   { name: "Webflow", icon: <SiWebflow color="#146EF5" /> },
   { name: "Ghost", icon: <SiGhost color="#15171A" /> },
   { name: "Squarespace", icon: <SiSquarespace color="#111" /> },

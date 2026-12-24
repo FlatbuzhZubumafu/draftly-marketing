@@ -2,10 +2,13 @@ import type { WPFaq } from "./graphql";
 import { APP_MODELS } from "./app-models";
 import { PAID_PLANS } from "./pricing";
 import { BRAND_DISAMBIGUATION } from "./schema";
+import { fixWpShopifyClaims } from "./publishing";
 
 // Homepage questions that live in code because their answers come from data
 // here (credit prices) or from the app's writing rules. The rest of the FAQ is
 // edited in WordPress. A WordPress question with the same title replaces one of these.
+// WordPress answers that still say Draftly publishes to Shopify are corrected here
+// (lib/publishing.ts fixWpShopifyClaims) until the WordPress text is changed.
 
 const defaultModel = APP_MODELS.find((m) => m.note?.startsWith("default")) ?? APP_MODELS[0];
 const premium = Math.max(...APP_MODELS.map((m) => m.credits));
@@ -48,5 +51,6 @@ export const CODE_FAQS: WPFaq[] = [
 /** WordPress FAQs followed by the code ones, without repeating a question. */
 export function withCodeFaqs(wp: WPFaq[]): WPFaq[] {
   const titles = new Set(wp.map((f) => f.title.trim().toLowerCase()));
-  return [...wp, ...CODE_FAQS.filter((f) => !titles.has(f.title.trim().toLowerCase()))];
+  const fixed = wp.map((f) => ({ ...f, answer: fixWpShopifyClaims(f.answer) }));
+  return [...fixed, ...CODE_FAQS.filter((f) => !titles.has(f.title.trim().toLowerCase()))];
 }
