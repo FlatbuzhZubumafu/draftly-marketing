@@ -53,9 +53,6 @@ export const AUTOPILOT_LIVE_CMS = ["WordPress"] as const;
 
 const L = AUTOPILOT_LIMITS;
 
-/** For plan cards and comparison cells. */
-export const AUTOPILOT_SHORT = "Posting schedules you turn on";
-
 /** The $100 plan card's first line. The app's AUTOPILOT_PLAN_FEATURES (src/config/autopilotCopy.ts) leads with the same line. */
 export const AUTO_AI_PLAN_LINE = `${AUTO_AI_NAME}: posting schedules you turn on`;
 
