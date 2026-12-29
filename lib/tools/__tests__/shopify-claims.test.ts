@@ -146,8 +146,9 @@ test("a WordPress FAQ answer reworded around the fixes is reported in the build 
   // Honest wording and answers that don't name Shopify pass quietly.
   assert.deepEqual(shopifySentencesLeft("Copy and paste into Shopify today. A Shopify app is on the way."), []);
   assert.deepEqual(shopifySentencesLeft("Most users make a few tweaks before publishing."), []);
-  // The homepage runs every WordPress answer through it.
-  assert.match(read("lib", "faq.ts"), /const fixed = fixWpFaqs\(wp\);/);
+  // The homepage runs every WordPress answer through it, then through the Auto-AI name fixes
+  // (lib/wp-names.ts, auto-ai-names.test.ts).
+  assert.match(read("lib", "faq.ts"), /const fixed = fixWpFaqNames\(fixWpFaqs\(wp\)\);/);
 });
 
 // ---- Pictures and diagrams ----

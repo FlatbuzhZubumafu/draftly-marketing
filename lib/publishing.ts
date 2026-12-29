@@ -75,7 +75,8 @@ const WP_SHOPIFY_FIXES: { from: RegExp; to: string }[] = [
     from: /direct publishing to WordPress, Shopify, Ghost, Webflow, HubSpot,? and Squarespace\./,
     to: `direct publishing to WordPress, Ghost, Webflow, HubSpot and Squarespace. ${SHOPIFY_TODAY}`,
   },
-  // "How many posts can I generate?": Draftly Auto-AI can't publish to Shopify.
+  // "How many posts can I generate?": Draftly Auto-AI can't publish to Shopify. The answer in
+  // WordPress still says Autopilot; lib/wp-names.ts renames it after this fix runs.
   { from: /Autopilot publishes live only to WordPress or Shopify\b/, to: "Autopilot publishes live only to WordPress" },
 ];
 
