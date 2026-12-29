@@ -110,7 +110,7 @@ export default async function PricingPage() {
             </h1>
             <p className="text-lg" style={{ color: "var(--color-text-secondary)" }}>
               Every plan writes in your brand&apos;s voice and publishes straight to your CMS. Paid plans add volume,
-              your choice of AI model, AI images inside your posts and, on {AUTOPILOT.name}, posting schedules you turn on.
+              your choice of AI model, AI images inside your posts and, on the {AUTOPILOT.name} plan, posting schedules you turn on.
             </p>
           </div>
 

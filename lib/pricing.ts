@@ -89,7 +89,7 @@ export const PLANS: Plan[] = [
     // lower (lib/automation.ts AUTOPILOT_LIMITS). Keep the word "credits" in this line.
     posts: "Credits for about 333 posts a month",
     seats: null,
-    pitch: "Topics and posts on a schedule you turn on.",
+    pitch: "Draftly picks the topics and writes the posts for you.",
     includesFrom: "Growth",
     features: [
       AUTO_AI_PLAN_LINE,

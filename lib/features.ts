@@ -417,7 +417,7 @@ export const FEATURES: Feature[] = [
     limits: ["Data calls are capped per month by plan. Cached results don't count against the cap."],
     faqs: [
       { q: "Where does Draftly's SEO data come from?", a: "From DataForSEO, the same kind of data source many SEO tools use, fetched live and cached for 30 days." },
-      { q: "How do I find the keywords my competitors rank for?", a: `Add your website and Draftly finds the domains you compete with, and you can edit the list. On the ${AUTOPILOT.name} plan it shows the keywords they rank for that you don't. Keyword gaps and backlinks are only on the ${AUTOPILOT.name} plan.` },
+      { q: "How do I find the keywords my competitors rank for?", a: `Add your website and Draftly finds the domains you compete with, and you can edit the list. On the ${AUTOPILOT.name} plan it shows the keywords they rank for that you don't. No other plan has keyword gaps or backlinks.` },
       { q: "Does Draftly show People Also Ask questions?", a: "Yes. From the Growth plan, a lookup shows Google's live first page for a keyword along with its People Also Ask questions." },
       { q: "Do I need a separate SEO tool?", a: "For planning blog posts, Draftly's data covers it. For rank tracking or a full backlink audit, use a dedicated SEO tool." },
     ],
@@ -501,7 +501,7 @@ export const FEATURES: Feature[] = [
       basis: "pricing-page",
     },
     faqs: [
-      { q: "What is automated blogging?", a: `Software that picks topics, writes posts and publishes them on a schedule. In Draftly that's ${AUTO_AI_NAME}, included in the $${AUTOPILOT.price} ${AUTOPILOT.name} plan: you turn on a schedule, set how often it runs and choose whether posts go live or wait for your review.` },
+      { q: "What is automated blogging?", a: `Software that picks topics, writes posts and publishes them on a schedule. ${AUTO_AI_NAME} does this, and it comes with the $${AUTOPILOT.price} ${AUTOPILOT.name} plan: you turn on a schedule, set how often it runs and choose whether posts go live or wait for your review.` },
       { q: "Can Draftly post to my blog automatically?", a: `Yes, on the ${AUTOPILOT.name} plan, to WordPress on a schedule you turn on, once Search Console is connected for the site. ${AUTOPILOT_PACE_RULE}` },
       { q: "Can I approve posts before they go live?", a: `Yes. Set the schedule to drafts and every post waits for you. ${AUTOPILOT_CHECK_RULE}` },
     ],
