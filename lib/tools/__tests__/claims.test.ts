@@ -15,6 +15,7 @@ import {
   TOOLS,
   TOOLS_SUMMARY,
   clientSetupText,
+  toolPlans,
   toolsOfKind,
 } from "../../mcp.ts";
 import {
@@ -76,16 +77,16 @@ test("tool plans follow the app's access classes", () => {
     const access = APP_TOOL_ACCESS[t.name];
     assert.equal(t.access, access, `${t.name} access class`);
     if (access === "paid") {
-      assert.notEqual(t.plan, "Free", `${t.name} is a live SEO data tool`);
+      assert.notEqual(t.plan, "free", `${t.name} is a live SEO data tool`);
       assert.equal(t.data, true, `${t.name} uses a data call`);
     } else if (t.name === "edit_copy") {
       // An Edit is a counted generation that can't be the free one (free-generation-kinds.ts).
-      assert.notEqual(t.plan, "Free");
+      assert.notEqual(t.plan, "free");
     } else if (t.name === "add_keywords") {
       // site-keywords.ts keywordImportAllowed refuses below Solopreneur.
-      assert.equal(t.plan, "Solopreneur");
+      assert.equal(t.plan, "solopreneur");
     } else {
-      assert.equal(t.plan, "Free", `${t.name} works on Free`);
+      assert.equal(t.plan, "free", `${t.name} works on Free`);
     }
   }
   // Marketplace (WordPress plugin) plans reach the "editor" class, plus the "account" class that
@@ -95,6 +96,16 @@ test("tool plans follow the app's access classes", () => {
   for (const name of pluginNames) assert.ok(PLUGIN_PLAN_LINE.includes(name), `plugin line names ${name}`);
   assert.match(PLUGIN_PLAN_LINE, /^WordPress plugin plans get the brand and copy tools only: /);
   assert.doesNotMatch(PLUGIN_PLAN_LINE, /research_keyword|save_draft|list_posts/);
+});
+
+// The plan names on /mcp and in llms.txt come from lib/pricing.ts PLANS. The $100 plan is Auto-AI
+// (Preston, 2026-12-28); keyword gaps and backlinks are on it only (mcp-auth.ts, seo_data_tiers).
+test("tool plan labels read the plan names from lib/pricing.ts", () => {
+  assert.equal(toolPlans("free"), "Every plan, including Free");
+  assert.equal(toolPlans("solopreneur"), "Every paid plan");
+  assert.equal(toolPlans("growth"), "Growth, Auto-AI");
+  assert.equal(toolPlans("autopilot"), "Auto-AI");
+  assert.deepEqual(TOOLS.filter((t) => t.plan === "autopilot").map((t) => t.name).sort(), ["get_backlinks_summary", "get_keyword_gap"]);
 });
 
 test("the tool summary says what changes settings and that nothing publishes", () => {

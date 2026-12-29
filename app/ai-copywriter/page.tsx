@@ -6,7 +6,7 @@ import { getHomepageData } from "@/lib/graphql";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { A, B, DarkCta, FaqList, Section, faqJsonLd, type Faq } from "@/components/ArticleParts";
-import { PAID_PLANS, PLANS } from "@/lib/pricing";
+import { PAID_PLANS, PLANS, planByTier } from "@/lib/pricing";
 import { DEFAULT_WRITER as D, SAMPLE_POST } from "@/lib/ruleCheck";
 import { jsonLdHtml } from "@/lib/schema";
 import { TocLayout } from "@/components/OnThisPage";
@@ -53,7 +53,7 @@ const STEPS = [
   },
   {
     title: "Publish to your CMS",
-    body: `Send it to ${ONE_CLICK_OR} in one click, or copy and paste it into Shopify. On Autopilot, it can publish to WordPress on a schedule you turn on, once Search Console is connected.`,
+    body: `Send it to ${ONE_CLICK_OR} in one click, or copy and paste it into Shopify. On the ${planByTier("autopilot").name} plan, it can publish to WordPress on a schedule you turn on, once Search Console is connected.`,
   },
 ];
 

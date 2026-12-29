@@ -73,7 +73,7 @@ const COMPARE: CompareRow[] = [
   {
     label: "Scheduled publishing",
     them: `Content Calendar Autopilot on Boost, $${BOOST.monthly} a month`,
-    draftly: `Posting schedules you turn on, on Autopilot ($${AUTOPILOT.price} a month). Live posts to WordPress need Search Console`,
+    draftly: `Posting schedules you turn on, on the ${AUTOPILOT.name} plan ($${AUTOPILOT.price} a month). Live posts to WordPress need Search Console`,
   },
   { label: "Affiliate data", them: "Live Amazon data for affiliate articles", draftly: "None" },
   { label: "Team", them: "No seat count listed. Accounts can be shared inside your organization", draftly: `${SOLO.seats} team members on Solopreneur, ${GROWTH.seats} on Growth` },

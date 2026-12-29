@@ -7,7 +7,7 @@ import { ProductFigure } from "@/components/ProductFigure";
 import { KeepReading } from "@/components/KeepReading";
 import { WordPressCompare } from "@/components/WordPressCompare";
 import { WordPressPlans } from "@/components/WordPressPlans";
-import { PAID_PLANS } from "@/lib/pricing";
+import { PAID_PLANS, planByTier } from "@/lib/pricing";
 import { AUTO_MODE_DOES, AUTO_MODE_DOES_NOT, AUTO_MODE_UNDO } from "@/lib/automation";
 import { imageObjectJsonLd } from "@/lib/product-shots";
 import { jsonLdHtml } from "@/lib/schema";
@@ -316,7 +316,7 @@ export default function WordPressAiPluginPage() {
             <p>
               If you want Draftly to write new posts too, topic ideas from your industry&apos;s news and AI images come
               with the <A href="/pricing">main Draftly plans</A>, from ${PAID_PLANS[0].price} a month. Autopilot posting
-              schedules come with the ${PAID_PLANS[PAID_PLANS.length - 1].price} Autopilot plan.
+              schedules come with the ${planByTier("autopilot").price} {planByTier("autopilot").name} plan.
             </p>
           </div>
         </section>

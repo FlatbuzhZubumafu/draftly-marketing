@@ -5,7 +5,7 @@ import { getHomepageData } from "@/lib/graphql";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { A, B, Bullets, Byline, DarkCta, FaqList, Section, faqJsonLd, type Faq } from "@/components/ArticleParts";
-import { PAID_PLANS, PLANS, TEAM_NOTE, paidPriceList } from "@/lib/pricing";
+import { PLANS, TEAM_NOTE, paidPriceList, planByTier } from "@/lib/pricing";
 import { DEFAULT_WRITER as D } from "@/lib/ruleCheck";
 import { MCP_URL } from "@/lib/mcp";
 import { jsonLdHtml, authorRef } from "@/lib/schema";
@@ -29,7 +29,7 @@ export const revalidate = 3600;
 // 2b6b2bf): seats = subscription_plans.seat_limit via lib/pricing.ts; owner/member roles,
 // 7-day single-use invites and owner-only billing/websites in supabase/functions/_shared/team.ts
 // and team-accounts plan section 4; additional websites at $29/month with their own
-// 10,000 monthly credits on Solopreneur, Growth and Autopilot in _shared/site-addons.ts;
+// 10,000 monthly credits on Solopreneur, Growth and Auto-AI in _shared/site-addons.ts;
 // brand voice per website in src/pages/BrandGuidelines.tsx (client_settings by client_id).
 // No approval workflow, per-member permissions or SSO exist, so none is claimed.
 const PATH = "/for-teams";
@@ -39,6 +39,9 @@ const DESCRIPTION =
   "Draftly gives marketing teams and agencies one account for on-brand blog posts: 2, 5 or unlimited team members with no per-seat price, plus $29 client websites.";
 
 const SITE_ADDON = { price: 29, credits: "10,000" };
+
+/** The $100 plan (lib/pricing.ts PLANS names it); it includes Draftly Auto-AI. */
+const AUTOPILOT = planByTier("autopilot");
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -50,7 +53,7 @@ export const metadata: Metadata = {
 const FAQS: Faq[] = [
   {
     q: "How many people can use one Draftly account?",
-    a: `Free is 1 person. Solopreneur includes 2, Growth includes 5 and Autopilot has no limit. ${TEAM_NOTE}`,
+    a: `Free is 1 person. Solopreneur includes 2, Growth includes 5 and ${AUTOPILOT.name} has no limit. ${TEAM_NOTE}`,
   },
   {
     q: "Does Draftly charge per seat?",
@@ -58,7 +61,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Can an agency manage several client websites?",
-    a: `Yes. On Solopreneur, Growth or Autopilot, each additional website is $${SITE_ADDON.price} a month and comes with its own ${SITE_ADDON.credits} credits a month, which only that website's work spends. Each website keeps its own brand voice.`,
+    a: `Yes. On Solopreneur, Growth or ${AUTOPILOT.name}, each additional website is $${SITE_ADDON.price} a month and comes with its own ${SITE_ADDON.credits} credits a month, which only that website's work spends. Each website keeps its own brand voice.`,
   },
   {
     q: "What can team members do, and what stays with the owner?",
@@ -77,7 +80,7 @@ const FAQS: Faq[] = [
 export default async function ForTeamsPage() {
   const { marketingSettings: s } = await getHomepageData();
   const registerUrl = `${APP_URL}/register`;
-  const growth = PAID_PLANS.find((p) => p.name === "Growth")!;
+  const growth = planByTier("growth");
 
   const jsonLd = jsonLdHtml(
     {
@@ -188,7 +191,7 @@ export default async function ForTeamsPage() {
               sounds like a roofing client.
             </p>
             <p>
-              On Solopreneur, Growth or Autopilot, each additional website is <B>${SITE_ADDON.price} a month</B> and comes
+              On Solopreneur, Growth or {AUTOPILOT.name}, each additional website is <B>${SITE_ADDON.price} a month</B> and comes
               with its own {SITE_ADDON.credits}{" "}credits a month. Only that website&apos;s work spends them, so one busy client
               can&apos;t drain the others. The account owner adds and removes websites.
             </p>
@@ -219,7 +222,7 @@ export default async function ForTeamsPage() {
           <Section id="publishing" title="Publishing to the CMS your team already uses">
             <p>
               Posts go to {ONE_CLICK_OR} in one click, or you copy and paste them into Shopify. On {growth.name} and
-              above, Draftly emails you when posts are ready. Autopilot adds posting schedules you turn on: Draftly picks
+              above, Draftly emails you when posts are ready. {AUTOPILOT.name} adds posting schedules you turn on: Draftly picks
               topics and writes, and publishes to WordPress once Search Console is connected.
             </p>
             <ProductFigure shot={INTEGRATIONS_SHOT} className="mt-2" />

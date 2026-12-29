@@ -1,10 +1,26 @@
 // Mirrors the app's source of truth: src/config/pricing.ts, the credit_costs table
 // and model_catalog in the draftly.blog repo. Change those first, then this.
-import { APP_MODEL_COUNT } from "./app-models";
-import { AUTOPILOT_LIMITS, AUTOPILOT_SHORT } from "./automation";
-import { ONE_CLICK_CMS } from "./publishing";
+//
+// PLANS is the one place a plan's name is written. Pages, JSON-LD offers, llms.txt, the MCP tool
+// list (lib/mcp.ts) and the signup links (lib/plan-signup.ts) read the name from here and find a
+// plan by its tier, so renaming a plan is one line. The $100 plan is "Auto-AI" (was "Autopilot",
+// Preston 2026-12-28); its tier id stays "autopilot", as in the app.
+//
+// Imports only files with no imports of their own, with the .ts extension, so node --test can
+// load this file (lib/mcp.ts, lib/plan-signup.ts and the tests import it).
+import { APP_MODEL_COUNT } from "./app-models.ts";
+import { AUTO_AI_PLAN_LINE, AUTOPILOT_LIMITS } from "./automation.ts";
+import { ONE_CLICK_CMS } from "./publishing.ts";
+
+/**
+ * The app's id for each main plan (subscription_plans.name and the tier in src/config/pricing.ts).
+ * An identifier, never shown: the signup links send it as `?plan=` (lib/plan-signup.ts).
+ */
+export type PlanTier = "free" | "solopreneur" | "growth" | "autopilot";
 
 export type Plan = {
+  tier: PlanTier;
+  /** The plan's name as people read it. */
   name: string;
   price: number;
   credits: string;
@@ -19,6 +35,7 @@ export type Plan = {
 
 export const PLANS: Plan[] = [
   {
+    tier: "free",
     name: "Free",
     price: 0,
     credits: "1,000 credits a month for checks, topic ideas and thumbnails",
@@ -33,6 +50,7 @@ export const PLANS: Plan[] = [
     ],
   },
   {
+    tier: "solopreneur",
     name: "Solopreneur",
     price: 29,
     credits: "10,000 credits a month",
@@ -48,6 +66,7 @@ export const PLANS: Plan[] = [
     ],
   },
   {
+    tier: "growth",
     name: "Growth",
     price: 69,
     credits: "35,000 credits a month",
@@ -62,7 +81,8 @@ export const PLANS: Plan[] = [
     highlight: "Lowest cost per post",
   },
   {
-    name: "Autopilot",
+    tier: "autopilot",
+    name: "Auto-AI",
     price: 100,
     credits: "50,000 credits a month",
     // Credit capacity, not a publishing promise: live automatic posts are capped far
@@ -72,7 +92,7 @@ export const PLANS: Plan[] = [
     pitch: "Topics and posts on a schedule you turn on.",
     includesFrom: "Growth",
     features: [
-      `${AUTOPILOT_SHORT}: topics, writing and checks`,
+      AUTO_AI_PLAN_LINE,
       `Auto-publish to WordPress once Search Console is connected, starting at ${AUTOPILOT_LIMITS.startPerWeek} post a week`,
       "Every SEO dataset, including backlinks",
     ],
@@ -121,13 +141,20 @@ export const TEAM_NOTE =
 /**
  * Additional websites. Mirrors supabase/functions/_shared/site-addons.ts in the app
  * (checked 2026-10-15): $29 a month per extra website on Solopreneur, Growth or
- * Autopilot, each with its own 10,000 monthly credits. Free and the WordPress
+ * Auto-AI, each with its own 10,000 monthly credits. Free and the WordPress
  * plugin and Shopify app plans keep one website.
  */
 export const SITE_ADDON = { price: 29, credits: "10,000" };
 
 /** The paid plans, cheapest first. */
 export const PAID_PLANS = PLANS.filter((p) => p.price > 0);
+
+/** The plan with this tier id. Look plans up by tier, never by name, so a rename can't break the lookup. */
+export function planByTier(tier: PlanTier): Plan {
+  const plan = PLANS.find((p) => p.tier === tier);
+  if (!plan) throw new Error(`lib/pricing.ts PLANS has no plan with tier "${tier}"`);
+  return plan;
+}
 
 /** "a, b and c" */
 export function joinList(items: string[]): string {
@@ -144,7 +171,7 @@ export const paidPostCounts = () => joinList(PAID_PLANS.map((p) => p.posts.repla
  * First-month offer. Checked against the app on 2026-10-12: stripe-checkout
  * attaches STRIPE_FIRST_MONTH_COUPON (live coupon FIRSTMONTH50, 50% off,
  * duration "once") automatically to a customer's first subscription on
- * Solopreneur, Growth or Autopilot (_shared/first-month-offer.ts). WordPress
+ * Solopreneur, Growth or Auto-AI (_shared/first-month-offer.ts). WordPress
  * plugin plans and credit packs never get it. If the secret is unset, remove this.
  */
 export const FIRST_MONTH_OFFER = {

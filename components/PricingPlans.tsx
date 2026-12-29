@@ -78,9 +78,9 @@ export function PricingPlans({
               ))}
             </ul>
 
-            {/* Paid cards carry ?plan=, so the app goes on to checkout for that plan after signup. */}
+            {/* Paid cards carry ?plan= with the card's tier, so the app goes on to checkout for that plan after signup. */}
             <a
-              href={planSignupUrl(registerUrl, plan.name)}
+              href={planSignupUrl(registerUrl, plan.tier)}
               className={`btn mt-6 justify-center text-sm ${plan.highlight ? "btn-primary" : ""}`}
               style={
                 plan.highlight

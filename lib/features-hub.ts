@@ -5,6 +5,7 @@ import type { ArtName } from "@/components/feature-art/FeatureArt";
 import type { CategoryId, FeatureId } from "@/lib/features";
 import { GUIDE_SHOTS, INTEGRATIONS_SHOT, STEP_SHOTS, type ProductShot } from "@/lib/product-shots";
 import { AUTOPILOT_LIMITS } from "@/lib/automation";
+import { planByTier } from "@/lib/pricing";
 
 /** A run of answer text: plain words, or a link to a feature page by feature id. */
 export type Seg = string | { id: FeatureId; text: string };
@@ -128,7 +129,7 @@ export const PAIN_POINTS: PainPoint[] = [
         " with its title, slug, meta title and meta description in place, or sends it as a draft for you to review first. Webflow, Ghost, Squarespace and HubSpot work the same way. Shopify is copy and paste today, with each field ready to paste, and a Shopify app is on the way.",
       ],
       [
-        "On the Autopilot plan, ",
+        `On the ${planByTier("autopilot").name} plan, `,
         { id: "autopilot", text: "automated blogging" },
         ` picks the topics and writes the posts on a schedule you turn on. It publishes them to WordPress once Search Console is connected, starting at ${AUTOPILOT_LIMITS.startPerWeek} post a week, and holds any post that fails a check as a draft.`,
       ],

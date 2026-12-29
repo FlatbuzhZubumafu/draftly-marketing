@@ -1,7 +1,7 @@
 // "The difference" band on each /feature/[slug] page. Every line restates a claim
 // already made in lib/features.ts (same facts, same limits); nothing new is claimed here.
 import type { FeatureId } from "@/lib/features";
-import { SITE_ADDON } from "@/lib/pricing";
+import { SITE_ADDON, planByTier } from "@/lib/pricing";
 
 export type Difference = {
   /** The usual problem, in one or two sentences. */
@@ -36,7 +36,7 @@ export const DIFFERENCE: Record<FeatureId, Difference> = {
       "Search volume, difficulty, intent and trend for a keyword",
       "Google's live first page and its People Also Ask questions",
       "The domains you compete with, found when you add your website",
-      "Keyword gaps and backlinks, on Autopilot",
+      `Keyword gaps and backlinks, on the ${planByTier("autopilot").name} plan`,
     ],
     close: "Results are cached for 30 days, and repeat lookups from the cache are free.",
   },

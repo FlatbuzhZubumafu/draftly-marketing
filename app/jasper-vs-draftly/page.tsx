@@ -71,11 +71,11 @@ const FAQS: Faq[] = [
   },
   {
     q: "How much does Draftly cost?",
-    a: `Your first post is free. Paid plans start at $${SOLO.price} a month, billed monthly with no annual contract. One plan price covers the team: Solopreneur includes ${SOLO.seats} people, Growth ${GROWTH.seats} and Autopilot unlimited.`,
+    a: `Your first post is free. Paid plans start at $${SOLO.price} a month, billed monthly with no annual contract. One plan price covers the team: Solopreneur includes ${SOLO.seats} people, Growth ${GROWTH.seats} and ${AUTOPILOT.name} unlimited.`,
   },
   {
     q: "Does Jasper publish to WordPress?",
-    a: "WordPress isn't on Jasper's integrations page. Draftly publishes to WordPress in one click, and its Autopilot plan can publish on a schedule you turn on, once Search Console is connected.",
+    a: `WordPress isn't on Jasper's integrations page. Draftly publishes to WordPress in one click, and its ${AUTOPILOT.name} plan can publish on a schedule you turn on, once Search Console is connected.`,
   },
   {
     q: "Does Draftly work outside the United States?",
@@ -490,7 +490,7 @@ export default async function JasperVsDraftlyPage() {
               Jasper Pro is <B>${JASPER_PRO.monthly} per seat a month</B>, or ${JASPER_PRO.yearly} billed yearly, so a two-person team pays $
               {JASPER_PRO.monthly * 2} a month and a five-person team pays ${JASPER_PRO.monthly * 5}.
               <SourceLinks items={[SRC.pricing]} /> Draftly charges one price per plan, with no per-seat charge and no annual contract. Solopreneur is{" "}
-              <B>${SOLO.price} a month for {SOLO.seats} people</B>, Growth is <B>${GROWTH.price} a month for {GROWTH.seats}</B>, and Autopilot is ${AUTOPILOT.price}{" "}
+              <B>${SOLO.price} a month for {SOLO.seats} people</B>, Growth is <B>${GROWTH.price} a month for {GROWTH.seats}</B>, and {AUTOPILOT.name} is ${AUTOPILOT.price}{" "}
               a month with no limit on people. Everyone on the account shares the plan&apos;s credits. See <A href="/pricing">every Draftly plan</A>.
             </p>
           </KeywordSection>
@@ -533,7 +533,7 @@ export default async function JasperVsDraftlyPage() {
             <p>
               WordPress isn&apos;t on Jasper&apos;s integrations page.
               <SourceLinks items={[SRC.integrations]} /> Draftly publishes in one click to {ONE_CLICK_AND}, and Shopify works
-              by copy and paste. On Autopilot (${AUTOPILOT.price} a month) it writes on a schedule you turn on and publishes to WordPress
+              by copy and paste. On the {AUTOPILOT.name} plan (${AUTOPILOT.price} a month) it writes on a schedule you turn on and publishes to WordPress
               once Search Console is connected.
             </p>
           </KeywordSection>
