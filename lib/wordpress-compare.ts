@@ -124,7 +124,7 @@ export const WP_COMPARE_ROWS: CompareRow[] = [
   {
     label: "Saves changes as a WordPress revision with one-click revert",
     cells: {
-      draftly: { mark: "yes", text: "Revert a post or a whole auto-mode run" },
+      draftly: { mark: "yes", text: "Revert a post or a whole WordPress auto mode run" },
       rankmath: { mark: "partial", text: "Past AI output kept in History", note: 3 },
       yoast: { mark: "notListed", note: 3 },
       aioseo: { mark: "notListed", note: 3 },
@@ -132,7 +132,7 @@ export const WP_COMPARE_ROWS: CompareRow[] = [
     },
   },
   {
-    label: "Auto mode: fixes posts across your site once you turn it on",
+    label: "Automatic fixes across your site once you turn them on",
     cells: {
       draftly: { mark: "yes", text: "Opt-in, Safe or Full, posts only, paid plans" },
       rankmath: { mark: "notListed" },
@@ -165,7 +165,7 @@ export const WP_COMPARE_ROWS: CompareRow[] = [
     label: "SEO titles and meta descriptions",
     cells: {
       draftly: [
-        { mark: "partial", text: "One post: fills missing ones in auto mode", note: 5 },
+        { mark: "partial", text: "One post: WordPress auto mode fills missing ones", note: 5 },
         { mark: "soon", text: "Bulk:" },
       ],
       rankmath: [{ mark: "yes", text: "One post" }, { mark: "yes", text: "Bulk: 100 a month on Starter" }],

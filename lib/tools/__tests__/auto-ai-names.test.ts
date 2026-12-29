@@ -55,23 +55,28 @@ function sourceFiles(dir: string): string[] {
 }
 
 /** Files whose code names the old word on purpose, to find it in WordPress text. */
-const QUOTES_OLD_NAMES = new Set(["lib/publishing.ts", "lib/wp-names.ts"]);
+const QUOTES_OLD_NAMES = new Set(["lib/wp-names.ts"]);
 
-/** "Autopilot" that isn't Draftly's: competitors' own feature names. Lowercase "on autopilot" never matches. */
-const COMPETITOR_NAMES: Record<string, RegExp> = {
+/**
+ * "Autopilot" that may stay in a file's copy, and only that phrase: competitors' own feature names,
+ * and the one WordPress phrase lib/publishing.ts's Shopify fix writes back, which lib/wp-names.ts
+ * renames right after. Any other "Autopilot" in these files fails. Lowercase "on autopilot" never matches.
+ */
+const KEPT_OLD_NAMES: Record<string, RegExp> = {
   "app/koala-ai-review/page.tsx": /Content Calendar Autopilot/g,
+  "lib/publishing.ts": /Autopilot publishes live only to WordPress/g,
 };
 
-test("no copy on the site calls the plan or the feature Autopilot, or anything Auto Mode", () => {
+test("no copy on the site calls the plan or the feature Autopilot, or anything auto mode but WordPress auto mode", () => {
   const files = ["app", "components", "lib"].flatMap((d) => sourceFiles(join(ROOT, d))).map((f) => relative(ROOT, f));
   assert.ok(files.length > 50, "found the source files");
   const hits: string[] = [];
   for (const rel of files) {
     if (QUOTES_OLD_NAMES.has(rel)) continue;
     for (const s of copySentences(rel, read(rel))) {
-      const rest = COMPETITOR_NAMES[rel] ? s.replace(COMPETITOR_NAMES[rel], "") : s;
+      const rest = KEPT_OLD_NAMES[rel] ? s.replace(KEPT_OLD_NAMES[rel], "") : s;
       if (/\bAutopilot\b/.test(rest)) hits.push(`${rel}: ${s}`);
-      if (/\bAuto Mode\b/.test(s)) hits.push(`${rel} (the plugin's feature is "WordPress auto mode", the schedule feature Draftly Auto-AI): ${s}`);
+      if (/(?<!WordPress )\bauto[- ]mode\b/i.test(s)) hits.push(`${rel} (the plugin's feature is "WordPress auto mode", the schedule feature Draftly Auto-AI): ${s}`);
     }
   }
   assert.deepEqual(hits, [], "the plan is lib/pricing.ts PLANS' name (planByTier(\"autopilot\").name) and the feature AUTO_AI_NAME (lib/automation.ts)");
