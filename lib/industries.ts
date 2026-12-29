@@ -1,5 +1,6 @@
 import type { Faq } from "@/components/ArticleParts";
 import { CMS_WITH_SHOPIFY } from "./publishing.ts";
+import { AUTO_AI_NAME } from "./automation.ts";
 
 // Data for the /blog-ideas/<industry> pages. One entry per industry; the route renders
 // them all the same way, so a new industry is one more entry here plus its keyword check.
@@ -588,7 +589,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     draftly: [
       "Draftly writes from your website and a topic. It never needs client files, so keep client details out of the topics you type. It sets your firm's voice from your site, suggests topics from legal news each day, and drafts the post with a URL slug, meta title and meta description.",
-      "An attorney reviews every draft, checks the law and the citations, and adds the disclaimers your state requires. Publish by hand to " + CMS_LINE + " and leave Autopilot's automatic publishing off, so nothing goes live without that review.",
+      "An attorney reviews every draft, checks the law and the citations, and adds the disclaimers your state requires. Publish by hand to " + CMS_LINE + " and leave " + AUTO_AI_NAME + "'s automatic publishing off, so nothing goes live without that review.",
     ],
     tool: { href: "/tools/eeat-checker", name: "E-E-A-T checker", why: "Google holds legal pages to a high bar for experience and trust, and the checker shows whether your posts carry author bylines, author pages, dates and citations." },
     shot: "brandVoice",
@@ -1007,7 +1008,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     draftly: [
       "Draftly writes from your website and a topic, so it never needs client data. It sets your firm's voice from your site and drafts the post with a URL slug, meta title and meta description, checked for AI-sounding phrasing before you see it.",
-      "Your compliance reviewer approves the draft and keeps the record. Publish by hand to " + CMS_LINE + " and leave Autopilot's automatic publishing off, so nothing goes live before approval.",
+      "Your compliance reviewer approves the draft and keeps the record. Publish by hand to " + CMS_LINE + " and leave " + AUTO_AI_NAME + "'s automatic publishing off, so nothing goes live before approval.",
     ],
     tool: { href: "/tools/eeat-checker", name: "E-E-A-T checker", why: "Google holds money pages to a high bar for experience and trust, and the checker shows whether your posts carry bylines, author pages, dates and sources." },
     shot: "brandVoice",

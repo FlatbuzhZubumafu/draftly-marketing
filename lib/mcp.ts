@@ -103,7 +103,7 @@ export const PUBLISH_LINE =
  * list feeds topic ideas; auto mode doesn't read it.
  */
 export const SETTINGS_LINE =
-  "Brand rules and brand memory steer every post Draftly writes afterwards, including Autopilot posts, and the edits WordPress auto mode makes. Your keyword list steers topic ideas. Changes are previewed first. A brand memory import can be undone. A brand rule change has no undo button.";
+  "Brand rules and brand memory steer every post Draftly writes afterwards, including Draftly Auto-AI posts, and the edits WordPress auto mode makes. Your keyword list steers topic ideas. Changes are previewed first. A brand memory import can be undone. A brand rule change has no undo button.";
 
 /**
  * Which settings tools preview and which act at once. import_brand_memory, update_brand_rules and

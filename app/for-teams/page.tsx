@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { A, B, Bullets, Byline, DarkCta, FaqList, Section, faqJsonLd, type Faq } from "@/components/ArticleParts";
 import { PLANS, TEAM_NOTE, paidPriceList, planByTier } from "@/lib/pricing";
+import { AUTO_AI_NAME } from "@/lib/automation";
 import { DEFAULT_WRITER as D } from "@/lib/ruleCheck";
 import { MCP_URL } from "@/lib/mcp";
 import { jsonLdHtml, authorRef } from "@/lib/schema";
@@ -222,8 +223,9 @@ export default async function ForTeamsPage() {
           <Section id="publishing" title="Publishing to the CMS your team already uses">
             <p>
               Posts go to {ONE_CLICK_OR} in one click, or you copy and paste them into Shopify. On {growth.name} and
-              above, Draftly emails you when posts are ready. {AUTOPILOT.name} adds posting schedules you turn on: Draftly picks
-              topics and writes, and publishes to WordPress once Search Console is connected.
+              above, Draftly emails you when posts are ready. {AUTO_AI_NAME}, included in the ${AUTOPILOT.price}{" "}
+              {AUTOPILOT.name} plan, adds posting schedules you turn on: Draftly picks topics and writes, and publishes to
+              WordPress once Search Console is connected.
             </p>
             <ProductFigure shot={INTEGRATIONS_SHOT} className="mt-2" />
           </Section>
@@ -237,7 +239,7 @@ export default async function ForTeamsPage() {
             <p>
               The <A href="/wordpress-ai-plugin">Draftly WordPress plugin</A>{" "}improves posts you&apos;ve already published.
               By default only Editors and Administrators see it, since it spends credits, and only Administrators can
-              connect it or turn on auto mode.
+              connect it or turn on WordPress auto mode.
             </p>
           </Section>
 

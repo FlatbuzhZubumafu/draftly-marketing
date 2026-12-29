@@ -9,7 +9,7 @@ import {
   tableToMarkdown,
 } from "@/lib/benchmarkTables";
 import { BYO_AI_LINE, FREE_PLAN_LINE, MCP_URL, PLUGIN_PLAN_LINE, PUBLISH_LINE, SETTINGS_LINE, TOOLS, TOOLS_SUMMARY, clientSetupText, toolPlans } from "@/lib/mcp";
-import { AUTOPILOT_CREDITS_NOTE, AUTOPILOT_RULES, AUTO_MODE_RULES } from "@/lib/automation";
+import { AUTO_AI_NAME, AUTOPILOT_CREDITS_NOTE, AUTOPILOT_RULES, AUTO_MODE_RULES } from "@/lib/automation";
 import { ONE_CLICK_AND, SHOPIFY_NOTE } from "@/lib/publishing";
 import { PLANS, TEAM_NOTE } from "@/lib/pricing";
 import { APP_MODELS, APP_MODEL_COUNT } from "@/lib/app-models";
@@ -122,7 +122,7 @@ Draftly's AI plugin for WordPress (version ${WP_PLUGIN_VERSION}, in beta, coming
 
 ${wpPlansTable()}
 
-${WP_TOP_UPS} Writing new posts, topic ideas, AI images and Autopilot posting schedules are on the main plans above.
+${WP_TOP_UPS} Writing new posts, topic ideas, AI images and ${AUTO_AI_NAME} posting schedules are on the main plans above.
 
 ### Compared with other WordPress AI plugins (checked ${WP_COMPARED_ON})
 

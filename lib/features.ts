@@ -11,7 +11,7 @@
 // - Writing rules: _shared/post-checks.ts, _shared/writing-rules.ts.
 // - AI detector: _shared/ai-detect.ts (free, no model call).
 // - Topics: _shared/brand-topic-engine.ts, _shared/topic-sources.ts.
-// - Schedules: functions/process-content-schedules (fixed 2026-10-08, PR #54). Autopilot's
+// - Schedules: functions/process-content-schedules (fixed 2026-10-08, PR #54). Draftly Auto-AI's
 //   live-publishing rules (Search Console, velocity cap, held drafts) are in lib/automation.ts,
 //   checked 2026-12-22.
 // Jasper claims are either from lib/jasper-vs-draftly.ts (its public pages, CHECKED)
@@ -22,7 +22,7 @@ import { APP_MODEL_COUNT } from "@/lib/app-models";
 import { DEFAULT_WRITER } from "@/lib/ruleCheck";
 import { BAKEOFF_TOTALS, CHECKED, JASPER_PRO } from "@/lib/jasper-vs-draftly";
 import { SITE_ADDON, planByTier } from "@/lib/pricing";
-import { AUTOPILOT_CHECK_RULE, AUTOPILOT_LIMITS, AUTOPILOT_LIVE_RULE, AUTOPILOT_PACE_RULE, AUTO_MODE_OPT_IN } from "@/lib/automation";
+import { AUTO_AI_NAME, AUTOPILOT_CHECK_RULE, AUTOPILOT_LIMITS, AUTOPILOT_LIVE_RULE, AUTOPILOT_PACE_RULE, AUTO_MODE_OPT_IN } from "@/lib/automation";
 import { PUBLISH_LINE } from "@/lib/mcp";
 import { ONE_CLICK_AND, ONE_CLICK_OR, SHOPIFY_NOTE, SHOPIFY_TODAY } from "@/lib/publishing";
 
@@ -477,10 +477,10 @@ export const FEATURES: Feature[] = [
     summary: "Turn on a posting schedule and Draftly picks topics, writes the posts and runs every check. Live posts need Search Console.",
     title: "Automated Blogging: AI Posts on Your Schedule | Draftly",
     description:
-      `Automated blogging on the ${AUTOPILOT.name} plan: turn on a posting schedule and Draftly picks topics and writes posts. It publishes to WordPress once Search Console is connected, starting at ${AUTOPILOT_LIMITS.startPerWeek} post a week.`,
+      `Automated blogging with ${AUTO_AI_NAME}: turn on a posting schedule and Draftly picks topics and writes posts. It publishes to WordPress once Search Console is connected, starting at ${AUTOPILOT_LIMITS.startPerWeek} post a week.`,
     h1: { lead: "Automated blogging on", accent: "your schedule" },
     intro: [
-      "Autopilot runs only on the posting schedules you turn on. You choose how often it runs, how many posts each run writes, and whether posts go live or wait for you as drafts. Draftly picks the topics, writes each post and runs every check.",
+      `${AUTO_AI_NAME} runs only on the posting schedules you turn on. You choose how often it runs, how many posts each run writes, and whether posts go live or wait for you as drafts. Draftly picks the topics, writes each post and runs every check.`,
       `${AUTOPILOT_LIVE_RULE} ${AUTOPILOT_PACE_RULE} ${AUTOPILOT_CHECK_RULE} A weekly email lists what was written and published.`,
     ],
     steps: [
@@ -501,7 +501,7 @@ export const FEATURES: Feature[] = [
       basis: "pricing-page",
     },
     faqs: [
-      { q: "What is automated blogging?", a: `Software that picks topics, writes posts and publishes them on a schedule. In Draftly that's the ${AUTOPILOT.name} plan: you turn on a schedule, set how often it runs and choose whether posts go live or wait for your review.` },
+      { q: "What is automated blogging?", a: `Software that picks topics, writes posts and publishes them on a schedule. In Draftly that's ${AUTO_AI_NAME}, included in the $${AUTOPILOT.price} ${AUTOPILOT.name} plan: you turn on a schedule, set how often it runs and choose whether posts go live or wait for your review.` },
       { q: "Can Draftly post to my blog automatically?", a: `Yes, on the ${AUTOPILOT.name} plan, to WordPress on a schedule you turn on, once Search Console is connected for the site. ${AUTOPILOT_PACE_RULE}` },
       { q: "Can I approve posts before they go live?", a: `Yes. Set the schedule to drafts and every post waits for you. ${AUTOPILOT_CHECK_RULE}` },
     ],

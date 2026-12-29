@@ -2,6 +2,7 @@
 // already made in lib/features.ts (same facts, same limits); nothing new is claimed here.
 import type { FeatureId } from "@/lib/features";
 import { SITE_ADDON, planByTier } from "@/lib/pricing";
+import { AUTO_AI_NAME } from "@/lib/automation";
 
 export type Difference = {
   /** The usual problem, in one or two sentences. */
@@ -126,7 +127,7 @@ export const DIFFERENCE: Record<FeatureId, Difference> = {
   },
   autopilot: {
     problem: "Writing is the first thing to slip in a busy week, and then the blog goes quiet for months.",
-    approach: "Autopilot writes on a schedule you turn on, and publishes only when it can watch your site in Search Console.",
+    approach: `${AUTO_AI_NAME} writes on a schedule you turn on, and publishes only when it can watch your site in Search Console.`,
     lead: "On a schedule, each post is:",
     points: [
       "On a topic Draftly picks for you",

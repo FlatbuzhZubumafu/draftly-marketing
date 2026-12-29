@@ -145,9 +145,9 @@ test("setup steps exist for exactly the apps the site names", () => {
   assert.doesNotMatch(text, /\*\*/);
 });
 
-// ---- Autopilot and auto mode ----
+// ---- Draftly Auto-AI and WordPress auto mode ----
 
-test("Autopilot limits match the app's velocity governor", () => {
+test("Draftly Auto-AI limits match the app's velocity governor", () => {
   // _shared/publish-velocity.ts VELOCITY: START_PER_WEEK 1, ABSOLUTE_MAX_PER_WEEK 7, ABSOLUTE_MAX_PER_DAY 2.
   assert.deepEqual({ ...AUTOPILOT_LIMITS }, { startPerWeek: 1, maxPerWeek: 7, maxPerDay: 2 });
   // publish-gate.ts LIVE_MODES also has Shopify, but no store can connect to Shopify right now
@@ -155,8 +155,8 @@ test("Autopilot limits match the app's velocity governor", () => {
   assert.deepEqual([...AUTOPILOT_LIVE_CMS], ["WordPress"]);
 });
 
-test("the Autopilot rules name every condition on live publishing", () => {
-  assert.match(AUTOPILOT_RULES, /schedules you turn on/);
+test("the Draftly Auto-AI rules name every condition on live publishing", () => {
+  assert.match(AUTOPILOT_RULES, /^Draftly Auto-AI runs only on the posting schedules you turn on\./);
   assert.match(AUTOPILOT_RULES, /only while Search Console is connected and syncing/);
   assert.match(AUTOPILOT_RULES, /saved as a draft/);
   assert.match(AUTOPILOT_RULES, /start at 1 a week/);
@@ -164,11 +164,12 @@ test("the Autopilot rules name every condition on live publishing", () => {
   // publish-velocity.ts counts every new post on the site, by any author, against the weekly limit.
   assert.match(AUTOPILOT_RULES, /counts every new post on the site, including ones you publish yourself/);
   assert.match(AUTOPILOT_RULES, /fails a check is held as a draft/);
-  assert.match(AUTOPILOT_CREDITS_NOTE, /not how many posts Autopilot publishes/);
+  assert.match(AUTOPILOT_CREDITS_NOTE, /not how many posts Draftly Auto-AI publishes/);
 });
 
 test("the auto mode rules say it is opt-in and what it never changes", () => {
-  assert.match(AUTO_MODE_RULES, /off until a WordPress administrator turns it on/);
+  // Outside the plugin, its feature is "WordPress auto mode", so it can't be mistaken for Draftly Auto-AI.
+  assert.match(AUTO_MODE_RULES, /^WordPress auto mode is off until a WordPress administrator turns it on/);
   assert.match(AUTO_MODE_RULES, /never edits pages, never adds links, never deletes a sentence/);
   assert.match(AUTO_MODE_RULES, /never rewrites an SEO title or description you already have/);
   assert.match(AUTO_MODE_RULES, /already rank .* only get a missing SEO title or description/);
@@ -183,8 +184,8 @@ test("the auto mode rules say it is opt-in and what it never changes", () => {
 const RETIRED: { phrase: RegExp; why: string }[] = [
   { phrase: /About 333 posts a month/, why: "credit capacity read as posts published (use \"Credits for about 333 posts\")" },
   { phrase: /scope="col">Posts a month</, why: "post counts are what credits cover (use \"Posts your credits cover a month\")" },
-  { phrase: /Your blog runs on a schedule|a blog that runs on a schedule/, why: "Autopilot runs only on schedules you turn on" },
-  { phrase: /published on your schedule/, why: "Autopilot runs only on schedules you turn on and publishes live only with Search Console" },
+  { phrase: /Your blog runs on a schedule|a blog that runs on a schedule/, why: "Draftly Auto-AI runs only on schedules you turn on" },
+  { phrase: /published on your schedule/, why: "Draftly Auto-AI runs only on schedules you turn on and publishes live only with Search Console" },
   { phrase: /actually ranks/i, why: "no ranking evidence" },
   { phrase: /voice, with no made-up stats/, why: "the fact checker can't confirm every figure" },
   { phrase: /No invented numbers|it stays out of the post/, why: "the checker flags unsourced figures; it can't promise none get through" },

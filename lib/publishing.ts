@@ -7,8 +7,8 @@
 //   and Squarespace (src/components/PublishMenu.tsx).
 // - Shopify: no store can make a new connection. On January 1, 2026 Shopify stopped
 //   letting stores create the kind of custom app Draftly's old Shopify connection used,
-//   and no website in production is on that connection. Autopilot can't publish to
-//   Shopify either, for the same reason.
+//   and no website in production is on that connection. Draftly Auto-AI can't publish
+//   to Shopify either, for the same reason.
 // - The Publish menu's "Shopify (copy and paste)" item (shopify-publish "export" action,
 //   _shared/post-export.ts, workstream W0) gives each field ready to paste: title, body,
 //   excerpt, tags, page title, meta description, URL handle, image and alt text. This
@@ -75,7 +75,7 @@ const WP_SHOPIFY_FIXES: { from: RegExp; to: string }[] = [
     from: /direct publishing to WordPress, Shopify, Ghost, Webflow, HubSpot,? and Squarespace\./,
     to: `direct publishing to WordPress, Ghost, Webflow, HubSpot and Squarespace. ${SHOPIFY_TODAY}`,
   },
-  // "How many posts can I generate?": Autopilot can't publish to Shopify.
+  // "How many posts can I generate?": Draftly Auto-AI can't publish to Shopify.
   { from: /Autopilot publishes live only to WordPress or Shopify\b/, to: "Autopilot publishes live only to WordPress" },
 ];
 

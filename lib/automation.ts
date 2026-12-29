@@ -48,7 +48,7 @@ export const AUTO_AI_SHORT = "Auto-AI";
 /** Live automatic posts per website (publish-velocity.ts VELOCITY). */
 export const AUTOPILOT_LIMITS = { startPerWeek: 1, maxPerWeek: 7, maxPerDay: 2 } as const;
 
-/** The only platforms Autopilot publishes to live. Every other CMS gets a draft to publish in one click, and Shopify a draft to copy and paste. */
+/** The only platforms Draftly Auto-AI publishes to live. Every other CMS gets a draft to publish in one click, and Shopify a draft to copy and paste. */
 export const AUTOPILOT_LIVE_CMS = ["WordPress"] as const;
 
 const L = AUTOPILOT_LIMITS;
@@ -61,7 +61,7 @@ export const AUTO_AI_PLAN_LINE = `${AUTO_AI_NAME}: posting schedules you turn on
 
 /** How a schedule starts. */
 export const AUTOPILOT_SCHEDULE_RULE =
-  "Autopilot runs only on the posting schedules you turn on. You set how often it runs and how many posts each run writes.";
+  `${AUTO_AI_NAME} runs only on the posting schedules you turn on. You set how often it runs and how many posts each run writes.`;
 
 /** What has to be true before a post goes live. */
 export const AUTOPILOT_LIVE_RULE =
@@ -76,23 +76,23 @@ export const AUTOPILOT_CHECK_RULE = "A post that fails a check is held as a draf
 /** The whole rule set, in one paragraph. */
 export const AUTOPILOT_RULES = [AUTOPILOT_SCHEDULE_RULE, AUTOPILOT_LIVE_RULE, AUTOPILOT_PACE_RULE, AUTOPILOT_CHECK_RULE].join(" ");
 
-/** The Autopilot plan's credits are writing capacity, not a publishing promise. */
-export const AUTOPILOT_CREDITS_NOTE = "Post counts are what a plan's credits cover. They are not how many posts Autopilot publishes.";
+/** The $100 plan's credits are writing capacity, not a publishing promise. */
+export const AUTOPILOT_CREDITS_NOTE = `Post counts are what a plan's credits cover. They are not how many posts ${AUTO_AI_NAME} publishes.`;
 
-/** Auto mode in the WordPress plugin: off until someone turns it on. */
+/** WordPress auto mode, the plugin's own feature: off until someone turns it on. */
 export const AUTO_MODE_OPT_IN =
-  "Auto mode is off until a WordPress administrator turns it on in the plugin, on a paid plan. Until then nothing changes without your approval.";
+  "WordPress auto mode is off until a WordPress administrator turns it on in the plugin, on a paid plan. Until then nothing changes without your approval.";
 
-/** What auto mode changes once it is on. */
+/** What WordPress auto mode changes once it is on. */
 export const AUTO_MODE_DOES =
   "Once it's on, Draftly edits a few published posts at a time at the level you pick. Safe fixes overused AI words, stock phrases, your term rules, em dashes, emoji, exclamation points and heading case, and fills a missing SEO title or description. Full also applies most other sentence edits Optimize suggests. It skips any edit that changes a number or adds a name, a dash, a \"not\" or a word like \"always\".";
 
-/** What auto mode never changes. */
+/** What WordPress auto mode never changes. */
 export const AUTO_MODE_DOES_NOT =
   "It never edits pages, never adds links, never deletes a sentence and never rewrites an SEO title or description you already have. Posts that already rank on Google's first page or get clicks only get a missing SEO title or description filled, and so does every post until Search Console is connected and syncing.";
 
 /** Undo. */
 export const AUTO_MODE_UNDO = "Every change is a WordPress revision you can revert, one post or a whole run at a time.";
 
-/** The whole auto mode rule set, in one paragraph. */
+/** The whole WordPress auto mode rule set, in one paragraph. */
 export const AUTO_MODE_RULES = [AUTO_MODE_OPT_IN, AUTO_MODE_DOES, AUTO_MODE_DOES_NOT, AUTO_MODE_UNDO].join(" ");
