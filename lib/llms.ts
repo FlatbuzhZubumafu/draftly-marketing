@@ -14,7 +14,7 @@ import { ONE_CLICK_AND, SHOPIFY_NOTE } from "@/lib/publishing";
 import { PLANS, TEAM_NOTE } from "@/lib/pricing";
 import { APP_MODELS, APP_MODEL_COUNT } from "@/lib/app-models";
 import { APP_URL, SITE_URL } from "@/lib/site";
-import { BRAND_DISAMBIGUATION } from "@/lib/schema";
+import { BRAND_DISAMBIGUATION, COMPANY } from "@/lib/schema";
 import { WP_COMPARE_NOTES, WP_COMPARE_ROWS, WP_COMPARE_TOOLS, WP_COMPARED_ON, type Cell } from "@/lib/wordpress-compare";
 import { WP_FEATURES, WP_PLANS, WP_PLUGIN_VERSION, WP_TOP_UPS } from "@/lib/wordpress-plugin";
 import { FREE_TOOLS, TOOLS_HUB } from "@/lib/free-tools";
@@ -165,7 +165,7 @@ ${INDUSTRIES.map((i) => `  - [${i.title}](${SITE_URL}${industryPath(i)}): ${topi
 - [Pricing](${SITE_URL}/pricing): Plans, credit costs and the AI models on each plan.
 - [Blog](${SITE_URL}/blog): Notes on AI writing, SEO and AEO for small businesses.
 - [About](${SITE_URL}/about): Who Preston Vawdrey is, why he built Draftly, the company behind it (Meta-Marketing LLC, Utah, US only) and how posts on the blog are written.
-- [Contact](${SITE_URL}/contact): Email preston@draftly.blog for support, billing and privacy requests; text line and mailing address.
+- [Contact](${SITE_URL}/contact): Email ${COMPANY.email} for support, billing and privacy requests; text line and mailing address.
 - [App](${APP_URL}): Sign up and write the first post free.
 
 ## Optional

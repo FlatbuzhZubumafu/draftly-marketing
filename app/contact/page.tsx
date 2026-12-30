@@ -13,7 +13,7 @@ export const revalidate = 3600;
 const PATH = "/contact";
 const URL = `${SITE_URL}${PATH}`;
 const TITLE = "Contact Draftly";
-const DESCRIPTION = "Email Preston at preston@draftly.blog for support, billing or privacy requests. Draftly's text line and mailing address are here too.";
+const DESCRIPTION = `Email Preston at ${COMPANY.email} for support, billing or privacy requests. Draftly's text line and mailing address are here too.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

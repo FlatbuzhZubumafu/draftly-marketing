@@ -201,7 +201,7 @@ export const DEFAULT_MARKETING_SETTINGS: MarketingSettings = {
   footerCtaSubhead: "",
   footerCtaBody: "",
   footerCtaLoginText: "",
-  contactEmail: "preston@draftly.blog",
+  contactEmail: "support@draftly.blog",
   footerText: "",
   appName: "https://app.draftly.blog",
   companyName: "Draftly",

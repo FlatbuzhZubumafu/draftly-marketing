@@ -12,6 +12,9 @@
 // alts describe the pictures instead of saying Draftly publishes to Shopify. No store can connect
 // to Shopify right now (lib/publishing.ts). Both images still show the Shopify logo; rebuild them
 // without it, or with "copy and paste", if they should change before the Shopify app is live.
+// Hand edits 2026-12-30 (make the same changes in build-og.mjs): the "/contact" alt gives
+// support@draftly.blog, the new contact address (lib/schema.ts COMPANY.email). contact.jpg still
+// shows preston@draftly.blog on its card; change the card's address in build-og.mjs and rebuild it.
 export const OG_IMAGES: Record<string, { file: string; alt: string }> = {
   "/": { file: "home.jpg", alt: "Draftly, the AI copywriter that hates AI copy, with the logos of WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot" },
   "/ai-copywriter": { file: "ai-copywriter.jpg", alt: "The AI copywriter for small-business blogs: a website URL going into Draftly and a finished 1,118-word draft coming out" },
@@ -30,7 +33,7 @@ export const OG_IMAGES: Record<string, { file: string; alt: string }> = {
   "/copy-ai-alternatives": { file: "copy-ai-alternatives.jpg", alt: "Copy.ai alternatives for blog posts and marketing: Draftly, Jasper, Writesonic, Koala and Claude compared on price and publishing" },
   "/writesonic-alternatives": { file: "writesonic-alternatives.jpg", alt: "Writesonic alternatives for SEO blog posts: Draftly, Koala, SEOWriting.ai, Jasper and Copy.ai compared on price and publishing" },
   "/about": { file: "about.jpg", alt: "About Draftly: founder Preston Vawdrey and a blog post written in Draftly" },
-  "/contact": { file: "contact.jpg", alt: "Contact Draftly: email Preston at preston@draftly.blog" },
+  "/contact": { file: "contact.jpg", alt: "Contact Draftly: email Preston at support@draftly.blog" },
   "/blog-ideas": { file: "blog-ideas.jpg", alt: "Blog ideas by industry: photos of a plumber, a dentist, roofers and a lawyer, for topics in 8 industries" },
   "/tools": { file: "tools.jpg", alt: "Free SEO tools from Draftly: the AI visibility checker, blog SEO checker and blog ideas generator showing results" },
   "/privacy-policy": { file: "privacy-policy.jpg", alt: "Draftly privacy policy" },
