@@ -3,13 +3,16 @@ import { APP_MODELS } from "./app-models";
 import { PAID_PLANS } from "./pricing";
 import { BRAND_DISAMBIGUATION } from "./schema";
 import { fixWpFaqs } from "./publishing";
+import { fixWpFaqNames } from "./wp-names";
 
 // Homepage questions that live in code because their answers come from data
 // here (credit prices) or from the app's writing rules. The rest of the FAQ is
 // edited in WordPress. A WordPress question with the same title replaces one of these.
 // WordPress answers that still say Draftly publishes to Shopify are corrected here
 // (lib/publishing.ts fixWpFaqs) until the WordPress text is changed, and any answer that still
-// names Shopify without "copy and paste" is reported in the build log.
+// names Shopify without "copy and paste" is reported in the build log. Answers that still use the
+// old Autopilot name get the new names the same way (lib/wp-names.ts fixWpFaqNames), after the
+// Shopify fixes, which match the old wording.
 
 const defaultModel = APP_MODELS.find((m) => m.note?.startsWith("default")) ?? APP_MODELS[0];
 const premium = Math.max(...APP_MODELS.map((m) => m.credits));
@@ -53,6 +56,6 @@ export const CODE_FAQS: WPFaq[] = [
 /** WordPress FAQs followed by the code ones, without repeating a question. */
 export function withCodeFaqs(wp: WPFaq[]): WPFaq[] {
   const titles = new Set(wp.map((f) => f.title.trim().toLowerCase()));
-  const fixed = fixWpFaqs(wp);
+  const fixed = fixWpFaqNames(fixWpFaqs(wp));
   return [...fixed, ...CODE_FAQS.filter((f) => !titles.has(f.title.trim().toLowerCase()))];
 }

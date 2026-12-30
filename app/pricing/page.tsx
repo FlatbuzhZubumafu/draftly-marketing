@@ -11,7 +11,7 @@ import { Footer } from "@/components/Footer";
 import { AccentText } from "@/components/AccentText";
 import { PricingPlans } from "@/components/PricingPlans";
 import { PlanCompare } from "@/components/PlanCompare";
-import { BILLING_TERMS_HREF, CANCEL_NOTE, PAID_PLANS, PLANS, SITE_ADDON, TEAM_NOTE, paidPostCounts, paidPriceList, type Plan } from "@/lib/pricing";
+import { BILLING_TERMS_HREF, CANCEL_NOTE, PAID_PLANS, SITE_ADDON, TEAM_NOTE, paidPostCounts, paidPriceList, planByTier } from "@/lib/pricing";
 import { FaqList, faqJsonLd, type Faq } from "@/components/ArticleParts";
 import { jsonLdHtml, softwareApplicationJsonLd } from "@/lib/schema";
 import { AUTOPILOT_CREDITS_NOTE, AUTOPILOT_RULES } from "@/lib/automation";
@@ -67,18 +67,17 @@ const CREDIT_COSTS = [
   { action: "Rewrite (paid plans)", credits: "30 (50 on premium models)" },
 ];
 
-const plan = (name: string) => PLANS.find((p) => p.name === name) as Plan;
-const [SOLO, GROWTH, AUTOPILOT] = [plan("Solopreneur"), plan("Growth"), plan("Autopilot")];
+const [SOLO, GROWTH, AUTOPILOT] = [planByTier("solopreneur"), planByTier("growth"), planByTier("autopilot")];
 
 // Team questions, built from lib/pricing.ts so seat counts and prices match the plan cards.
 const FAQS: Faq[] = [
   {
     q: "Which plan fits a team of 3?",
-    a: `Growth. It's $${GROWTH.price} a month for up to ${GROWTH.seats} team members and includes ${GROWTH.credits}, enough for about ${GROWTH.posts.replace(/^About /, "").replace(/ a month$/, "")}. Solopreneur covers ${SOLO.seats} people, and Autopilot ($${AUTOPILOT.price}) has no limit on team members.`,
+    a: `${GROWTH.name}. It's $${GROWTH.price} a month for up to ${GROWTH.seats} team members and includes ${GROWTH.credits}, enough for about ${GROWTH.posts.replace(/^About /, "").replace(/ a month$/, "")}. ${SOLO.name} covers ${SOLO.seats} people, and ${AUTOPILOT.name} ($${AUTOPILOT.price}) has no limit on team members.`,
   },
   {
     q: "Can my team share one account?",
-    a: `Yes. That's how teams work in Draftly. Everyone you add signs in to the same account, writes for the same brand voice and spends the same pool of credits. Free has 1 seat, Solopreneur ${SOLO.seats}, Growth ${GROWTH.seats} and Autopilot unlimited.`,
+    a: `Yes. That's how teams work in Draftly. Everyone you add signs in to the same account, writes for the same brand voice and spends the same pool of credits. Free has 1 seat, ${SOLO.name} ${SOLO.seats}, ${GROWTH.name} ${GROWTH.seats} and ${AUTOPILOT.name} unlimited.`,
   },
   {
     q: "Do team members cost extra?",
@@ -86,7 +85,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Can one account run blogs for several websites?",
-    a: `Yes, on Solopreneur, Growth or Autopilot. Each extra website costs $${SITE_ADDON.price} a month and comes with its own ${SITE_ADDON.credits} credits a month, so one client's posts never use another's credits. Free accounts and the WordPress plugin plans cover one website.`,
+    a: `Yes, on ${SOLO.name}, ${GROWTH.name} or ${AUTOPILOT.name}. Each extra website costs $${SITE_ADDON.price} a month and comes with its own ${SITE_ADDON.credits} credits a month, so one client's posts never use another's credits. Free accounts and the WordPress plugin plans cover one website.`,
   },
 ];
 
@@ -111,7 +110,7 @@ export default async function PricingPage() {
             </h1>
             <p className="text-lg" style={{ color: "var(--color-text-secondary)" }}>
               Every plan writes in your brand&apos;s voice and publishes straight to your CMS. Paid plans add volume,
-              your choice of AI model, AI images inside your posts and, on Autopilot, posting schedules you turn on.
+              your choice of AI model, AI images inside your posts and, on the {AUTOPILOT.name} plan, posting schedules you turn on.
             </p>
           </div>
 
@@ -180,7 +179,7 @@ export default async function PricingPage() {
               {PUBLISH_LINE}
             </p>
             <p>
-              Every paid plan includes keyword data. Growth adds the live top 10 and domain data, and Autopilot opens
+              Every paid plan includes keyword data. {GROWTH.name} adds the live top 10 and domain data, and {AUTOPILOT.name} opens
               every dataset, including keyword gaps and backlinks. Data packs add more lookups any time.
             </p>
             <p className="font-semibold text-white">

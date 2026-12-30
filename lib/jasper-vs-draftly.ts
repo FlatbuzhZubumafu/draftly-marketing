@@ -4,10 +4,11 @@
 // If a Jasper fact can't be re-confirmed on Jasper's site, delete it rather than
 // guess. Draftly's side must match lib/pricing.ts and the app.
 
-import { PAID_PLANS } from "./pricing";
+import { PAID_PLANS, planByTier } from "./pricing";
 import type { FeatureId } from "@/lib/features";
 
 const [SOLO, GROWTH] = PAID_PLANS;
+const AUTOPILOT = planByTier("autopilot");
 
 export const CHECKED = { iso: "2026-10-12", label: "October 12, 2026", month: "October 2026" };
 
@@ -149,7 +150,7 @@ export const TABLE: TableRow[] = [
   { label: "Built for", draftly: "Small-business blogs", jasper: "Marketing teams" },
   { label: "Starting price", draftly: "$29 a month", jasper: `$${JASPER_PRO.monthly} per seat a month` },
   { label: "One price for the whole team", draftly: true, draftlyNote: `${GROWTH.seats} people on Growth for $${GROWTH.price} a month`, jasper: false, jasperNote: `${GROWTH.seats} seats on Pro: $${JASPER_PRO.monthly * (GROWTH.seats ?? 1)} a month` },
-  { label: "Team members included", feature: "teams", draftly: `${SOLO.seats} on Solopreneur, ${GROWTH.seats} on Growth, unlimited on Autopilot`, jasper: `Billed per seat, $${JASPER_PRO.monthly} a month each` },
+  { label: "Team members included", feature: "teams", draftly: `${SOLO.seats} on Solopreneur, ${GROWTH.seats} on Growth, unlimited on ${AUTOPILOT.name}`, jasper: `Billed per seat, $${JASPER_PRO.monthly} a month each` },
   { label: "Free first post, no credit card", draftly: true, jasper: false, jasperNote: "7-day trial of Pro" },
   { label: "Brand voice on every plan", feature: "brand-voice", draftly: true, draftlyNote: "Built from your website", jasper: "2 voices on Pro, unlimited on Business" },
   { label: "Every draft checked for AI-sounding writing", feature: "writing-rules", draftly: true, jasper: false, jasperNote: "Style Guide on Business" },
@@ -157,7 +158,7 @@ export const TABLE: TableRow[] = [
   { label: "One-click publish to WordPress", feature: "publishing", draftly: true, jasper: false, jasperNote: "Not on its integrations page" },
   // Shopify left this row: no store can connect to Shopify right now (lib/publishing.ts).
   { label: "Publish to Webflow, Ghost, HubSpot, Squarespace", draftly: true, jasper: "Webflow app" },
-  { label: "Scheduled auto-publishing", feature: "autopilot", draftly: true, draftlyNote: "Autopilot plan, with Search Console connected", jasper: false, jasperNote: "Not listed" },
+  { label: "Scheduled auto-publishing", feature: "autopilot", draftly: true, draftlyNote: `${AUTOPILOT.name} plan, with Search Console connected`, jasper: false, jasperNote: "Not listed" },
   { label: "Claude and ChatGPT connector (MCP)", feature: "mcp", draftly: true, draftlyNote: "Every plan", jasper: true, jasperNote: "Business plan only" },
   { label: "Ads, emails and social posts", draftly: false, draftlyNote: "Blog posts only", jasper: true, jasperNote: "100+ agents" },
   { label: "Languages other than English", draftly: false, draftlyNote: "US businesses only", jasper: true, jasperNote: "30+ languages" },

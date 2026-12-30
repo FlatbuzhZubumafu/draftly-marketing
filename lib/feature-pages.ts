@@ -1,7 +1,8 @@
 // "The difference" band on each /feature/[slug] page. Every line restates a claim
 // already made in lib/features.ts (same facts, same limits); nothing new is claimed here.
 import type { FeatureId } from "@/lib/features";
-import { SITE_ADDON } from "@/lib/pricing";
+import { SITE_ADDON, planByTier } from "@/lib/pricing";
+import { AUTO_AI_NAME } from "@/lib/automation";
 
 export type Difference = {
   /** The usual problem, in one or two sentences. */
@@ -36,7 +37,7 @@ export const DIFFERENCE: Record<FeatureId, Difference> = {
       "Search volume, difficulty, intent and trend for a keyword",
       "Google's live first page and its People Also Ask questions",
       "The domains you compete with, found when you add your website",
-      "Keyword gaps and backlinks, on Autopilot",
+      `Keyword gaps and backlinks, on the ${planByTier("autopilot").name} plan`,
     ],
     close: "Results are cached for 30 days, and repeat lookups from the cache are free.",
   },
@@ -126,7 +127,7 @@ export const DIFFERENCE: Record<FeatureId, Difference> = {
   },
   autopilot: {
     problem: "Writing is the first thing to slip in a busy week, and then the blog goes quiet for months.",
-    approach: "Autopilot writes on a schedule you turn on, and publishes only when it can watch your site in Search Console.",
+    approach: `${AUTO_AI_NAME} writes on a schedule you turn on, and publishes only when it can watch your site in Search Console.`,
     lead: "On a schedule, each post is:",
     points: [
       "On a topic Draftly picks for you",

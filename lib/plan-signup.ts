@@ -5,39 +5,34 @@
 // signup and email confirmation, then opens Stripe Checkout. A link without it starts the free flow,
 // so a visitor who picked Growth would have to find Billing on their own.
 //
-// An explicit map, not plan.name.toLowerCase(): the app ignores a plan id it doesn't sell, so a
-// renamed card would quietly drop the plan again. lib/tools/__tests__/plan-signup.test.ts checks
-// that every paid plan in lib/pricing.ts PLANS is in this map.
-//
-// TODO: move this to a `tier` field on PLANS in lib/pricing.ts once the Shopify wording change to
-// that file has merged (it is a Shopify build file for now).
+// The id sent is the card's tier (lib/pricing.ts PLANS `tier`), never its name, so renaming a plan
+// (Autopilot became Auto-AI on 2026-12-28) can't drop the plan from the link: the $100 card still
+// sends `plan=autopilot`, the id the app sells. lib/tools/__tests__/plan-signup.test.ts checks that
+// every paid plan in PLANS has a tier the app sells.
+import type { PlanTier } from "./pricing";
 
 /** The app's ids for the main paid plans. They are sold monthly only, so no `interval` is sent. */
-export type PlanSignupTier = "solopreneur" | "growth" | "autopilot";
+export type PlanSignupTier = Exclude<PlanTier, "free">;
 
-/** Plan card name (lib/pricing.ts PLANS) to the app's plan id. Free has no entry. */
-export const PLAN_SIGNUP_TIERS: Readonly<Record<string, PlanSignupTier>> = {
-  Solopreneur: "solopreneur",
-  Growth: "growth",
-  Autopilot: "autopilot",
-};
+/** The ids the app's signup page sells (planIntent.ts PURCHASABLE). Free has none. */
+export const PLAN_SIGNUP_TIERS: readonly PlanSignupTier[] = ["solopreneur", "growth", "autopilot"];
 
-/** The app's plan id for a card, or null for Free and for any name not in the map. */
-export function planSignupTier(planName: string): PlanSignupTier | null {
-  return Object.hasOwn(PLAN_SIGNUP_TIERS, planName) ? PLAN_SIGNUP_TIERS[planName] : null;
+/** The app's plan id for a card's tier, or null for Free and for any id the app doesn't sell. */
+export function planSignupTier(tier: string): PlanSignupTier | null {
+  return (PLAN_SIGNUP_TIERS as readonly string[]).includes(tier) ? (tier as PlanSignupTier) : null;
 }
 
 /**
- * The signup link for a plan card: `registerUrl` with `plan=<id>` added for a paid plan, joined
- * with `?` or `&` and kept before any `#hash`. Free, and any name not in the map, get `registerUrl`
- * unchanged.
+ * The signup link for a plan card: `registerUrl` with `plan=<tier>` added for a paid plan, joined
+ * with `?` or `&` and kept before any `#hash`. Free, and any id the app doesn't sell, get
+ * `registerUrl` unchanged.
  */
-export function planSignupUrl(registerUrl: string, planName: string): string {
-  const tier = planSignupTier(planName);
-  if (!tier) return registerUrl;
+export function planSignupUrl(registerUrl: string, tier: PlanTier): string {
+  const id = planSignupTier(tier);
+  if (!id) return registerUrl;
   const hashAt = registerUrl.indexOf("#");
   const base = hashAt === -1 ? registerUrl : registerUrl.slice(0, hashAt);
   const hash = hashAt === -1 ? "" : registerUrl.slice(hashAt);
   const joiner = !base.includes("?") ? "?" : base.endsWith("?") || base.endsWith("&") ? "" : "&";
-  return `${base}${joiner}plan=${tier}${hash}`;
+  return `${base}${joiner}plan=${id}${hash}`;
 }

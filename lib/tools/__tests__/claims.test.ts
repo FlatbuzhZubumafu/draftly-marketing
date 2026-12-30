@@ -15,6 +15,7 @@ import {
   TOOLS,
   TOOLS_SUMMARY,
   clientSetupText,
+  toolPlans,
   toolsOfKind,
 } from "../../mcp.ts";
 import {
@@ -76,16 +77,16 @@ test("tool plans follow the app's access classes", () => {
     const access = APP_TOOL_ACCESS[t.name];
     assert.equal(t.access, access, `${t.name} access class`);
     if (access === "paid") {
-      assert.notEqual(t.plan, "Free", `${t.name} is a live SEO data tool`);
+      assert.notEqual(t.plan, "free", `${t.name} is a live SEO data tool`);
       assert.equal(t.data, true, `${t.name} uses a data call`);
     } else if (t.name === "edit_copy") {
       // An Edit is a counted generation that can't be the free one (free-generation-kinds.ts).
-      assert.notEqual(t.plan, "Free");
+      assert.notEqual(t.plan, "free");
     } else if (t.name === "add_keywords") {
       // site-keywords.ts keywordImportAllowed refuses below Solopreneur.
-      assert.equal(t.plan, "Solopreneur");
+      assert.equal(t.plan, "solopreneur");
     } else {
-      assert.equal(t.plan, "Free", `${t.name} works on Free`);
+      assert.equal(t.plan, "free", `${t.name} works on Free`);
     }
   }
   // Marketplace (WordPress plugin) plans reach the "editor" class, plus the "account" class that
@@ -95,6 +96,16 @@ test("tool plans follow the app's access classes", () => {
   for (const name of pluginNames) assert.ok(PLUGIN_PLAN_LINE.includes(name), `plugin line names ${name}`);
   assert.match(PLUGIN_PLAN_LINE, /^WordPress plugin plans get the brand and copy tools only: /);
   assert.doesNotMatch(PLUGIN_PLAN_LINE, /research_keyword|save_draft|list_posts/);
+});
+
+// The plan names on /mcp and in llms.txt come from lib/pricing.ts PLANS. The $100 plan is Auto-AI
+// (Preston, 2026-12-28); keyword gaps and backlinks are on it only (mcp-auth.ts, seo_data_tiers).
+test("tool plan labels read the plan names from lib/pricing.ts", () => {
+  assert.equal(toolPlans("free"), "Every plan, including Free");
+  assert.equal(toolPlans("solopreneur"), "Every paid plan");
+  assert.equal(toolPlans("growth"), "Growth, Auto-AI");
+  assert.equal(toolPlans("autopilot"), "Auto-AI");
+  assert.deepEqual(TOOLS.filter((t) => t.plan === "autopilot").map((t) => t.name).sort(), ["get_backlinks_summary", "get_keyword_gap"]);
 });
 
 test("the tool summary says what changes settings and that nothing publishes", () => {
@@ -134,9 +145,9 @@ test("setup steps exist for exactly the apps the site names", () => {
   assert.doesNotMatch(text, /\*\*/);
 });
 
-// ---- Autopilot and auto mode ----
+// ---- Draftly Auto-AI and WordPress auto mode ----
 
-test("Autopilot limits match the app's velocity governor", () => {
+test("Draftly Auto-AI limits match the app's velocity governor", () => {
   // _shared/publish-velocity.ts VELOCITY: START_PER_WEEK 1, ABSOLUTE_MAX_PER_WEEK 7, ABSOLUTE_MAX_PER_DAY 2.
   assert.deepEqual({ ...AUTOPILOT_LIMITS }, { startPerWeek: 1, maxPerWeek: 7, maxPerDay: 2 });
   // publish-gate.ts LIVE_MODES also has Shopify, but no store can connect to Shopify right now
@@ -144,8 +155,8 @@ test("Autopilot limits match the app's velocity governor", () => {
   assert.deepEqual([...AUTOPILOT_LIVE_CMS], ["WordPress"]);
 });
 
-test("the Autopilot rules name every condition on live publishing", () => {
-  assert.match(AUTOPILOT_RULES, /schedules you turn on/);
+test("the Draftly Auto-AI rules name every condition on live publishing", () => {
+  assert.match(AUTOPILOT_RULES, /^Draftly Auto-AI runs only on the posting schedules you turn on\./);
   assert.match(AUTOPILOT_RULES, /only while Search Console is connected and syncing/);
   assert.match(AUTOPILOT_RULES, /saved as a draft/);
   assert.match(AUTOPILOT_RULES, /start at 1 a week/);
@@ -153,11 +164,12 @@ test("the Autopilot rules name every condition on live publishing", () => {
   // publish-velocity.ts counts every new post on the site, by any author, against the weekly limit.
   assert.match(AUTOPILOT_RULES, /counts every new post on the site, including ones you publish yourself/);
   assert.match(AUTOPILOT_RULES, /fails a check is held as a draft/);
-  assert.match(AUTOPILOT_CREDITS_NOTE, /not how many posts Autopilot publishes/);
+  assert.match(AUTOPILOT_CREDITS_NOTE, /not how many posts Draftly Auto-AI publishes/);
 });
 
 test("the auto mode rules say it is opt-in and what it never changes", () => {
-  assert.match(AUTO_MODE_RULES, /off until a WordPress administrator turns it on/);
+  // Outside the plugin, its feature is "WordPress auto mode", so it can't be mistaken for Draftly Auto-AI.
+  assert.match(AUTO_MODE_RULES, /^WordPress auto mode is off until a WordPress administrator turns it on/);
   assert.match(AUTO_MODE_RULES, /never edits pages, never adds links, never deletes a sentence/);
   assert.match(AUTO_MODE_RULES, /never rewrites an SEO title or description you already have/);
   assert.match(AUTO_MODE_RULES, /already rank .* only get a missing SEO title or description/);
@@ -172,8 +184,8 @@ test("the auto mode rules say it is opt-in and what it never changes", () => {
 const RETIRED: { phrase: RegExp; why: string }[] = [
   { phrase: /About 333 posts a month/, why: "credit capacity read as posts published (use \"Credits for about 333 posts\")" },
   { phrase: /scope="col">Posts a month</, why: "post counts are what credits cover (use \"Posts your credits cover a month\")" },
-  { phrase: /Your blog runs on a schedule|a blog that runs on a schedule/, why: "Autopilot runs only on schedules you turn on" },
-  { phrase: /published on your schedule/, why: "Autopilot runs only on schedules you turn on and publishes live only with Search Console" },
+  { phrase: /Your blog runs on a schedule|a blog that runs on a schedule/, why: "Draftly Auto-AI runs only on schedules you turn on" },
+  { phrase: /published on your schedule/, why: "Draftly Auto-AI runs only on schedules you turn on and publishes live only with Search Console" },
   { phrase: /actually ranks/i, why: "no ranking evidence" },
   { phrase: /voice, with no made-up stats/, why: "the fact checker can't confirm every figure" },
   { phrase: /No invented numbers|it stays out of the post/, why: "the checker flags unsourced figures; it can't promise none get through" },

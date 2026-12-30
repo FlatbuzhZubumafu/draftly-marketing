@@ -124,7 +124,7 @@ export const WP_COMPARE_ROWS: CompareRow[] = [
   {
     label: "Saves changes as a WordPress revision with one-click revert",
     cells: {
-      draftly: { mark: "yes", text: "Revert a post or a whole auto-mode run" },
+      draftly: { mark: "yes", text: "Revert a post or a whole WordPress auto mode run" },
       rankmath: { mark: "partial", text: "Past AI output kept in History", note: 3 },
       yoast: { mark: "notListed", note: 3 },
       aioseo: { mark: "notListed", note: 3 },
@@ -132,7 +132,7 @@ export const WP_COMPARE_ROWS: CompareRow[] = [
     },
   },
   {
-    label: "Auto mode: fixes posts across your site once you turn it on",
+    label: "Automatic fixes across your site once you turn them on",
     cells: {
       draftly: { mark: "yes", text: "Opt-in, Safe or Full, posts only, paid plans" },
       rankmath: { mark: "notListed" },
@@ -165,7 +165,7 @@ export const WP_COMPARE_ROWS: CompareRow[] = [
     label: "SEO titles and meta descriptions",
     cells: {
       draftly: [
-        { mark: "partial", text: "One post: fills missing ones in auto mode", note: 5 },
+        { mark: "partial", text: "One post: WordPress auto mode fills missing ones", note: 5 },
         { mark: "soon", text: "Bulk:" },
       ],
       rankmath: [{ mark: "yes", text: "One post" }, { mark: "yes", text: "Bulk: 100 a month on Starter" }],
@@ -211,5 +211,5 @@ export const WP_COMPARE_NOTES: string[] = [
   "Rank Math's Fix with AI edits a post to pass 12 of Rank Math's SEO tests, such as keyword placement, content length and keyword density, and it also has a paragraph rewriter. Yoast AI Optimize covers five checks: keyphrase in introduction, keyphrase density, keyphrase distribution, paragraph length and sentence length.",
   "Anything you save in the WordPress editor goes into WordPress's own revision history, whichever plugin you use. \"Not listed\" means the vendor doesn't describe a revert for its AI changes. Rank Math keeps past AI output under Content AI > History so you can copy it back.",
   "Draftly uses the brand voice saved for your website in your Draftly account. It's learned from your site when you add the site in the Draftly app, and you can edit it there. A site first connected from the plugin starts with Draftly's default writing rules until you set a voice.",
-  "Once you turn it on, auto mode fills a missing SEO title or description from the post's title and opening lines, in the fields your SEO plugin uses. It doesn't rewrite meta you already have. AI-written meta for many posts at once is coming soon to the plugin plans.",
+  "Once you turn it on, WordPress auto mode fills a missing SEO title or description from the post's title and opening lines, in the fields your SEO plugin uses. It doesn't rewrite meta you already have. AI-written meta for many posts at once is coming soon to the plugin plans.",
 ];

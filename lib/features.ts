@@ -11,7 +11,7 @@
 // - Writing rules: _shared/post-checks.ts, _shared/writing-rules.ts.
 // - AI detector: _shared/ai-detect.ts (free, no model call).
 // - Topics: _shared/brand-topic-engine.ts, _shared/topic-sources.ts.
-// - Schedules: functions/process-content-schedules (fixed 2026-10-08, PR #54). Autopilot's
+// - Schedules: functions/process-content-schedules (fixed 2026-10-08, PR #54). Draftly Auto-AI's
 //   live-publishing rules (Search Console, velocity cap, held drafts) are in lib/automation.ts,
 //   checked 2026-12-22.
 // Jasper claims are either from lib/jasper-vs-draftly.ts (its public pages, CHECKED)
@@ -21,8 +21,8 @@ import { FEATURE_SLIDES, GUIDE_SHOTS, INTEGRATIONS_SHOT, STEP_SHOTS, type Produc
 import { APP_MODEL_COUNT } from "@/lib/app-models";
 import { DEFAULT_WRITER } from "@/lib/ruleCheck";
 import { BAKEOFF_TOTALS, CHECKED, JASPER_PRO } from "@/lib/jasper-vs-draftly";
-import { PLANS, SITE_ADDON } from "@/lib/pricing";
-import { AUTOPILOT_CHECK_RULE, AUTOPILOT_LIMITS, AUTOPILOT_LIVE_RULE, AUTOPILOT_PACE_RULE, AUTO_MODE_OPT_IN } from "@/lib/automation";
+import { SITE_ADDON, planByTier } from "@/lib/pricing";
+import { AUTO_AI_NAME, AUTOPILOT_CHECK_RULE, AUTOPILOT_LIMITS, AUTOPILOT_LIVE_RULE, AUTOPILOT_PACE_RULE, AUTO_MODE_OPT_IN } from "@/lib/automation";
 import { PUBLISH_LINE } from "@/lib/mcp";
 import { ONE_CLICK_AND, ONE_CLICK_OR, SHOPIFY_NOTE, SHOPIFY_TODAY } from "@/lib/publishing";
 
@@ -115,8 +115,10 @@ export type Feature = {
   howHeading?: string;
 };
 
-const SOLO = PLANS.find((p) => p.name === "Solopreneur")!;
-const GROWTH = PLANS.find((p) => p.name === "Growth")!;
+const SOLO = planByTier("solopreneur");
+const GROWTH = planByTier("growth");
+/** The $100 plan. Its name ("Auto-AI") comes from lib/pricing.ts; the feature it includes is Draftly Auto-AI (AUTO_AI_NAME). */
+const AUTOPILOT = planByTier("autopilot");
 const editorShot: ProductShot = {
   src: "/images/product/feature-editor-check.webp",
   width: 1389,
@@ -403,7 +405,7 @@ export const FEATURES: Feature[] = [
       "Check a keyword's volume, difficulty and intent, see Google's first page and People Also Ask, and find the keywords your competitors rank for, by plan.",
     h1: { lead: "Keyword research for", accent: "your site and competitors" },
     intro: [
-      "Draftly includes live search data, so you can check a keyword before you write. Look up search volume, difficulty and intent, see Google's first page and its People Also Ask questions, find the domains you compete with, and on Autopilot see the keywords they rank for that you don't.",
+      `Draftly includes live search data, so you can check a keyword before you write. Look up search volume, difficulty and intent, see Google's first page and its People Also Ask questions, find the domains you compete with, and on the ${AUTOPILOT.name} plan see the keywords they rank for that you don't.`,
       "Draftly finds your competitors when you add your website, and you can edit the list. Results are cached for 30 days, and repeat lookups from the cache are free.",
     ],
     steps: [
@@ -411,11 +413,11 @@ export const FEATURES: Feature[] = [
       { title: "Ask about a keyword or domain", text: "Volume, difficulty, intent, trend, related keywords, Google's live results and competitor data." },
       { title: "Write from it", text: "Turn what you find into a post in your voice." },
     ],
-    plans: `Keyword lookups from Solopreneur (40 a month). Live Google results, People Also Ask and domain data from Growth (150 a month). Keyword gaps and backlinks on Autopilot (300 a month).`,
+    plans: `Keyword lookups from Solopreneur (40 a month). Live Google results, People Also Ask and domain data from Growth (150 a month). Keyword gaps and backlinks on ${AUTOPILOT.name} (300 a month).`,
     limits: ["Data calls are capped per month by plan. Cached results don't count against the cap."],
     faqs: [
       { q: "Where does Draftly's SEO data come from?", a: "From DataForSEO, the same kind of data source many SEO tools use, fetched live and cached for 30 days." },
-      { q: "How do I find the keywords my competitors rank for?", a: "Add your website and Draftly finds the domains you compete with, and you can edit the list. On the Autopilot plan it shows the keywords they rank for that you don't. Keyword gaps and backlinks are Autopilot features." },
+      { q: "How do I find the keywords my competitors rank for?", a: `Add your website and Draftly finds the domains you compete with, and you can edit the list. On the ${AUTOPILOT.name} plan it shows the keywords they rank for that you don't. No other plan has keyword gaps or backlinks.` },
       { q: "Does Draftly show People Also Ask questions?", a: "Yes. From the Growth plan, a lookup shows Google's live first page for a keyword along with its People Also Ask questions." },
       { q: "Do I need a separate SEO tool?", a: "For planning blog posts, Draftly's data covers it. For rank tracking or a full backlink audit, use a dedicated SEO tool." },
     ],
@@ -475,10 +477,10 @@ export const FEATURES: Feature[] = [
     summary: "Turn on a posting schedule and Draftly picks topics, writes the posts and runs every check. Live posts need Search Console.",
     title: "Automated Blogging: AI Posts on Your Schedule | Draftly",
     description:
-      `Automated blogging on the Autopilot plan: turn on a posting schedule and Draftly picks topics and writes posts. It publishes to WordPress once Search Console is connected, starting at ${AUTOPILOT_LIMITS.startPerWeek} post a week.`,
+      `Automated blogging with ${AUTO_AI_NAME}: turn on a posting schedule and Draftly picks topics and writes posts. It publishes to WordPress once Search Console is connected, starting at ${AUTOPILOT_LIMITS.startPerWeek} post a week.`,
     h1: { lead: "Automated blogging on", accent: "your schedule" },
     intro: [
-      "Autopilot runs only on the posting schedules you turn on. You choose how often it runs, how many posts each run writes, and whether posts go live or wait for you as drafts. Draftly picks the topics, writes each post and runs every check.",
+      `${AUTO_AI_NAME} runs only on the posting schedules you turn on. You choose how often it runs, how many posts each run writes, and whether posts go live or wait for you as drafts. Draftly picks the topics, writes each post and runs every check.`,
       `${AUTOPILOT_LIVE_RULE} ${AUTOPILOT_PACE_RULE} ${AUTOPILOT_CHECK_RULE} A weekly email lists what was written and published.`,
     ],
     steps: [
@@ -487,20 +489,20 @@ export const FEATURES: Feature[] = [
       { title: "Draftly runs it", text: `Topics, writing and checks on schedule. Live posts start at ${AUTOPILOT_LIMITS.startPerWeek} a week, and a post that fails a check waits as a draft.` },
       { title: "Read the digest", text: "A weekly email lists what was written and published." },
     ],
-    plans: "Autopilot plan ($100 a month).",
+    plans: `${AUTOPILOT.name} plan ($${AUTOPILOT.price} a month).`,
     limits: [
       "Automatic publishing works with WordPress. Other CMSs get the post ready for one-click publishing, and Shopify gets it ready to paste until the Shopify app is live.",
       "Live posts need Search Console connected and syncing for the site. Without it, every post is saved as a draft.",
       `Live posts are capped per website: ${AUTOPILOT_LIMITS.startPerWeek} a week to start on most sites, never more than ${AUTOPILOT_LIMITS.maxPerWeek} a week or ${AUTOPILOT_LIMITS.maxPerDay} a day.`,
     ],
     compare: {
-      draftly: "Scheduled auto-publishing on the Autopilot plan, with Search Console connected.",
+      draftly: `Scheduled auto-publishing on the ${AUTOPILOT.name} plan, with Search Console connected.`,
       jasper: "Scheduled publishing isn't listed on its site.",
       basis: "pricing-page",
     },
     faqs: [
-      { q: "What is automated blogging?", a: "Software that picks topics, writes posts and publishes them on a schedule. In Draftly that's the Autopilot plan: you turn on a schedule, set how often it runs and choose whether posts go live or wait for your review." },
-      { q: "Can Draftly post to my blog automatically?", a: `Yes, on the Autopilot plan, to WordPress on a schedule you turn on, once Search Console is connected for the site. ${AUTOPILOT_PACE_RULE}` },
+      { q: "What is automated blogging?", a: `Software that picks topics, writes posts and publishes them on a schedule. ${AUTO_AI_NAME} does this, and it comes with the $${AUTOPILOT.price} ${AUTOPILOT.name} plan: you turn on a schedule, set how often it runs and choose whether posts go live or wait for your review.` },
+      { q: "Can Draftly post to my blog automatically?", a: `Yes, on the ${AUTOPILOT.name} plan, to WordPress on a schedule you turn on, once Search Console is connected for the site. ${AUTOPILOT_PACE_RULE}` },
       { q: "Can I approve posts before they go live?", a: `Yes. Set the schedule to drafts and every post waits for you. ${AUTOPILOT_CHECK_RULE}` },
     ],
     related: ["publishing", "topic-ideas", "analytics"],
@@ -619,10 +621,10 @@ export const FEATURES: Feature[] = [
     category: "anywhere",
     summary: `Team members included with no per-seat price, and $${SITE_ADDON.price} a month for each extra client website.`,
     title: "Team Accounts and Multiple Websites | Draftly",
-    description: `Team members are included: ${SOLO.seats} on Solopreneur, ${GROWTH.seats} on Growth, unlimited on Autopilot. Each extra website is $${SITE_ADDON.price} a month with its own voice and credits.`,
+    description: `Team members are included: ${SOLO.seats} on Solopreneur, ${GROWTH.seats} on Growth, unlimited on ${AUTOPILOT.name}. Each extra website is $${SITE_ADDON.price} a month with its own voice and credits.`,
     h1: { lead: "Team accounts with", accent: "no per-seat price" },
     intro: [
-      `Invite your team at no extra cost: ${SOLO.seats} people on Solopreneur, ${GROWTH.seats} on Growth and unlimited on Autopilot, sharing the plan's credits.`,
+      `Invite your team at no extra cost: ${SOLO.seats} people on Solopreneur, ${GROWTH.seats} on Growth and unlimited on ${AUTOPILOT.name}, sharing the plan's credits.`,
       `Agencies and multi-brand businesses can add websites for $${SITE_ADDON.price} a month each. Every website has its own brand voice, writing rules, topics and ${SITE_ADDON.credits} monthly credits.`,
     ],
     steps: [

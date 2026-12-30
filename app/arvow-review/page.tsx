@@ -74,7 +74,7 @@ const COMPARE: CompareRow[] = [
   {
     label: "Scheduled publishing",
     them: "AutoBlog on every plan",
-    draftly: `Posting schedules you turn on, on Autopilot ($${AUTOPILOT.price} a month). Live posts to WordPress need Search Console`,
+    draftly: `Posting schedules you turn on, on the ${AUTOPILOT.name} plan ($${AUTOPILOT.price} a month). Live posts to WordPress need Search Console`,
   },
   { label: "Backlinks", them: "Backlink exchange from Business, plus paid DR40+ links", draftly: "None" },
   { label: "AI visibility tracking", them: "LLM brand visibility tracker from Business", draftly: "None. A free check of AI crawler access" },
@@ -281,7 +281,7 @@ export default function ArvowReviewPage() {
               AI-sounding writing before you see it.
             </p>
             <p>
-              Growth is ${GROWTH.price} a month with {GROWTH.seats} team members. Autopilot, at ${AUTOPILOT.price}, adds
+              Growth is ${GROWTH.price} a month with {GROWTH.seats} team members. {AUTOPILOT.name}, at ${AUTOPILOT.price}, adds
               posting schedules you turn on: they pick topics, write, and publish to WordPress once Search
               Console is connected, starting at {AUTOPILOT_LIMITS.startPerWeek} post a week. Draftly doesn&apos;t build links or
               track AI mentions. Its free <A href="/tools/ai-visibility-checker">AI visibility checker</A> tells you

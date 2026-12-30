@@ -17,6 +17,7 @@
 // TOOLS_AI_GATEWAY_API_KEY is set.
 import type { Faq } from "@/components/ArticleParts";
 import { CMS_WITH_SHOPIFY } from "./publishing.ts";
+import { planByTier } from "./pricing.ts";
 
 export type CheckerId = "ai-visibility" | "blog-seo" | "content-refresh" | "eeat";
 /** The AI-written generators. The FAQ schema generator is a browser-only generator. */
@@ -560,7 +561,7 @@ export const FREE_TOOLS: FreeTool[] = [
       points: [
         "Draftly writes the whole post in your brand's voice, built from your website.",
         "Every post is checked against your writing rules, like keyword placement, meta lengths, banned AI words and unsourced numbers, and gets one automatic fix pass.",
-        "Growth and Autopilot plans add live Google results and People Also Ask data for your keywords.",
+        `${planByTier("growth").name} and ${planByTier("autopilot").name} plans add live Google results and People Also Ask data for your keywords.`,
         `It publishes to ${CMS_WITH_SHOPIFY}.`,
       ],
       cta: "Your first post is free. Paste your URL and Draftly writes it in your brand's voice.",
@@ -576,7 +577,7 @@ export const FREE_TOOLS: FreeTool[] = [
       },
       {
         q: "Does this content brief generator use live Google results?",
-        a: "No. An AI model writes the brief from your keyword and your site. Check the outline against the pages ranking today before you write. Draftly's Growth and Autopilot plans use live Google and People Also Ask data.",
+        a: `No. An AI model writes the brief from your keyword and your site. Check the outline against the pages ranking today before you write. Draftly's ${planByTier("growth").name} and ${planByTier("autopilot").name} plans use live Google and People Also Ask data.`,
       },
       {
         q: "Is the content brief generator free?",

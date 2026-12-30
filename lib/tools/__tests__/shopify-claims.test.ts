@@ -21,7 +21,7 @@ import { INDUSTRIES } from "../../industries.ts";
 import { HONEST, SHOPIFY, claimsShopifyPublishing, copyPieces, copySentences, sentences } from "./shopify-copy.ts";
 
 // Shopify wording, option C (approved by Preston on 2026-12-23): no store can connect to Shopify
-// right now, so nothing on the site says Draftly publishes to Shopify in one click or on Autopilot.
+// right now, so nothing on the site says Draftly publishes to Shopify in one click or with Draftly Auto-AI.
 // It says "copy and paste into Shopify today, a Shopify app is on the way", and the publishing page
 // keeps its title and URL until the app is live. Facts and sources are in lib/publishing.ts.
 
@@ -51,7 +51,7 @@ test("the Shopify lines are the approved wording and point at the real menu item
   }
 });
 
-test("Autopilot publishes live only to WordPress", () => {
+test("Draftly Auto-AI publishes live only to WordPress", () => {
   assert.deepEqual([...AUTOPILOT_LIVE_CMS], ["WordPress"]);
   assert.match(AUTOPILOT_RULES, /publishes live only to WordPress, and only while Search Console/);
   assert.doesNotMatch(AUTOPILOT_RULES, /Shopify/);
@@ -146,8 +146,9 @@ test("a WordPress FAQ answer reworded around the fixes is reported in the build 
   // Honest wording and answers that don't name Shopify pass quietly.
   assert.deepEqual(shopifySentencesLeft("Copy and paste into Shopify today. A Shopify app is on the way."), []);
   assert.deepEqual(shopifySentencesLeft("Most users make a few tweaks before publishing."), []);
-  // The homepage runs every WordPress answer through it.
-  assert.match(read("lib", "faq.ts"), /const fixed = fixWpFaqs\(wp\);/);
+  // The homepage runs every WordPress answer through it, then through the Auto-AI name fixes
+  // (lib/wp-names.ts, auto-ai-names.test.ts).
+  assert.match(read("lib", "faq.ts"), /const fixed = fixWpFaqNames\(fixWpFaqs\(wp\)\);/);
 });
 
 // ---- Pictures and diagrams ----
@@ -385,10 +386,10 @@ test("every sentence naming Shopify says copy and paste, or is a fact about anot
 
 // The exact claims this change took off the site, in any sentence that isn't in ALLOWED.
 const RETIRED_SHOPIFY: { phrase: RegExp; why: string }[] = [
-  { phrase: /(WordPress|Squarespace|HubSpot|Ghost|Webflow),? (and|or) Shopify (once|need)|(WordPress and|or) Shopify on a schedule/, why: "Autopilot can't publish to Shopify" },
-  { phrase: /Live (auto-publishing|posts) to WordPress and Shopify/, why: "Autopilot can't publish to Shopify" },
-  { phrase: /Automatic publishing works with WordPress and Shopify/, why: "Autopilot can't publish to Shopify" },
-  { phrase: /publishes live only to WordPress or Shopify/, why: "Autopilot can't publish to Shopify" },
+  { phrase: /(WordPress|Squarespace|HubSpot|Ghost|Webflow),? (and|or) Shopify (once|need)|(WordPress and|or) Shopify on a schedule/, why: "Draftly Auto-AI can't publish to Shopify" },
+  { phrase: /Live (auto-publishing|posts) to WordPress and Shopify/, why: "Draftly Auto-AI can't publish to Shopify" },
+  { phrase: /Automatic publishing works with WordPress and Shopify/, why: "Draftly Auto-AI can't publish to Shopify" },
+  { phrase: /publishes live only to WordPress or Shopify/, why: "Draftly Auto-AI can't publish to Shopify" },
   { phrase: /six CMSs|Publish to 6 platforms|six publishing platforms/, why: "Shopify isn't a one-click platform" },
   { phrase: /Shopify blog posts with/, why: "Shopify gets the fields ready to paste, not filled in" },
   { phrase: /(to|publishing to) WordPress, Shopify, (Ghost|Webflow)/, why: "Shopify listed among one-click platforms" },

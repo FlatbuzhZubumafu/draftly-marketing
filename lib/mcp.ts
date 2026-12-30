@@ -1,6 +1,7 @@
 // The Draftly MCP connector: its URL, its tools and its setup steps. Used by /mcp,
-// the pricing page and /llms.txt so all of them list the same things. No imports,
-// so the unit tests can load it directly.
+// the pricing page and /llms.txt so all of them list the same things. Imports only
+// lib/pricing.ts (as "./pricing.ts", which node --test can load), for plan names, so
+// the unit tests can load it directly.
 //
 // The tool list mirrors the app (draftly.blog repo, origin/main b86299d):
 // supabase/functions/mcp/index.ts registers 23 tools, and _shared/mcp-auth.ts
@@ -12,10 +13,15 @@
 // _shared/free-generation-kinds.ts: one free generation per account, shared by the
 // app, edit_copy and the connector, and only a first post (app or save_draft) can
 // use it. If the app's list changes, change TOOLS and lib/tools/__tests__/claims.test.ts.
+import { PAID_PLANS, planByTier, type PlanTier } from "./pricing.ts";
+
 export const MCP_URL = "https://app.draftly.blog/mcp";
 
-/** The cheapest plan that includes a tool. "Free" tools work on every plan. */
-export type McpPlan = "Free" | "Solopreneur" | "Growth" | "Autopilot";
+/**
+ * The cheapest plan that includes a tool, by its tier id (lib/pricing.ts PLANS). "free" tools work on
+ * every plan. The names people read come from PLANS (toolPlans), so a plan rename changes them.
+ */
+export type McpPlan = PlanTier;
 
 /**
  * What a tool does to your account:
@@ -38,30 +44,30 @@ export type McpAccess = "editor" | "free" | "paid" | "account";
 export type McpTool = { name: string; does: string; plan: McpPlan; kind: McpToolKind; access: McpAccess; data?: boolean };
 
 export const TOOLS: McpTool[] = [
-  { name: "get_account_status", does: "Your plan, credits and connections at a glance.", plan: "Free", kind: "read", access: "account" },
-  { name: "get_brand_context", does: "Your brand voice, tone sliders, audience, vocabulary, writing samples, term rules and which writing rules are on, for each website.", plan: "Free", kind: "read", access: "editor" },
-  { name: "start_brand_setup", does: "First-time setup: shows which brand settings are empty and the checklist your AI follows to bring over what it already knows about your brand.", plan: "Free", kind: "read", access: "editor" },
-  { name: "import_brand_memory", does: "Adds your AI's notes on your brand (memory, instructions, style guides) to Draftly's brand memory. It returns a before and after first, and saves when your AI sends it again to apply, so ask to see the preview. Never overwrites, and you can undo it from the Brand memory panel.", plan: "Free", kind: "settings", access: "editor" },
-  { name: "update_brand_rules", does: "Adds or removes term rules (write \"water heater\", never \"hot water unit\"), switches writing rules on or off and sets your voice sliders. It returns a preview first and saves when your AI sends it again to apply. There is no undo button, so read the preview. Free.", plan: "Free", kind: "settings", access: "editor" },
-  { name: "add_keywords", does: "Adds keywords to your website's keyword list in Draftly, which topic ideas draw from first. Returns a preview first. Saving looks up search volume and difficulty, which uses data calls.", plan: "Solopreneur", kind: "settings", access: "free", data: true },
-  { name: "preview_brand_voice", does: "Writes the same short opening twice, with your brand voice and with none, so you can see what your voice settings change. Try slider values before saving them. Saves nothing. Free, 20 a day.", plan: "Free", kind: "read", access: "free" },
-  { name: "list_posts", does: "Your recent Draftly posts with status, word count, SEO score and human-voice score.", plan: "Free", kind: "read", access: "free" },
-  { name: "get_post", does: "One post in full: body, meta title, meta description, slug and keywords.", plan: "Free", kind: "read", access: "free" },
-  { name: "find_topics", does: "Your topic pipeline, suggested topics, your keyword list and newsroom articles ranked by brand relevance.", plan: "Free", kind: "read", access: "free" },
-  { name: "research_keyword", does: "Search volume, difficulty, intent, cost per click, 12-month trend and related keywords.", plan: "Solopreneur", kind: "read", access: "paid", data: true },
-  { name: "get_serp", does: "Google's live first page for a query, People Also Ask questions, related searches and SERP features.", plan: "Growth", kind: "read", access: "paid", data: true },
-  { name: "get_domain_overview", does: "Organic keyword counts by ranking position and estimated traffic for any domain.", plan: "Growth", kind: "read", access: "paid", data: true },
-  { name: "get_competitors", does: "The domains competing with a site for the same keywords.", plan: "Growth", kind: "read", access: "paid", data: true },
-  { name: "get_keyword_gap", does: "Keywords a competitor ranks for that your site does not.", plan: "Autopilot", kind: "read", access: "paid", data: true },
-  { name: "get_backlinks_summary", does: "Backlinks, referring domains, domain rank and spam score for any domain.", plan: "Autopilot", kind: "read", access: "paid", data: true },
-  { name: "get_writing_brief", does: "Everything your AI needs to write for your brand: voice, rules, facts, sources and links. Free.", plan: "Free", kind: "draft", access: "free" },
-  { name: "check_draft", does: "Draftly checks your AI's draft and lists the sentences to fix: rule checks free, reader-quality check 3 credits.", plan: "Free", kind: "draft", access: "free" },
-  { name: "save_draft", does: "Saves the post to your Draftly account as a draft; marked ready only if it passed its last check. Never publishes. On Free, a new post here is your one free post, unless you already wrote it in the app.", plan: "Free", kind: "draft", access: "free" },
-  { name: "check_copy", does: "Checks copy you already have against your Draftly writing rules plus a readability review. Returns SEO, human-voice and readability scores and the sentences to fix. 2 credits per 1,000 words (minimum 2).", plan: "Free", kind: "draft", access: "editor" },
-  { name: "edit_copy", does: "Fixes only the sentences that break a rule or read badly. Keeps numbers, quotes and links as written and never adds facts. Nothing is published. 2 credits per 1,000 words on the default model, more on premium models.", plan: "Solopreneur", kind: "draft", access: "editor" },
-  { name: "detect_ai_writing", does: "Scores how machine-written copy reads (0 to 100) and lists the sentences to rewrite, with the reasons. Free, no credits.", plan: "Free", kind: "read", access: "editor" },
-  { name: "list_accounts", does: "The Draftly accounts you belong to and which one the tools use now.", plan: "Free", kind: "read", access: "account" },
-  { name: "switch_account", does: "Changes which Draftly account the tools use, for this and later chats.", plan: "Free", kind: "settings", access: "account" },
+  { name: "get_account_status", does: "Your plan, credits and connections at a glance.", plan: "free", kind: "read", access: "account" },
+  { name: "get_brand_context", does: "Your brand voice, tone sliders, audience, vocabulary, writing samples, term rules and which writing rules are on, for each website.", plan: "free", kind: "read", access: "editor" },
+  { name: "start_brand_setup", does: "First-time setup: shows which brand settings are empty and the checklist your AI follows to bring over what it already knows about your brand.", plan: "free", kind: "read", access: "editor" },
+  { name: "import_brand_memory", does: "Adds your AI's notes on your brand (memory, instructions, style guides) to Draftly's brand memory. It returns a before and after first, and saves when your AI sends it again to apply, so ask to see the preview. Never overwrites, and you can undo it from the Brand memory panel.", plan: "free", kind: "settings", access: "editor" },
+  { name: "update_brand_rules", does: "Adds or removes term rules (write \"water heater\", never \"hot water unit\"), switches writing rules on or off and sets your voice sliders. It returns a preview first and saves when your AI sends it again to apply. There is no undo button, so read the preview. Free.", plan: "free", kind: "settings", access: "editor" },
+  { name: "add_keywords", does: "Adds keywords to your website's keyword list in Draftly, which topic ideas draw from first. Returns a preview first. Saving looks up search volume and difficulty, which uses data calls.", plan: "solopreneur", kind: "settings", access: "free", data: true },
+  { name: "preview_brand_voice", does: "Writes the same short opening twice, with your brand voice and with none, so you can see what your voice settings change. Try slider values before saving them. Saves nothing. Free, 20 a day.", plan: "free", kind: "read", access: "free" },
+  { name: "list_posts", does: "Your recent Draftly posts with status, word count, SEO score and human-voice score.", plan: "free", kind: "read", access: "free" },
+  { name: "get_post", does: "One post in full: body, meta title, meta description, slug and keywords.", plan: "free", kind: "read", access: "free" },
+  { name: "find_topics", does: "Your topic pipeline, suggested topics, your keyword list and newsroom articles ranked by brand relevance.", plan: "free", kind: "read", access: "free" },
+  { name: "research_keyword", does: "Search volume, difficulty, intent, cost per click, 12-month trend and related keywords.", plan: "solopreneur", kind: "read", access: "paid", data: true },
+  { name: "get_serp", does: "Google's live first page for a query, People Also Ask questions, related searches and SERP features.", plan: "growth", kind: "read", access: "paid", data: true },
+  { name: "get_domain_overview", does: "Organic keyword counts by ranking position and estimated traffic for any domain.", plan: "growth", kind: "read", access: "paid", data: true },
+  { name: "get_competitors", does: "The domains competing with a site for the same keywords.", plan: "growth", kind: "read", access: "paid", data: true },
+  { name: "get_keyword_gap", does: "Keywords a competitor ranks for that your site does not.", plan: "autopilot", kind: "read", access: "paid", data: true },
+  { name: "get_backlinks_summary", does: "Backlinks, referring domains, domain rank and spam score for any domain.", plan: "autopilot", kind: "read", access: "paid", data: true },
+  { name: "get_writing_brief", does: "Everything your AI needs to write for your brand: voice, rules, facts, sources and links. Free.", plan: "free", kind: "draft", access: "free" },
+  { name: "check_draft", does: "Draftly checks your AI's draft and lists the sentences to fix: rule checks free, reader-quality check 3 credits.", plan: "free", kind: "draft", access: "free" },
+  { name: "save_draft", does: "Saves the post to your Draftly account as a draft; marked ready only if it passed its last check. Never publishes. On Free, a new post here is your one free post, unless you already wrote it in the app.", plan: "free", kind: "draft", access: "free" },
+  { name: "check_copy", does: "Checks copy you already have against your Draftly writing rules plus a readability review. Returns SEO, human-voice and readability scores and the sentences to fix. 2 credits per 1,000 words (minimum 2).", plan: "free", kind: "draft", access: "editor" },
+  { name: "edit_copy", does: "Fixes only the sentences that break a rule or read badly. Keeps numbers, quotes and links as written and never adds facts. Nothing is published. 2 credits per 1,000 words on the default model, more on premium models.", plan: "solopreneur", kind: "draft", access: "editor" },
+  { name: "detect_ai_writing", does: "Scores how machine-written copy reads (0 to 100) and lists the sentences to rewrite, with the reasons. Free, no credits.", plan: "free", kind: "read", access: "editor" },
+  { name: "list_accounts", does: "The Draftly accounts you belong to and which one the tools use now.", plan: "free", kind: "read", access: "account" },
+  { name: "switch_account", does: "Changes which Draftly account the tools use, for this and later chats.", plan: "free", kind: "settings", access: "account" },
 ];
 
 export const toolsOfKind = (kind: McpToolKind) => TOOLS.filter((t) => t.kind === kind);
@@ -97,7 +103,7 @@ export const PUBLISH_LINE =
  * list feeds topic ideas; auto mode doesn't read it.
  */
 export const SETTINGS_LINE =
-  "Brand rules and brand memory steer every post Draftly writes afterwards, including Autopilot posts, and the edits WordPress auto mode makes. Your keyword list steers topic ideas. Changes are previewed first. A brand memory import can be undone. A brand rule change has no undo button.";
+  "Brand rules and brand memory steer every post Draftly writes afterwards, including Draftly Auto-AI posts, and the edits WordPress auto mode makes. Your keyword list steers topic ideas. Changes are previewed first. A brand memory import can be undone. A brand rule change has no undo button.";
 
 /**
  * Which settings tools preview and which act at once. import_brand_memory, update_brand_rules and
@@ -118,10 +124,15 @@ export const FREE_POST_LINE =
 /** What the Free plan gets from the connector, in one plain line for /mcp, /pricing and /llms.txt. */
 export const FREE_PLAN_LINE = `${FREE_POST_LINE} On Free your AI can still read your brand voice, posts and topics and run checks on your free monthly credits. edit_copy and the live SEO data tools need a paid plan.`;
 
-/** Plain-language plan coverage for a tool. */
+/**
+ * Plain-language plan coverage for a tool: "Every plan, including Free", "Every paid plan", or the
+ * names of the paid plans from the tool's plan up ("Growth, Auto-AI"), from lib/pricing.ts PLANS.
+ */
 export function toolPlans(plan: McpPlan): string {
-  if (plan === "Free") return "Every plan, including Free";
-  return plan === "Solopreneur" ? "Every paid plan" : plan === "Growth" ? "Growth, Autopilot" : "Autopilot";
+  if (plan === "free") return `Every plan, including ${planByTier("free").name}`;
+  const from = PAID_PLANS.findIndex((p) => p.tier === plan);
+  if (from === -1) throw new Error(`lib/pricing.ts PAID_PLANS has no plan with tier "${plan}"`);
+  return from === 0 ? "Every paid plan" : PAID_PLANS.slice(from).map((p) => p.name).join(", ");
 }
 
 /** The AI apps the site has setup steps for. Only list an app here with steps in CLIENT_SETUP. */

@@ -1,4 +1,5 @@
 import { FIRST_POST_TIME, SITE_URL } from "@/lib/site";
+import { PLANS, joinList } from "@/lib/pricing";
 
 /** Real screenshots of app.draftly.blog (demo account, October 2026) and graphics built from them. */
 export interface ProductShot {
@@ -85,8 +86,10 @@ export const GUIDE_THUMBS: Record<string, ProductShot> = {
     "Preview of the AI SEO agency vs tool page: a table matching business situations to an agency, a tool or both", ""),
   "/jasper-vs-draftly": shot("guide-thumb-jasper-vs-draftly.webp", 1280, 800,
     "Preview of the Jasper vs Draftly page: bake-off scorecard across four real businesses, average Human voice 80 for Jasper and 99 for Draftly, Reads as AI 30 and 22, own-site links 0 and 10", ""),
+  // Plan names and prices from lib/pricing.ts PLANS. The picture crops the $100 card after "Au",
+  // so it fits the Auto-AI name as well as the old Autopilot one.
   "/pricing": shot("guide-thumb-pricing.webp", 1280, 800,
-    "Preview of the pricing page: Free, Solopreneur at $29, Growth at $69 and Autopilot at $100 a month", ""),
+    `Preview of the pricing page: ${joinList(PLANS.map((p) => (p.price === 0 ? p.name : `${p.name} at $${p.price}`)))} a month`, ""),
   "/wordpress-ai-plugin": shot("guide-thumb-wordpress-plugin.webp", 1280, 800,
     "Preview of the WordPress AI plugin page: the Draftly plugin inside WordPress suggesting edits to a post, each with Approve and Skip buttons", ""),
   "/blog-writing-service": shot("guide-url-to-post.webp", 1600, 900,

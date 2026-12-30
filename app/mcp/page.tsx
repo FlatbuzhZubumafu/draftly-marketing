@@ -12,6 +12,7 @@ import { ModelName } from "@/components/ProviderLogo";
 import { authorRef } from "@/lib/schema";
 import { FaqList } from "@/components/ArticleParts";
 import { AccentText } from "@/components/AccentText";
+import { planByTier, type PlanTier } from "@/lib/pricing";
 
 export const revalidate = 3600;
 
@@ -26,10 +27,15 @@ export const metadata: Metadata = {
   ...pageImages("/mcp", { title: TITLE, description: DESCRIPTION, type: "article", url: "https://www.draftly.blog/mcp" }),
 };
 
+// SEO data calls by plan (seo_data_tiers in the app). Names and prices come from lib/pricing.ts PLANS.
+const allowance = (tier: PlanTier, calls: string, data: string) => {
+  const p = planByTier(tier);
+  return { plan: p.name, price: `$${p.price}/month`, calls, data };
+};
 const ALLOWANCES = [
-  { plan: "Solopreneur", price: "$29/month", calls: "40 a month", data: "Keyword data" },
-  { plan: "Growth", price: "$69/month", calls: "150 a month", data: "Keyword, live Google results and domain data" },
-  { plan: "Autopilot", price: "$100/month", calls: "300 a month", data: "Every dataset, including keyword gaps and backlinks" },
+  allowance("solopreneur", "40 a month", "Keyword data"),
+  allowance("growth", "150 a month", "Keyword, live Google results and domain data"),
+  allowance("autopilot", "300 a month", "Every dataset, including keyword gaps and backlinks"),
 ];
 
 /** "**Menu**" and "`code`" in a setup step, as <strong> and <code>. */
