@@ -16,7 +16,7 @@ export const AUTHOR_HEADSHOT = "/images/team/preston-headshot.jpg";
 /** Draftly's legal entity and the only mailing address to publish. */
 export const COMPANY = {
   legalName: "Meta-Marketing LLC",
-  email: "preston@draftly.blog",
+  email: "support@draftly.blog",
   // Text line from the footer; reuse the same number and link everywhere.
   textNumber: "385-722-4497",
   textHref: "sms:+13857224497?&body=Hi%2C%20I%20am%20interested%20in%20learning%20more%20about%20Draftly.",

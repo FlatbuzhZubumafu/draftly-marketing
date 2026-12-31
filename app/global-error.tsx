@@ -15,7 +15,7 @@ export default function GlobalError({ error, unstable_retry }: { error: Error & 
             <p style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.04em", margin: "0 0 40px" }}>draftly</p>
             <h1 style={{ fontSize: 40, lineHeight: 1.1, letterSpacing: "-0.03em", fontWeight: 500, margin: "0 0 20px" }}>The Site Didn&apos;t Load</h1>
             <p style={{ fontSize: 18, lineHeight: 1.6, color: "#555555", margin: 0 }}>
-              Something went wrong on our side. Try again in a moment, or email preston@draftly.blog if it keeps happening.
+              Something went wrong on our side. Try again in a moment, or email support@draftly.blog if it keeps happening.
             </p>
             <div style={{ marginTop: 32, display: "flex", flexWrap: "wrap", gap: 12 }}>
               <button
