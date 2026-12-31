@@ -13,8 +13,8 @@
 // to Shopify right now (lib/publishing.ts). Both images still show the Shopify logo; rebuild them
 // without it, or with "copy and paste", if they should change before the Shopify app is live.
 // Hand edits 2026-12-30 (make the same changes in build-og.mjs): the "/contact" alt gives
-// support@draftly.blog, the new contact address (lib/schema.ts COMPANY.email). contact.jpg still
-// shows preston@draftly.blog on its card; change the card's address in build-og.mjs and rebuild it.
+// support@draftly.blog, the new contact address (lib/schema.ts COMPANY.email). build-og.mjs now has
+// the same address on the contact card, and contact.jpg was re-rendered with it (2026-12-31).
 export const OG_IMAGES: Record<string, { file: string; alt: string }> = {
   "/": { file: "home.jpg", alt: "Draftly, the AI copywriter that hates AI copy, with the logos of WordPress, Shopify, Webflow, Ghost, Squarespace and HubSpot" },
   "/ai-copywriter": { file: "ai-copywriter.jpg", alt: "The AI copywriter for small-business blogs: a website URL going into Draftly and a finished 1,118-word draft coming out" },
